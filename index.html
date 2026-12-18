@@ -443,7 +443,7 @@ const MODE_ART={
 /* ================= ADAPTIVE DIAGNOSTIC & LEARNING ENGINE ================= */
 const ALL_TOPICS=["Addition","Subtraction","Multiplication","Division","Fractions","Percentages","Algebra","Word Problems"];
 
-function generateAdaptiveQuestion(ch){
+function generateAdaptiveQuestion(ch, questLevel=1){
   // Analyze topic stats: if a topic has low accuracy (< 70%), weight it higher. If high accuracy (> 85%), lower requirement by 50%
   const stats = ch.topicStats || {};
   let weightedTopics = [];
@@ -455,8 +455,7 @@ function generateAdaptiveQuestion(ch){
     for(let i=0; i<Math.ceil(weight*2); i++) weightedTopics.push(top);
   });
   const t = pick(weightedTopics);
-  const lvl = Math.floor(ch.xp / 80) + 1;
-  const maxN = lvl * 10 + 15;
+  const maxN = questLevel * 15 + 20;
 
   if(t==="Addition"){
     const a=ri(12,maxN), b=ri(12,maxN);
@@ -598,6 +597,13 @@ function render(){
             <p>Explore 70 ultimate mental maths shortcuts &amp; take the 5-question challenge!</p>
             <div class="cta">Explore Shortcuts →</div>
           </button>
+          <button class="mode-card m-lab" style="background:linear-gradient(135deg,#10b981,#047857)" onclick="initVisualMath('numberline');goTo('VISUAL_MATH')">
+            <div class="badge">Ages 5-8 • Visual Math</div>
+            <h2>Number Line &amp; Object Math</h2>
+            <p>Learn to add and subtract visually with hopping number lines and object counting!</p>
+            <div class="cta">Start Visual Lab →</div>
+            ${MODE_ART.lab}
+          </button>
         </div>
       </div></div>
     `;
@@ -613,13 +619,13 @@ function render(){
         </div>
 
         <div class="stages">
-          ${[1,2,3,4,5,6,7,8,9,10,11,12].map(lvl=>{
+          ${Array.from({length:30}, (_,i)=>i+1).map(lvl=>{
             const stars=ch.stageStars[lvl]||0;
             return `
               <button class="stage" onclick="startLevel(${lvl})">
                 <div class="lvl">Level ${lvl}</div>
                 <div class="title">Progress Level ${lvl}</div>
-                <div class="desc">Adaptive questions focused on your current learning path</div>
+                <div class="desc">Adaptive questions scaling with smart practice</div>
                 <div class="stars-row">
                   <span class="stars-txt">${"★".repeat(stars)}${"☆".repeat(3-stars)}</span>
                   <span style="font-size:13px;font-weight:700;color:var(--cyan)">Play Level →</span>
@@ -805,68 +811,183 @@ function render(){
       <div class="scroll"><div class="wrap">
         <div class="section-head">
           <div>
-            <h1>⚡ Ultimate Maths Shortcuts &amp; Cheat Sheet</h1>
-            <p class="sub">Master the 70 mental maths tricks, shortcuts, and take the 5-question challenge!</p>
+            <h1>⚡ Ultimate Maths Shortcuts Academy</h1>
+            <p class="sub">Master mental maths through patterns, visual tricks, and step-by-step shortcuts!</p>
           </div>
           <button class="btn-pill" onclick="goTo('HOME')">← Home</button>
         </div>
 
-        <div style="display:grid;gap:16px;grid-template-columns:1fr;margin-bottom:20px">
-          <div class="panel">
-            <h3 style="color:var(--accent)">1. Percentage Tricks (Ridiculously Easy)</h3>
-            <p><b>10%:</b> Move decimal one left (10% of 170 = 17). <b>1%:</b> Move decimal two left (1% of 500 = 5). <b>5%:</b> Find 10%, then halve it. <b>20%:</b> Find 10%, then double it. <b>25%:</b> Divide by 4. <b>50%:</b> Divide by 2. <b>Swap Trick:</b> a% of b = b% of a (10% of 17 = 17% of 10 = 1.7).</p>
+        <div style="display:grid;gap:18px;grid-template-columns:1fr;margin-bottom:24px">
+          
+          <div class="panel" style="border-left:5px solid var(--accent)">
+            <h3 style="color:var(--accent);font-size:22px">📊 1. Percentage Tricks (Moving Decimals &amp; Swapping)</h3>
+            <p style="font-size:15px;line-height:1.5">Percentages are just parts out of 100. Instead of long division, use these visual shifts:</p>
+            <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:12px">
+              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
+                <b>10% Rule:</b> Move decimal 1 place left.<br/>
+                <code style="color:var(--cyan);font-size:16px">170 ➔ 17.0</code>
+              </div>
+              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
+                <b>1% Rule:</b> Move decimal 2 places left.<br/>
+                <code style="color:var(--cyan);font-size:16px">500 ➔ 5.0</code>
+              </div>
+              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
+                <b>5% Rule:</b> Find 10%, then halve it.<br/>
+                <code style="color:var(--cyan);font-size:16px">10% of 80 = 8 ➔ Half = 4</code>
+              </div>
+              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
+                <b>The Swap Trick:</b> a% of b = b% of a.<br/>
+                <code style="color:var(--cyan);font-size:16px">10% of 17 = 17% of 10 = 1.7</code>
+              </div>
+            </div>
           </div>
-          <div class="panel">
-            <h3 style="color:var(--cyan)">2. Division Shortcuts (Save Loads of Time)</h3>
-            <p><b>Divide by 5:</b> Double it and divide by 10 (84 ÷ 5 = 168 ÷ 10 = 16.8). <b>Divide by 25:</b> Multiply by 4, divide by 100. <b>Divide by 50:</b> Double it, divide by 100. <b>Divide by 4:</b> Halve twice. <b>Divide by 8:</b> Halve three times.</p>
+
+          <div class="panel" style="border-left:5px solid var(--cyan)">
+            <h3 style="color:var(--cyan);font-size:22px">➗ 2. Division Shortcuts (Double &amp; Shift)</h3>
+            <p style="font-size:15px;line-height:1.5">Division becomes effortless when you transform divisors into powers of 10:</p>
+            <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:12px">
+              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
+                <b>Divide by 5:</b> Double it, divide by 10.<br/>
+                <code style="color:var(--accent);font-size:16px">84 ÷ 5 ➔ 168 ÷ 10 = 16.8</code>
+              </div>
+              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
+                <b>Divide by 25:</b> Multiply by 4, divide by 100.<br/>
+                <code style="color:var(--accent);font-size:16px">300 ÷ 25 ➔ 1200 ÷ 100 = 12</code>
+              </div>
+              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
+                <b>Divide by 4 / 8:</b> Halve twice or thrice.<br/>
+                <code style="color:var(--accent);font-size:16px">240 ÷ 4 ➔ 120 ➔ 60</code>
+              </div>
+            </div>
           </div>
-          <div class="panel">
-            <h3 style="color:var(--pink)">3. Multiplication Tricks (Make Difficult Sums Easy)</h3>
-            <p><b>Double &amp; Halve:</b> 16 × 25 = 8 × 50 = 400. <b>Multiply by 5:</b> ×10 and halve. <b>Multiply by 9:</b> ×10 and subtract number. <b>Multiply by 11:</b> Add digits in the middle (23 × 11 = 253). <b>Numbers close to 100:</b> 98 × 97 → 98-3=95, 2×3=06 → 9506.</p>
+
+          <div class="panel" style="border-left:5px solid var(--pink)">
+            <h3 style="color:var(--pink);font-size:22px">✖️ 3. Multiplication Tricks (Double &amp; Halve)</h3>
+            <p style="font-size:15px;line-height:1.5">Keep the product balanced by scaling numbers symmetrically:</p>
+            <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:12px">
+              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
+                <b>Double &amp; Halve:</b><br/>
+                <code style="color:var(--accent);font-size:16px">16 × 25 = 8 × 50 = 400</code>
+              </div>
+              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
+                <b>Multiply by 9:</b> Multiply by 10, subtract number.<br/>
+                <code style="color:var(--accent);font-size:16px">46 × 9 = 460 − 46 = 414</code>
+              </div>
+              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
+                <b>Multiply by 11:</b> Add digits in the middle.<br/>
+                <code style="color:var(--accent);font-size:16px">23 × 11 ➔ 2 _ 3 (2+3=5) = 253</code>
+              </div>
+            </div>
           </div>
-          <div class="panel">
-            <h3 style="color:var(--green)">4. Addition &amp; Subtraction Tricks</h3>
-            <p><b>Make 10 / 100:</b> Group numbers that add up to 10 or 100 first. <b>Add/Sub 9 &amp; 99:</b> Add/Sub 10 or 100 and adjust by 1. <b>Make both numbers easier in subtraction:</b> Add 2 to both numbers (83 - 48 becomes 85 - 50 = 35).</p>
+
+          <div class="panel" style="border-left:5px solid var(--green)">
+            <h3 style="color:var(--green);font-size:22px">➕ 4. Addition &amp; Subtraction Tricks (Adjustment)</h3>
+            <p style="font-size:15px;line-height:1.5">Avoid borrowing hard numbers by adjusting both sides equally:</p>
+            <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:12px">
+              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
+                <b>Make 10 / 100 First:</b> Group numbers that sum to 10 or 100.<br/>
+              </div>
+              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
+                <b>Easier Subtraction:</b> Add same amount to both numbers.<br/>
+                <code style="color:var(--accent);font-size:16px">83 − 48 ➔ 85 − 50 = 35</code>
+              </div>
+            </div>
           </div>
-          <div class="panel">
-            <h3 style="color:var(--purple)">5. Fractions &amp; Divisibility Rules</h3>
-            <p><b>Butterfly Method:</b> Cross multiply and multiply denominators to add/subtract fractions with different bottoms. <b>Divisibility by 3 &amp; 9:</b> If sum of digits divides by 3 or 9, the number does too. <b>Divisibility by 4:</b> Look at last two digits.</p>
-          </div>
+
         </div>
 
-        <div class="panel" style="border:2px solid var(--accent);background:rgba(21,25,56,.95)">
-          <h2>🏆 Try a Quick Mental Maths Challenge</h2>
-          <p class="sub" style="margin-bottom:14px">Test your shortcut skills with these 5 questions!</p>
+        <div class="panel" style="border:3px solid var(--accent);background:rgba(21,25,56,.96);padding:24px">
+          <div style="text-align:center;margin-bottom:18px">
+            <h2 style="font-size:28px;color:var(--accent);margin:0">🏆 5-Question Mental Maths Challenge Arena</h2>
+            <p class="sub" style="margin-top:4px">Put your shortcut skills to the test! Explanations provided after submission.</p>
+          </div>
           
           ${SHORTCUT_TEST_QUESTIONS.map(q=>`
-            <div style="background:rgba(255,255,255,.06);border-radius:14px;padding:14px;margin-bottom:12px">
-              <div style="font-family:var(--head);font-size:18px;margin-bottom:8px">${q.q}</div>
-              <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <div style="background:rgba(255,255,255,.06);border-radius:16px;padding:16px;margin-bottom:14px;border:1px solid rgba(255,255,255,.1)">
+              <div style="font-family:var(--head);font-size:20px;margin-bottom:10px;color:#fff">${q.q}</div>
+              <div style="display:flex;gap:12px;flex-wrap:wrap">
                 ${q.options.map(opt=>{
                   const selected = shortcutQuizState.answers[q.id]===opt;
                   const isCorrect = shortcutQuizState.submitted && opt===q.correct;
                   const isWrong = shortcutQuizState.submitted && selected && !isCorrect;
-                  let btnStyle = selected ? "background:var(--cyan);color:#09203f;border-color:#fff" : "";
-                  if(isCorrect) btnStyle="background:var(--green);color:#fff;border-color:#fff";
-                  if(isWrong) btnStyle="background:var(--red);color:#fff;border-color:#fff";
+                  let btnStyle = selected ? "background:var(--cyan);color:#09203f;border-color:#fff;font-weight:700" : "";
+                  if(isCorrect) btnStyle="background:var(--green);color:#fff;border-color:#fff;font-weight:700";
+                  if(isWrong) btnStyle="background:var(--red);color:#fff;border-color:#fff;font-weight:700";
                   return `<button class="opt-btn" style="${btnStyle}" onclick="selectShortcutOpt(${q.id}, '${opt}')" ${shortcutQuizState.submitted?'disabled':''}>${opt}</button>`;
                 }).join('')}
               </div>
               ${shortcutQuizState.submitted ? `
-                <div style="margin-top:8px;font-size:14px;color:${shortcutQuizState.answers[q.id]===q.correct?'var(--green)':'var(--orange)'}">
-                  <b>Shortcut explanation:</b> ${q.shortcut}
+                <div style="margin-top:10px;padding:10px;background:rgba(0,0,0,.3);border-radius:10px;font-size:14.5px;color:${shortcutQuizState.answers[q.id]===q.correct?'var(--green)':'var(--orange)'}">
+                  <b>💡 Method &amp; Shortcut Explanation:</b> ${q.shortcut}
                 </div>
               `:''}
             </div>
           `).join('')}
 
-          <div style="text-align:center;margin-top:20px">
+          <div style="text-align:center;margin-top:24px">
             ${!shortcutQuizState.submitted ? `
-              <button class="big-go" style="max-width:300px;margin:0 auto" onclick="submitShortcutTest()">Check My Answers</button>
+              <button class="big-go" style="max-width:320px;margin:0 auto" onclick="submitShortcutTest()">Check My Answers</button>
             ` : `
-              <div style="font-family:var(--head);font-size:22px;margin-bottom:12px">Your Score: ${shortcutQuizState.score}/5 ⭐</div>
-              <button class="big-go" style="max-width:300px;margin:0 auto;background:linear-gradient(135deg,#3b82f6,#1d4ed8)" onclick="resetShortcutTest()">Try Again</button>
+              <div style="font-family:var(--head);font-size:24px;margin-bottom:12px;color:var(--accent)">Your Final Score: ${shortcutQuizState.score}/5 ⭐</div>
+              <button class="big-go" style="max-width:320px;margin:0 auto;background:linear-gradient(135deg,#3b82f6,#1d4ed8)" onclick="resetShortcutTest()">Try Challenge Again</button>
             `}
+          </div>
+        </div>
+      </div></div>
+    `;
+  } else if(screen==="VISUAL_MATH"){
+    const st = visualMathState;
+    html+=`
+      <div class="scroll"><div class="wrap">
+        <div class="section-head">
+          <div>
+            <h1>🎨 Visual Addition &amp; Subtraction Lab</h1>
+            <p class="sub">Learn how adding and subtracting work using number lines and counting objects!</p>
+          </div>
+          <button class="btn-pill" onclick="goTo('HOME')">← Home</button>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-bottom:16px">
+          <button class="btn-pill ${st.mode==='numberline'?'btn-auth':''}" onclick="initVisualMath('numberline')">📈 Number Line Hopper</button>
+          <button class="btn-pill ${st.mode==='objects'?'btn-auth':''}" onclick="initVisualMath('objects')">🍎 Object Counting &amp; Math</button>
+        </div>
+
+        <div class="panel" style="text-align:center;padding:24px">
+          ${st.mode==='numberline' ? `
+            <h3 style="color:var(--cyan);font-size:22px;margin-bottom:8px">Number Line Hopper (${st.start} ${st.op} ${st.hop} = ?)</h3>
+            <p class="sub" style="margin-bottom:20px">Start at <b>${st.start}</b>, then hop <b>${st.op}${st.hop}</b> steps ${st.op==='+'?'forward':'backward'} along the number line!</p>
+            
+            <div style="display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:20px 0;padding:20px;background:rgba(0,0,0,.3);border-radius:16px">
+              ${Array.from({length:16}, (_,i)=>i).map(n=>{
+                const isStart = n===st.start;
+                const isTarget = st.isCorrect && n===st.target;
+                return `
+                  <div style="width:38px;height:48px;border-radius:8px;background:${isStart?'var(--accent)':isTarget?'var(--green)':'rgba(255,255,255,.1)'};color:${isStart||isTarget?'#111':'#fff'};display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--head);font-weight:700;border:2px solid rgba(255,255,255,.2)">
+                    <span style="font-size:16px">${n}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <p style="font-size:15px;color:#cbd5e1">💡 <b>How it works:</b> When you add (+), hop forward to the right. When you subtract (-), hop backward to the left!</p>
+          ` : `
+            <h3 style="color:var(--pink);font-size:22px;margin-bottom:8px">Object Math (${st.groupA} ${st.op} ${st.groupB} = ?)</h3>
+            <p class="sub" style="margin-bottom:20px">${st.op==='+'?'Count the groups together to find the total sum!':'Take away objects to see what is left!'}</p>
+
+            <div style="font-size:32px;margin:16px 0;padding:16px;background:rgba(0,0,0,.3);border-radius:16px">
+              <div>${st.objType.repeat(st.groupA)} <span style="color:var(--accent)">${st.op}</span> ${st.objType.repeat(st.groupB)}</div>
+            </div>
+            <p style="font-size:15px;color:#cbd5e1">💡 <b>How it works:</b> Addition (+) means joining groups together. Subtraction (-) means crossing out items!</p>
+          `}
+
+          <div style="margin:20px 0">
+            <div style="font-family:var(--head);font-size:28px;margin-bottom:10px">Your Answer: <span style="color:var(--accent);border-bottom:3px solid var(--accent);padding:0 12px">${st.userAns||'?'}</span></div>
+            <div style="font-family:var(--head);font-size:20px;color:${st.isCorrect===true?'var(--green)':st.isCorrect===false?'var(--red)':'var(--cyan)'};min-height:28px;margin-bottom:16px">${st.feedback}</div>
+
+            <div style="display:grid;grid-template-columns:repeat(3,70px);gap:8px;justify-content:center;max-width:240px;margin:0 auto">
+              ${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button class="key" style="height:50px;font-size:20px" onclick="pressVisualKey('${n}')">${n}</button>`).join('')}
+              <button class="key fn" style="height:50px;font-size:16px" onclick="visualMathState.userAns='';render()">Clear</button>
+              <button class="key go" style="height:50px;font-size:16px;grid-column:span 2" onclick="submitVisualAnswer()">Enter ↵</button>
+            </div>
           </div>
         </div>
       </div></div>
@@ -875,6 +996,81 @@ function render(){
 
   appEl.innerHTML=html;
 }
+
+let visualMathState = {
+  mode: 'numberline',
+  start: 3,
+  hop: 4,
+  op: '+',
+  target: 7,
+  objType: '🍎',
+  groupA: 3,
+  groupB: 4,
+  userAns: '',
+  feedback: '',
+  isCorrect: null
+};
+
+function initVisualMath(mode='numberline'){
+  visualMathState.mode = mode;
+  if(mode==='numberline'){
+    visualMathState.op = pick(['+','-']);
+    if(visualMathState.op==='+'){
+      visualMathState.start = ri(1, 8);
+      visualMathState.hop = ri(1, 5);
+      visualMathState.target = visualMathState.start + visualMathState.hop;
+    } else {
+      visualMathState.start = ri(6, 12);
+      visualMathState.hop = ri(1, 5);
+      visualMathState.target = visualMathState.start - visualMathState.hop;
+    }
+  } else {
+    visualMathState.objType = pick(['⭐','🍎','🧁','🍪','🚗','⚽']);
+    visualMathState.groupA = ri(1, 6);
+    visualMathState.groupB = ri(1, 6);
+    visualMathState.op = pick(['+','-']);
+    if(visualMathState.op==='-') {
+      if(visualMathState.groupA < visualMathState.groupB) [visualMathState.groupA, visualMathState.groupB] = [visualMathState.groupB, visualMathState.groupA];
+      visualMathState.target = visualMathState.groupA - visualMathState.groupB;
+    } else {
+      visualMathState.target = visualMathState.groupA + visualMathState.groupB;
+    }
+  }
+  visualMathState.userAns = '';
+  visualMathState.feedback = '';
+  visualMathState.isCorrect = null;
+  render();
+}
+window.initVisualMath=initVisualMath;
+
+function pressVisualKey(k){
+  SFX.tap();
+  visualMathState.userAns += k;
+  render();
+}
+window.pressVisualKey=pressVisualKey;
+
+function submitVisualAnswer(){
+  const num = parseInt(visualMathState.userAns);
+  const correct = num === visualMathState.target;
+  const ch = activeChild();
+  if(correct){
+    SFX.good();
+    visualMathState.isCorrect = true;
+    visualMathState.feedback = `🎉 Brilliant! Correct! ${visualMathState.target} is right. +10 Coins!`;
+    ch.coins += 10;
+    ch.xp += 15;
+    saveMem();
+    spawnSparkles();
+    setTimeout(()=>initVisualMath(visualMathState.mode), 1600);
+  } else {
+    SFX.bad();
+    visualMathState.isCorrect = false;
+    visualMathState.feedback = `Not quite! Remember: ${visualMathState.mode==='numberline'?'count the hops along the number line!':'count all the items together!'}`;
+  }
+  render();
+}
+window.submitVisualAnswer=submitVisualAnswer;
 
 let shortcutQuizState = { answers: {}, submitted: false, score: 0 };
 const SHORTCUT_TEST_QUESTIONS=[
@@ -937,7 +1133,7 @@ function startLevel(lvl){
   const avgAcc = count > 0 ? (totalAcc/count) : 0.8;
   const qCount = avgAcc > 0.85 ? 4 : avgAcc < 0.65 ? 10 : 6;
 
-  playQuestions=Array.from({length:qCount},()=>generateAdaptiveQuestion(ch));
+  playQuestions=Array.from({length:qCount},()=>generateAdaptiveQuestion(ch, lvl));
   playIdx=0; playCorrect=0; playStreak=0; currentAns=""; playWorkingOpen=false;
   playTimer=180;
   if(playTimerInterval)clearInterval(playTimerInterval);
@@ -1137,18 +1333,119 @@ function renderProgressAnalysisView(){
 
 /* ================= MINI-CEO CURRICULUM ================= */
 const CEO_MODULES={
-  mod1:{title:"Module 1: Running a Business",icon:"🍋",subtitle:"Lemonade Stand Costs & Profit",htmlContent:`<p>Running a business means balancing costs and revenue to make a profit using math!</p>`},
-  mod2:{title:"Module 2: Financial Literacy",icon:"💰",subtitle:"4 Smart Money Buckets",htmlContent:`<p>Split money into Save (40%), Spend (30%), Invest (20%), and Give (10%).</p>`},
-  mod3:{title:"Module 3: Stock Market",icon:"📈",subtitle:"Stocks & Shares",htmlContent:`<p>Own shares of companies and learn about dividends.</p>`},
-  mod4:{title:"Module 4: Compound Interest",icon:"🚀",subtitle:"Rule of 72",htmlContent:`<p>Watch your savings multiply over time with interest.</p>`},
-  mod5:{title:"Module 5: 47 Boss Ideas",icon:"💡",subtitle:"Young Entrepreneur Menu",htmlContent:`<p>Explore maker, neighborhood, and food business ideas.</p>`}
+  mod1:{
+    title:"Module 1: The Lemonade Stand Challenge",
+    icon:"🍋",
+    subtitle:"How to make your very own pocket money profit!",
+    htmlContent:`
+      <div style="font-size:16px;line-height:1.6;color:#e2e8f0">
+        <p>Imagine it is a super sunny Saturday morning, and you decide to open a <b>Super Sippers Lemonade Stand</b>! Being a boss (an entrepreneur) is like being a superhero who solves a fun problem: thirsty neighbors!</p>
+        
+        <h3 style="color:var(--accent);margin-top:16px">Step 1: What You Spend (Costs)</h3>
+        <p>Before selling a single cup, you buy your yummy supplies:</p>
+        <ul style="margin:6px 0;padding-left:20px">
+          <li>1 bag of lemons = $4</li>
+          <li>1 bag of sugar = $2</li>
+          <li>1 pack of paper cups = $4</li>
+        </ul>
+        <p><b>Total Spent:</b> $4 + $2 + $4 = <b>$10</b>. This is your cost!</p>
+
+        <h3 style="color:var(--cyan);margin-top:16px">Step 2: What Goes in the Cash Box (Revenue)</h3>
+        <p>You sell each cup for $1.50. If you sell all 20 cups, all the money collecting in your cash box is called your <b>Revenue</b> ($30)!</p>
+
+        <h3 style="color:var(--green);margin-top:16px">Step 3: Finding Your Happy Profit!</h3>
+        <p>You have to pay back the $10 you borrowed for supplies first. What money is left over in your hand is your very own <b>Profit</b> to keep!</p>
+        <p style="background:rgba(34,197,94,.15);padding:10px 14px;border-radius:10px;border-left:4px solid var(--green)">
+          <b>$30 (Revenue) − $10 (Costs) = $20 Pure Profit! 🎉</b>
+        </p>
+      </div>
+    `
+  },
+  mod2:{
+    title:"Module 2: The 4 Magic Piggy Banks",
+    icon:"💰",
+    subtitle:"Smart money buckets for kids!",
+    htmlContent:`
+      <div style="font-size:16px;line-height:1.6;color:#e2e8f0">
+        <p>Getting birthday gifts or pocket money feels amazing! But what you do with it next makes you a true <b>Money Master</b>. Instead of spending it all on candy, try splitting every $10 into 4 magical buckets:</p>
+        <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:14px">
+          <div style="background:rgba(255,255,255,.06);padding:14px;border-radius:12px">
+            <h4 style="color:var(--cyan);margin:0 0 4px">1. Save (40%)</h4>
+            <p style="margin:0;font-size:14px">For big future dreams like a shiny new bicycle or skateboard!</p>
+          </div>
+          <div style="background:rgba(255,255,255,.06);padding:14px;border-radius:12px">
+            <h4 style="color:var(--pink);margin:0 0 4px">2. Spend (30%)</h4>
+            <p style="margin:0;font-size:14px">For fun treats right now like ice cream or cool stickers.</p>
+          </div>
+          <div style="background:rgba(255,255,255,.06);padding:14px;border-radius:12px">
+            <h4 style="color:var(--accent);margin:0 0 4px">3. Invest (20%)</h4>
+            <p style="margin:0;font-size:14px">Planting money seeds so they grow bigger over time.</p>
+          </div>
+          <div style="background:rgba(255,255,255,.06);padding:14px;border-radius:12px">
+            <h4 style="color:var(--green);margin:0 0 4px">4. Give (10%)</h4>
+            <p style="margin:0;font-size:14px">Sharing kindness by buying a gift for someone special.</p>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  mod3:{
+    title:"Module 3: Owning Tiny Pieces of Big Shops",
+    icon:"📈",
+    subtitle:"What are stocks and shares?",
+    htmlContent:`
+      <div style="font-size:16px;line-height:1.6;color:#e2e8f0">
+        <p>Have you ever visited your favorite toy store or ice cream shop and thought, <i>"I wish I owned this wonderful place!"</i>?</p>
+        <p>A <b>Stock</b> (or Share) is like owning a tiny puzzle piece of that big company! When the shop makes lots of happy customers and grows successful, your tiny puzzle pieces become more valuable too. That is how people build wealth for the future!</p>
+      </div>
+    `
+  },
+  mod4:{
+    title:"Module 4: The Magic Money Tree",
+    icon:"🚀",
+    subtitle:"Compound interest secrets",
+    htmlContent:`
+      <div style="font-size:16px;line-height:1.6;color:#e2e8f0">
+        <p>Imagine planting a magic money seed in your piggy bank. When you save your coins safely in a bank account, the bank gives you a tiny thank-you bonus (interest) for keeping them there.</p>
+        <p>Next year, your bonus coins <i>start earning their own bonus coins too!</i> That snowball effect is called <b>Compound Interest</b>—your money's secret superpower!</p>
+      </div>
+    `
+  },
+  mod5:{
+    title:"Module 5: Super Fun Boss Business Ideas",
+    icon:"💡",
+    subtitle:"Young entrepreneur menu",
+    htmlContent:`
+      <div style="font-size:16px;line-height:1.6;color:#e2e8f0">
+        <p>You can be a brilliant young boss right now! Here are fun ideas you can start with family and friends:</p>
+        <ul style="margin:8px 0;padding-left:20px;line-height:1.8">
+          <li>🎨 <b>Creative Maker:</b> Painting cute bookmarks, friendship bracelets, or greeting cards.</li>
+          <li>🐶 <b>Neighborhood Helper:</b> Helping neighbors walk friendly puppies or watering plants while they are away.</li>
+          <li>🍪 <b>Treat Stand:</b> Baking yummy weekend cookies or fresh fruit smoothies.</li>
+          <li>🌿 <b>Plant Nursery:</b> Growing baby green plants in decorated yogurt pots.</li>
+        </ul>
+      </div>
+    `
+  }
 };
+
 function openCeoLesson(key){
   activeCeoTopic=CEO_MODULES[key];
   screen="CEO_LESSON";
   render();
 }
 window.openCeoLesson=openCeoLesson;
+
+function completeCeoLesson(){
+  const ch=activeChild();
+  ch.coins+=25;
+  ch.xp+=15;
+  saveMem();
+  SFX.fanfare();
+  alert("🎉 Yay! Lesson completed! You earned +25 Coins & +15 XP!");
+  goTo('CEO');
+}
+window.completeCeoLesson=completeCeoLesson;
 
 function renderCeoLessonView(){
   const t=activeCeoTopic;
@@ -1160,7 +1457,7 @@ function renderCeoLessonView(){
       </div>
       <div class="panel" style="max-width:800px;margin:0 auto">
         ${t.htmlContent}
-        <button class="btn-pill" style="background:var(--accent);color:#201000;margin-top:16px" onclick="alert('Completed module! +25 Coins')">Complete Lesson →</button>
+        <button class="btn-pill" style="background:var(--accent);color:#201000;margin-top:20px;font-size:18px;padding:12px 24px" onclick="completeCeoLesson()">Complete Lesson &amp; Claim 25 🪙 →</button>
       </div>
     </div></div>
   `;
@@ -1221,9 +1518,9 @@ function openParentModal(){
   modal.className="modal-bg";
   modal.innerHTML=`
     <div class="modal-card">
-      <h2>🔒 Parent Dashboard (sere)</h2>
-      <p class="sub" style="margin-bottom:10px">Enter Parent Account Password (19921985 / 19851992)</p>
-      <input id="parent-pwd" type="password" placeholder="Password: 19921985" class="modal-input"/>
+      <h2>🔒 Parent Dashboard</h2>
+      <p class="sub" style="margin-bottom:10px">Enter Parent Account Password</p>
+      <input id="parent-pwd" type="password" placeholder="Password" class="modal-input"/>
       <div id="parent-err" class="pin-err"></div>
       <div style="display:grid;gap:8px;margin-top:10px">
         <button class="big-go" style="height:46px;font-size:18px;margin:0" onclick="handleParentLogin()">Open Parent Portal</button>
