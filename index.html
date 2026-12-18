@@ -513,7 +513,8 @@ function render(){
       <div class="hud-right">
         <div class="coin-pill">🪙 ${fmt(ch.coins)}</div>
         <div class="status-pill">⭐ Lvl ${Math.floor(ch.xp/100)+1} • ${rank.r.name}</div>
-        <button class="btn-pill btn-auth" onclick="openAuthModal()">${currentUser ? esc(currentUser.email.split('@')[0]) : 'Sign In'}</button>
+        <button class="btn-pill btn-auth" onclick="openAccountModal()">${isAuthed ? '👤 ' + esc(ch.name) : 'Sign In'}</button>
+        <button class="btn-pill" onclick="toggleSound()" title="Toggle Sound">${ch.sound?'🔊':'🔇'}</button>
         <button class="btn-pill btn-parent" onclick="openParentModal()">🔒 Parent</button>
       </div>
     </header>
@@ -525,6 +526,14 @@ function render(){
         <div class="profile-strip">
           ${MEM.profiles.map(p=>`<button class="prof-chip ${p.id===MEM.activeId?'active':''}" onclick="switchProfile('${p.id}')">${esc(p.name)}</button>`).join('')}
           <button class="prof-add" onclick="openAddProfileModal()">+ Add Student</button>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#f59e0b,#d97706);border-radius:18px;padding:12px 18px;margin-bottom:18px;box-shadow:0 6px 16px rgba(0,0,0,.3)">
+          <div>
+            <h3 style="font-family:var(--head);margin:0;font-size:18px;color:#1d0e00">🎁 Daily Reward Bonus!</h3>
+            <p style="margin:2px 0 0;font-size:14px;color:#2b1900">Claim free coins &amp; XP every day you play.</p>
+          </div>
+          <button class="btn-pill" style="background:#fff;color:#78350f;font-weight:700" onclick="claimDailyBonus()">Claim +25 🪙</button>
         </div>
 
         <div class="hero-banner">
@@ -1005,6 +1014,7 @@ function submitAnswer(){
     ch.topicStats[q.topic].correct++;
     ch.coins+=5;
     ch.xp+=10;
+    spawnSparkles();
     if(disp)disp.className="disp right";
     if(fb)fb.innerHTML=`<span class="feedback ok">Great job! Correct! 🎉</span>`;
     setTimeout(()=>{
@@ -1304,6 +1314,68 @@ onAuthStateChanged(auth, async(user)=>{
     render();
   }
 });
+
+function toggleSound(){
+  const ch=activeChild();
+  ch.sound = !ch.sound;
+  SFX.setMuted(!ch.sound);
+  saveMem();
+  render();
+}
+window.toggleSound=toggleSound;
+
+function openAccountModal(){
+  const ch=activeChild();
+  const modal=document.createElement("div");
+  modal.className="modal-bg";
+  modal.innerHTML=`
+    <div class="modal-card">
+      <h2>👤 Student Account</h2>
+      <p class="sub" style="margin-bottom:12px">Logged in as <b>${esc(ch.name)}</b> (${esc(ch.username)})</p>
+      <div style="display:grid;gap:10px;margin-top:14px">
+        <button class="big-go" style="height:44px;font-size:16px;margin:0;background:var(--cyan);color:#09203f" onclick="this.closest('.modal-bg').remove();openAuthModal(false);">Switch Account</button>
+        <button class="big-go" style="height:44px;font-size:16px;margin:0;background:var(--red)" onclick="isAuthed=false;this.closest('.modal-bg').remove();openAuthModal(true);">Sign Out</button>
+        <button class="btn-pill" style="width:100%;height:40px;justify-content:center;background:transparent" onclick="this.closest('.modal-bg').remove()">Close</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+}
+window.openAccountModal=openAccountModal;
+
+function claimDailyBonus(){
+  const ch=activeChild();
+  const today=todayStr();
+  if(ch.lastDaily===today){
+    alert("Daily bonus already claimed today! Come back tomorrow.");
+    return;
+  }
+  ch.lastDaily=today;
+  ch.coins+=25;
+  ch.xp+=20;
+  saveMem();
+  SFX.fanfare();
+  alert("🎉 Daily Bonus Claimed! +25 Coins & +20 XP!");
+  render();
+}
+window.claimDailyBonus=claimDailyBonus;
+
+function spawnSparkles(){
+  const disp = document.getElementById("ans-disp");
+  if(!disp) return;
+  const rect = disp.getBoundingClientRect();
+  for(let i=0; i<6; i++){
+    const s=document.createElement("div");
+    s.textContent=pick(["⭐","✨","🎉","⚡","🪙"]);
+    s.style.cssText=`position:fixed;left:${rect.left+rect.width/2}px;top:${rect.top}px;font-size:24px;pointer-events:none;z-index:999;transition:all 0.8s ease-out;`;
+    document.body.appendChild(s);
+    setTimeout(()=>{
+      s.style.transform=`translate(${(Math.random()-0.5)*140}px, -${60+Math.random()*80}px) scale(1.4)`;
+      s.style.opacity="0";
+    },20);
+    setTimeout(()=>s.remove(),800);
+  }
+}
 
 render();
 if(!isAuthed){
