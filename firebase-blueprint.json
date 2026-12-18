@@ -1,0 +1,35 @@
+{
+  "entities": {
+    "UserProfile": {
+      "name": "UserProfile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 50 },
+        "coins": { "type": "number" },
+        "xp": { "type": "number" },
+        "sound": { "type": "boolean" },
+        "equipped": { "type": "object" },
+        "owned": { "type": "object" },
+        "stageStars": { "type": "object" },
+        "ceoStars": { "type": "object" },
+        "bestBlitz": { "type": "number" },
+        "totalCorrect": { "type": "number" },
+        "totalAttempted": { "type": "number" },
+        "dayStreak": { "type": "number" },
+        "lastDay": { "type": "string", "maxLength": 30 },
+        "updatedAt": { "type": "string", "maxLength": 30 }
+      },
+      "required": ["uid", "username"]
+    }
+  },
+  "firestore": {
+    "paths": {
+      "/users/{userId}": {
+        "entity": "UserProfile",
+        "read": "request.auth != null && request.auth.uid == userId",
+        "write": "request.auth != null && request.auth.uid == userId"
+      }
+    }
+  }
+}
