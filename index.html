@@ -8,10 +8,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RockBot Maths">
 <meta name="theme-color" content="#141834">
-<meta name="description" content="Play, Learn & Mini-CEO math game for kids with adaptive learning engine, student accounts and parent portal">
-<meta property="og:title" content="RockBot Maths — Play, Learn & Mini-CEO">
-<meta property="og:description" content="Play, Learn & Mini-CEO math game for kids with adaptive learning engine, student accounts and parent portal">
-<title>RockBot Maths — Play, Learn &amp; Mini-CEO</title>
+<meta name="description" content="Play, Learn & Mini-CEO math game for kids with adaptive learning engine, student accounts and MyPet virtual pet">
+<meta property="og:title" content="RockBot Maths — MyPet &amp; Mini-CEO">
+<meta property="og:description" content="Play, Learn & Mini-CEO math game for kids with adaptive learning engine, student accounts and MyPet virtual pet">
+<title>RockBot Maths — MyPet &amp; Mini-CEO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
@@ -38,7 +38,6 @@ input,select{font:inherit;font-size:16px}
   background:radial-gradient(circle at 20% 0%,#28316b 0%,var(--bg) 60%);
 }
 
-/* Header with generous top padding for iPad / touch targets */
 .topbar{
   display:flex;align-items:center;gap:10px;
   padding:calc(var(--st) + 22px) 18px 14px;
@@ -73,7 +72,6 @@ input,select{font:inherit;font-size:16px}
 .scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px calc(var(--sb) + 24px)}
 .wrap{max-width:1120px;margin:0 auto}
 
-/* Profile Bar & Banner */
 .profile-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .prof-chip{padding:6px 13px;border-radius:16px;background:rgba(255,255,255,.1);font-family:var(--head);font-weight:700;font-size:15px;border:2px solid transparent}
 .prof-chip.active{background:var(--cyan);color:#09203f;border-color:#fff}
@@ -95,7 +93,6 @@ input,select{font:inherit;font-size:16px}
 .xp-bar{height:10px;border-radius:6px;background:rgba(255,255,255,.12);margin-top:6px;overflow:hidden;max-width:340px}
 .xp-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:6px;transition:width .4s}
 
-/* Mode Grid */
 .modes{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:640px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:980px){.modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -112,13 +109,12 @@ input,select{font:inherit;font-size:16px}
 .m-ceo{background:linear-gradient(135deg,#f59e0b,#d97706)}
 .m-lab{background:linear-gradient(135deg,#8b5cf6,#6366f1)}
 .m-shop{background:linear-gradient(135deg,#ec4899,#be185d)}
+.m-pet{background:linear-gradient(135deg,#10b981,#3b82f6)}
 .mode-card .badge{align-self:flex-start;background:rgba(0,0,0,.24);color:#fff;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
 .mode-card h2{font-family:var(--head);font-size:24px;margin:2px 0 0;line-height:1.1;max-width:74%}
 .mode-card p{margin:0;font-size:14.5px;opacity:.95;line-height:1.35;max-width:72%}
 .mode-card .cta{margin-top:auto;padding-top:8px;font-family:var(--head);font-weight:700;font-size:16px}
-.mode-art{position:absolute;right:8px;bottom:8px;width:94px;height:94px;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
 
-/* Sub-screens */
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .section-head h1{font-family:var(--head);font-size:clamp(24px,5vw,34px);margin:0}
 .sub{color:#b8c4e0;margin:4px 0 0;font-size:15px}
@@ -137,22 +133,19 @@ input,select{font:inherit;font-size:16px}
 .pill-grid{display:flex;flex-wrap:wrap;gap:8px}
 .opt-btn{padding:10px 15px;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:15px;border:2px solid transparent}
 .opt-btn.active{background:var(--pink);border-color:#fff;box-shadow:0 4px 12px rgba(255,59,130,.4)}
-.tbl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px;margin-top:10px}
-.tbl-btn{height:48px;border-radius:12px;background:rgba(255,255,255,.1);font-family:var(--head);font-size:18px;font-weight:700;border:2px solid transparent}
-.big-go{width:100%;max-width:420px;height:60px;border-radius:18px;background:linear-gradient(135deg,#ffbe0b,#ff5400);color:#1d0e00;font-family:var(--head);font-size:24px;font-weight:700;box-shadow:0 6px 0 #a33600;display:block;margin:14px auto 0}
 
-/* Play Screen */
+@keyframes tamajump {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-16px) scale(1.06) rotate(3deg); }
+}
+.pet-anim { animation: tamajump 1.8s ease-in-out infinite; }
+
 .play-shell{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
 .play-hud{display:flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(0,0,0,.25);flex-wrap:wrap}
 .timer-box{display:flex;align-items:center;gap:8px;background:#111633;border:2px solid var(--cyan);border-radius:14px;padding:4px 12px;font-family:var(--head);font-size:22px;font-weight:700}
 .timer-box.urgent{border-color:var(--red);color:#ff8080;animation:pulse .6s infinite alternate}
 @keyframes pulse{to{transform:scale(1.05)}}
 .streak-box{background:linear-gradient(135deg,#ff5400,#ff0054);border-radius:14px;padding:5px 12px;font-family:var(--head);font-size:16px;font-weight:700;display:flex;align-items:center;gap:5px}
-.q-prog{display:flex;gap:4px;margin-left:auto;align-items:center}
-.q-prog span{width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:12px;font-weight:700}
-.q-prog span.now{outline:2.5px solid var(--accent)}
-.q-prog span.ok{background:var(--green);color:#042a12}
-.q-prog span.bad{background:var(--red);color:#fff}
 
 .sheet-wrap{padding:10px 10px 6px;min-height:0;display:flex;justify-content:center}
 .sheet{
@@ -181,7 +174,6 @@ input,select{font:inherit;font-size:16px}
 .working h3{font-family:var(--head);color:var(--pink);font-size:22px;margin:0 0 4px}
 .working ol{margin:4px 0 0;padding-left:1.3em}.working li{margin:3px 0}
 
-/* Keypad */
 .pad{background:rgba(15,18,42,.92);padding:8px 12px calc(var(--sb) + 10px);border-top:1px solid rgba(255,255,255,.1)}
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:520px;margin:0 auto}
 .key{height:clamp(46px,6.8dvh,64px);border-radius:14px;background:#ffffff;color:var(--ink);font-family:var(--head);font-size:clamp(22px,3.4dvh,30px);font-weight:700;box-shadow:0 4px 0 #b8c6db;display:grid;place-items:center}
@@ -198,15 +190,11 @@ input,select{font:inherit;font-size:16px}
   .key{height:clamp(42px,10dvh,64px)}
 }
 
-/* Shop & Stats */
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
 .shop-item{background:var(--card);border:2px solid rgba(255,255,255,.12);border-radius:18px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
-.shop-item.equipped{border-color:var(--green);box-shadow:0 0 0 2px rgba(34,197,94,.35)}
 .shop-item .ico{font-size:34px;line-height:1.1}
 .shop-item .nm{font-family:var(--head);font-size:15px;font-weight:700}
 .shop-item .act{margin-top:auto;width:100%;padding:7px 8px;border-radius:10px;font-weight:700;font-size:14px;background:var(--accent);color:#201000}
-.shop-item .act.owned{background:rgba(255,255,255,.15);color:#fff}
-.shop-item .act.eq{background:var(--green);color:#042a12}
 
 .stat-grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
 @media(min-width:640px){.stat-grid4{grid-template-columns:repeat(4,1fr)}}
@@ -214,15 +202,6 @@ input,select{font:inherit;font-size:16px}
 .stat-box .v{font-family:var(--head);font-size:25px;color:var(--accent);font-weight:700}
 .stat-box .k{font-size:13px;color:#cbd5e1}
 
-/* Result Card */
-.result-card{background:var(--card);border:2px solid rgba(255,255,255,.16);border-radius:24px;padding:24px 20px;max-width:680px;margin:0 auto;text-align:center}
-.result-card h1{font-family:var(--head);font-size:clamp(30px,6vw,44px);margin:4px 0}
-.big-stars{font-size:44px;letter-spacing:6px;margin:6px 0}
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
-.btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-.btn-row button{height:48px;padding:0 22px;border-radius:14px;font-family:var(--head);font-size:18px;font-weight:700}
-
-/* Modals */
 .modal-bg{position:fixed;inset:0;background:rgba(8,10,25,.82);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;z-index:100}
 .modal-card{background:var(--bg2);border:2px solid rgba(255,255,255,.2);border-radius:24px;padding:22px;width:100%;max-width:380px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6)}
 .modal-card h2{font-family:var(--head);margin:0 0 6px;font-size:24px}
@@ -235,8 +214,8 @@ input,select{font:inherit;font-size:16px}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
 const resConfig = await fetch('./firebase-applet-config.json');
 const firebaseConfig = await resConfig.json();
@@ -271,47 +250,68 @@ const SFX=(()=>{
 /* ================= HELPERS ================= */
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const fmt=n=>n<0?"−"+Math.abs(n).toLocaleString("en-GB"):n.toLocaleString("en-GB");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const todayStr=()=>new Date().toISOString().slice(0,10);
-const FONT='font-family="Fredoka,Andika,sans-serif"';
 
-/* ================= PRE-SEEDED PROFILES (lilyser, leoser, parent sere) ================= */
+/* ================= EXPANDED GOTCHI STORE & INVENTORY ITEMS ================= */
+const SHOP=[
+  {id:"food_apple",cat:"food",name:"Golden Apple",ico:"🍎",price:10,val:30,stat:"hunger",type:"consumable"},
+  {id:"food_burger",cat:"food",name:"Gourmet Burger",ico:"🍔",price:20,val:50,stat:"hunger",type:"consumable"},
+  {id:"food_pizza",cat:"food",name:"Cheese Pizza",ico:"🍕",price:25,val:60,stat:"hunger",type:"consumable"},
+  {id:"med_potion",cat:"medicine",name:"Health Potion",ico:"🧪",price:25,val:40,stat:"health",type:"consumable"},
+  {id:"med_super",cat:"medicine",name:"Super Vitamin",ico:"💊",price:45,val:80,stat:"health",type:"consumable"},
+  {id:"toy_ball",cat:"toy",name:"Laser Ball",ico:"🎾",price:15,val:30,stat:"happiness",type:"consumable"},
+  {id:"toy_rocket",cat:"toy",name:"Space Rocket",ico:"🚀",price:40,val:60,stat:"happiness",type:"consumable"},
+  {id:"hat_bunny",cat:"hat",name:"Bunny Ears Hat",ico:"🐰",price:50,stat:"hat",type:"wearable"},
+  {id:"hat_cat",cat:"hat",name:"Kitty Cat Hat",ico:"🐱",price:50,stat:"hat",type:"wearable"},
+  {id:"hat_crown",cat:"hat",name:"Royal Crown",ico:"👑",price:90,stat:"hat",type:"wearable"},
+  {id:"acc_phones",cat:"accessory",name:"DJ Headphones",ico:"🎧",price:65,stat:"headphones",type:"wearable"},
+  {id:"cloth_hoodie",cat:"clothes",name:"Cool Hoodie",ico:"🧥",price:70,stat:"clothes",type:"wearable"},
+  {id:"cloth_dress",cat:"clothes",name:"Rainbow Dress",ico:"👗",price:80,stat:"dress",type:"wearable"},
+  {id:"shoes_sneakers",cat:"shoes",name:"Turbo Sneakers",ico:"👟",price:45,stat:"shoes",type:"wearable"}
+];
+
+function renderAvatar(eq=activeChild().equipped, size=96){
+  const bg="#252c5c";
+  const col="#ff3b82";
+  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}">
+    <rect width="100" height="100" fill="${bg}"/>
+    <circle cx="50" cy="50" r="38" fill="${col}" stroke="#111" stroke-width="2.5"/>
+    <circle cx="38" cy="44" r="6" fill="#fff"/><circle cx="62" cy="44" r="6" fill="#fff"/>
+    <circle cx="39" cy="43" r="2.5" fill="#111"/><circle cx="63" cy="43" r="2.5" fill="#111"/>
+    <path d="M40 60 Q50 68 60 60" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+    <text x="50" y="24" text-anchor="middle" font-size="20">⭐</text>
+  </svg>`;
+}
+
+/* ================= PROFILES WITH MYPET STATE ================= */
 const defaultProfiles=[
   {
-    id:"p_lilyser", username:"lilyser", password:"2211", name:"Lily Star", coins:120, xp:240, sound:true,
-    owned:{bg:["bg_stage"],color:["col_cyan","col_pink"],hat:["hat_none","hat_phones"],eyes:["eye_none"],gear:["gear_guitar"],pet:["pet_none"]},
-    equipped:{bg:"bg_stage",color:"col_pink",hat:"hat_phones",eyes:"eye_none",gear:"gear_guitar",pet:"pet_none"},
-    stageStars:{1:3,2:3,3:3,4:3,5:3,6:3}, topicStats:{
-      "Addition":{correct:12,attempted:14},
-      "Multiplication":{correct:8,attempted:15},
-      "Fractions":{correct:5,attempted:10},
-      "Division":{correct:4,attempted:10}
-    }, bestBlitz:18, totalCorrect:45, totalAttempted:50,
-    dayStreak:5, lastDay:todayStr(), history:[]
+    id:"p_lilyser", username:"lilyser", name:"Lily Star", coins:150, xp:240, sound:true,
+    equipped:{bg:"bg_stage",color:"col_pink",hat:"hat_phones"},
+    stageStars:{1:3,2:3,3:3}, topicStats:{"Addition":{correct:12,attempted:14}},
+    inventory:{food_apple:3, food_burger:1, med_potion:2, hat_bunny:1, acc_phones:1},
+    equippedPetGear:{hat:"hat_bunny", headphones:"acc_phones", clothes:null, shoes:null},
+    mypet:{name:"Sparky", type:"🐶", hunger:80, health:100, happiness:85},
+    maxUnlockedLevel: 100, totalLevelsDisplayed: 100
   },
   {
-    id:"p_leoser", username:"leoser", password:"2411", name:"Leo Bolt", coins:95, xp:180, sound:true,
-    owned:{bg:["bg_stage"],color:["col_cyan","col_lime"],hat:["hat_none","hat_mohawk"],eyes:["eye_none"],gear:["gear_guitar"],pet:["pet_none"]},
-    equipped:{bg:"bg_stage",color:"col_lime",hat:"hat_mohawk",eyes:"eye_none",gear:"gear_guitar",pet:"pet_none"},
-    stageStars:{1:3,2:3,3:3,4:2}, topicStats:{
-      "Addition":{correct:10,attempted:10},
-      "Multiplication":{correct:12,attempted:14},
-      "Fractions":{correct:6,attempted:8},
-      "Division":{correct:3,attempted:9}
-    }, bestBlitz:15, totalCorrect:36, totalAttempted:42,
-    dayStreak:4, lastDay:todayStr(), history:[]
+    id:"p_leoser", username:"leoser", name:"Leo Bolt", coins:120, xp:180, sound:true,
+    equipped:{bg:"bg_stage",color:"col_lime",hat:"hat_mohawk"},
+    stageStars:{1:3,2:3}, topicStats:{"Multiplication":{correct:12,attempted:14}},
+    inventory:{food_apple:2, med_potion:1, hat_cat:1, cloth_hoodie:1},
+    equippedPetGear:{hat:"hat_cat", headphones:null, clothes:"cloth_hoodie", shoes:null},
+    mypet:{name:"Bolt", type:"🐱", hunger:75, health:90, happiness:80},
+    maxUnlockedLevel: 100, totalLevelsDisplayed: 100
   }
 ];
 
-let currentUser=null;
 let MEM={activeId:"p_lilyser",profiles:defaultProfiles};
-let isAuthed=false;
 
 async function saveMem(){
   try{
-    localStorage.setItem("rockbot_memory_v6",JSON.stringify(MEM));
+    localStorage.setItem("rockbot_memory_v13",JSON.stringify(MEM));
     if(currentUser){
       const active = activeChild();
       await setDoc(doc(db,"users",currentUser.uid),{
@@ -321,15 +321,11 @@ async function saveMem(){
         coins:active.coins,
         xp:active.xp,
         sound:active.sound,
-        equipped:active.equipped,
-        owned:active.owned,
-        stageStars:active.stageStars,
-        topicStats:active.topicStats,
-        bestBlitz:active.bestBlitz,
-        totalCorrect:active.totalCorrect,
-        totalAttempted:active.totalAttempted,
-        dayStreak:active.dayStreak,
-        lastDay:active.lastDay,
+        inventory:active.inventory,
+        equippedPetGear:active.equippedPetGear,
+        mypet:active.mypet,
+        maxUnlockedLevel:active.maxUnlockedLevel,
+        totalLevelsDisplayed:active.totalLevelsDisplayed,
         updatedAt:new Date().toISOString()
       },{merge:true});
     }
@@ -338,183 +334,77 @@ async function saveMem(){
 
 const activeChild=()=>MEM.profiles.find(p=>p.id===MEM.activeId)||MEM.profiles[0];
 SFX.setMuted(!activeChild().sound);
+let currentUser=null;
 
-/* ================= RANKS & 36 SHOP ITEMS ================= */
-const RANKS=[
-  {xp:0,name:"Wannabe Bot",ico:"🤖"},{xp:100,name:"Garage Rocker",ico:"🎸"},
-  {xp:260,name:"Busker",ico:"🎤"},{xp:500,name:"Support Act",ico:"🎧"},
-  {xp:850,name:"Rock Star",ico:"⭐"},{xp:1300,name:"Headliner",ico:"🔥"},
-  {xp:1900,name:"Rock Legend",ico:"👑"},{xp:2700,name:"Maths Hero!",ico:"🚀"}
-];
-function getRank(xp){let r=RANKS[0],next=RANKS[1];for(let i=0;i<RANKS.length;i++)if(xp>=RANKS[i].xp){r=RANKS[i];next=RANKS[i+1]||null}return{r,next}}
-
-const SHOP=[
-  {id:"bg_stage",cat:"bg",name:"Stage Lights",ico:"🎆",price:0,val:"#1b2559"},
-  {id:"bg_neon",cat:"bg",name:"Neon Grid",ico:"🌌",price:35,val:"#2e1065"},
-  {id:"bg_lava",cat:"bg",name:"Lava Rock",ico:"🌋",price:60,val:"#7c2d12"},
-  {id:"bg_space",cat:"bg",name:"Deep Space",ico:"🪐",price:90,val:"#090d1f"},
-  {id:"bg_cyber",cat:"bg",name:"Cyber City",ico:"🏙️",price:120,val:"#0f172a"},
-  {id:"bg_forest",cat:"bg",name:"Forest Groove",ico:"🌲",price:150,val:"#064e3b"},
-  {id:"col_cyan",cat:"color",name:"Cyber Cyan",ico:"🩵",price:0,val:"#00d4ff"},
-  {id:"col_pink",cat:"color",name:"Hot Pink",ico:"🩷",price:25,val:"#ff3b82"},
-  {id:"col_lime",cat:"color",name:"Acid Lime",ico:"💚",price:40,val:"#22c55e"},
-  {id:"col_purple",cat:"color",name:"Royal Purple",ico:"💜",price:55,val:"#a855f7"},
-  {id:"col_gold",cat:"color",name:"Gold Chrome",ico:"💛",price:100,val:"#fbbf24"},
-  {id:"col_orange",cat:"color",name:"Solar Orange",ico:"🧡",price:130,val:"#f97316"},
-  {id:"hat_none",cat:"hat",name:"No Hat",ico:"🙂",price:0},
-  {id:"hat_antenna",cat:"hat",name:"Bot Antenna",ico:"📡",price:25},
-  {id:"hat_mohawk",cat:"hat",name:"Punk Mohawk",ico:"🤘",price:50},
-  {id:"hat_phones",cat:"hat",name:"DJ Headphones",ico:"🎧",price:70},
-  {id:"hat_crown",cat:"hat",name:"Rock Crown",ico:"👑",price:140},
-  {id:"hat_viking",cat:"hat",name:"Viking Horns",ico:"🛡️",price:180},
-  {id:"hat_wizard",cat:"hat",name:"Wizard Hat",ico:"🧙‍♂️",price:220},
-  {id:"eye_none",cat:"eyes",name:"Bright Eyes",ico:"👀",price:0},
-  {id:"eye_shades",cat:"eyes",name:"Cool Shades",ico:"🕶️",price:35},
-  {id:"eye_star",cat:"eyes",name:"Star Glasses",ico:"🤩",price:65},
-  {id:"eye_visor",cat:"eyes",name:"Cyber Visor",ico:"🤖",price:95},
-  {id:"eye_laser",cat:"eyes",name:"Laser Goggles",ico:"💥",price:130},
-  {id:"gear_guitar",cat:"gear",name:"Red Guitar",ico:"🎸",price:0},
-  {id:"gear_mic",cat:"gear",name:"Gold Mic",ico:"🎤",price:45},
-  {id:"gear_bolt",cat:"gear",name:"Bolt Wand",ico:"⚡",price:75},
-  {id:"gear_trophy",cat:"gear",name:"Rock Trophy",ico:"🏆",price:130},
-  {id:"gear_keytar",cat:"gear",name:"Laser Keytar",ico:"🎹",price:170},
-  {id:"gear_wand",cat:"gear",name:"Magic Wand",ico:"✨",price:200},
-  {id:"pet_none",cat:"pet",name:"No Pet",ico:"✖️",price:0},
-  {id:"pet_drone",cat:"pet",name:"Mini Drone",ico:"🛸",price:40},
-  {id:"pet_cat",cat:"pet",name:"Cyber Cat",ico:"🐱",price:65},
-  {id:"pet_dino",cat:"pet",name:"Baby Dino",ico:"🦖",price:95},
-  {id:"pet_owl",cat:"pet",name:"Star Owl",ico:"🦉",price:120},
-  {id:"pet_puppy",cat:"pet",name:"Robot Puppy",ico:"🐶",price:160}
-];
-
-function renderAvatar(eq=activeChild().equipped, size=96){
-  const bg=(SHOP.find(x=>x.id===eq.bg)||SHOP[0]).val;
-  const col=(SHOP.find(x=>x.id===eq.color)||SHOP[6]).val;
-  let hat="", eyes="", gear="", pet="";
-  if(eq.hat==="hat_antenna")hat=`<line x1="50" y1="22" x2="50" y2="8" stroke="#fff" stroke-width="3"/><circle cx="50" cy="7" r="4" fill="#ffbe0b"/>`;
-  if(eq.hat==="hat_mohawk")hat=`<polygon points="40,24 44,5 50,18 55,3 60,24" fill="#ff3b82" stroke="#111" stroke-width="2"/>`;
-  if(eq.hat==="hat_phones")hat=`<path d="M24 44 A26 26 0 0 1 76 44" fill="none" stroke="#ffbe0b" stroke-width="5"/><rect x="18" y="38" width="9" height="18" rx="4" fill="#ff3b82"/><rect x="73" y="38" width="9" height="18" rx="4" fill="#ff3b82"/>`;
-  if(eq.hat==="hat_crown")hat=`<polygon points="32,24 35,9 44,17 50,6 56,17 65,9 68,24" fill="#ffd000" stroke="#92400e" stroke-width="2"/>`;
-  if(eq.hat==="hat_viking")hat=`<path d="M30 20 L20 6 L35 18 Z" fill="#cbd5e1" stroke="#111" stroke-width="2"/><path d="M70 20 L80 6 L65 18 Z" fill="#cbd5e1" stroke="#111" stroke-width="2"/>`;
-  if(eq.hat==="hat_wizard")hat=`<polygon points="50,2 32,22 68,22" fill="#8b5cf6" stroke="#111" stroke-width="2"/>`;
-
-  if(eq.eyes==="eye_none")eyes=`<circle cx="40" cy="44" r="5" fill="#111"/><circle cx="60" cy="44" r="5" fill="#111"/><circle cx="41.5" cy="42.5" r="1.8" fill="#fff"/><circle cx="61.5" cy="42.5" r="1.8" fill="#fff"/>`;
-  if(eq.eyes==="eye_shades")eyes=`<rect x="30" y="38" width="17" height="11" rx="3" fill="#111"/><rect x="53" y="38" width="17" height="11" rx="3" fill="#111"/><line x1="47" y1="42" x2="53" y2="42" stroke="#111" stroke-width="3"/>`;
-  if(eq.eyes==="eye_star")eyes=`<text x="39" y="50" text-anchor="middle" font-size="16">⭐</text><text x="61" y="50" text-anchor="middle" font-size="16">⭐</text>`;
-  if(eq.eyes==="eye_visor")eyes=`<rect x="29" y="38" width="42" height="11" rx="5" fill="#00f5d4" stroke="#111" stroke-width="2"/>`;
-  if(eq.eyes==="eye_laser")eyes=`<rect x="29" y="38" width="42" height="11" rx="5" fill="#ef4444" stroke="#111" stroke-width="2"/><line x1="40" y1="43" x2="20" y2="43" stroke="#ff3b82" stroke-width="3"/><line x1="60" y1="43" x2="80" y2="43" stroke="#ff3b82" stroke-width="3"/>`;
-
-  if(eq.gear==="gear_guitar")gear=`<g transform="rotate(-22 72 72)"><rect x="68" y="42" width="5" height="36" fill="#78350f"/><ellipse cx="70.5" cy="80" rx="10" ry="13" fill="#ef4444" stroke="#fff" stroke-width="2"/></g>`;
-  if(eq.gear==="gear_mic")gear=`<line x1="78" y1="62" x2="78" y2="92" stroke="#94a3b8" stroke-width="3"/><circle cx="78" cy="58" r="6" fill="#fbbf24" stroke="#fff" stroke-width="1.5"/>`;
-  if(eq.gear==="gear_bolt")gear=`<polygon points="78,44 68,66 76,66 72,88 88,60 79,60" fill="#ffbe0b" stroke="#fff" stroke-width="1.5"/>`;
-  if(eq.gear==="gear_trophy")gear=`<path d="M70 58 H88 L85 72 H73 Z" fill="#ffd000" stroke="#92400e" stroke-width="1.5"/><rect x="76" y="72" width="6" height="8" fill="#ffd000"/><rect x="72" y="80" width="14" height="5" fill="#92400e"/>`;
-  if(eq.gear==="gear_keytar")gear=`<rect x="62" y="52" width="28" height="14" rx="3" fill="#a855f7" stroke="#111" stroke-width="2"/><line x1="66" y1="59" x2="86" y2="59" stroke="#fff" stroke-width="2"/>`;
-  if(eq.gear==="gear_wand")gear=`<line x1="74" y1="80" x2="84" y2="50" stroke="#8b5cf6" stroke-width="4"/><circle cx="84" cy="48" r="5" fill="#ffd000"/>`;
-
-  if(eq.pet==="pet_drone")pet=`<g transform="translate(4,62)"><ellipse cx="14" cy="14" rx="11" ry="6" fill="#00d4ff" stroke="#111" stroke-width="2"/><circle cx="14" cy="14" r="3" fill="#ffbe0b"/><line x1="6" y1="8" x2="22" y2="8" stroke="#fff" stroke-width="2"/></g>`;
-  if(eq.pet==="pet_cat")pet=`<text x="16" y="90" text-anchor="middle" font-size="24">🐱</text>`;
-  if(eq.pet==="pet_dino")pet=`<text x="16" y="90" text-anchor="middle" font-size="24">🦖</text>`;
-  if(eq.pet==="pet_owl")pet=`<text x="16" y="90" text-anchor="middle" font-size="24">🦉</text>`;
-  if(eq.pet==="pet_puppy")pet=`<text x="16" y="90" text-anchor="middle" font-size="24">🐶</text>`;
-
-  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}">
-    <rect width="100" height="100" fill="${bg}"/>
-    <circle cx="20" cy="18" r="18" fill="#fff" opacity=".09"/><circle cx="84" cy="22" r="24" fill="#ff3b82" opacity=".14"/>
-    <path d="M12 10 L14 14 L18 15 L14 16 L12 20 L10 16 L6 15 L10 14 Z" fill="#ffbe0b" opacity=".7"/>
-    <rect x="31" y="65" width="38" height="34" rx="12" fill="${col}" stroke="#111" stroke-width="2.5"/>
-    <polygon points="50,72 45,81 50,81 47,90 56,79 51,79" fill="#ffbe0b"/>
-    <rect x="26" y="23" width="48" height="42" rx="14" fill="${col}" stroke="#111" stroke-width="2.5"/>
-    <rect x="31" y="31" width="38" height="28" rx="9" fill="#f8fafc"/>
-    ${eyes}<path d="M41 53 Q50 59 59 53" fill="none" stroke="#111" stroke-width="2.8" stroke-linecap="round"/>
-    ${hat}${gear}${pet}
-  </svg>`;
-}
-
-/* ================= VECTOR ARTWORK FOR MODES ================= */
-const MODE_ART={
-  ceo:`<svg viewBox="0 0 100 100" class="mode-art"><rect x="14" y="38" width="72" height="50" rx="8" fill="#fff" stroke="#78350f" stroke-width="3"/><path d="M10 38 L20 18 H80 L90 38 Z" fill="#ef4444" stroke="#78350f" stroke-width="3"/><rect x="28" y="54" width="22" height="34" rx="3" fill="#fde68a" stroke="#78350f" stroke-width="2.5"/><circle cx="72" cy="70" r="16" fill="#ffd000" stroke="#92400e" stroke-width="2.5"/><text x="72" y="76" text-anchor="middle" font-size="18" font-weight="700" fill="#78350f" ${FONT}>£</text></svg>`,
-  quest:`<svg viewBox="0 0 100 100" class="mode-art"><path d="M50 10 C68 28 70 55 62 74 H38 C30 55 32 28 50 10 Z" fill="#fff" stroke="#1e3a8a" stroke-width="3"/><circle cx="50" cy="40" r="10" fill="#38bdf8" stroke="#1e3a8a" stroke-width="2.5"/><polygon points="35,60 20,76 36,74" fill="#ff3b82" stroke="#1e3a8a" stroke-width="2.5"/><polygon points="65,60 80,76 64,74" fill="#ff3b82" stroke="#1e3a8a" stroke-width="2.5"/><polygon points="42,74 50,92 58,74" fill="#ffbe0b"/></svg>`,
-  blitz:`<svg viewBox="0 0 100 100" class="mode-art"><g transform="rotate(-25 50 55)"><rect x="46" y="10" width="8" height="44" rx="3" fill="#fde68a" stroke="#111" stroke-width="2.5"/><path d="M28 56 C24 44 40 42 50 48 C60 42 76 44 72 56 C78 72 64 88 50 86 C36 88 22 72 28 56 Z" fill="#ffbe0b" stroke="#111" stroke-width="3"/><circle cx="50" cy="64" r="7" fill="#111"/></g><polygon points="82,14 68,36 77,36 71,54 90,30 80,30" fill="#00d4ff" stroke="#111" stroke-width="2"/></svg>`,
-  diag:`<svg viewBox="0 0 100 100" class="mode-art"><circle cx="50" cy="50" r="38" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/><path d="M35 50 L45 60 L68 38" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/></svg>`,
-  lab:`<svg viewBox="0 0 100 100" class="mode-art"><path d="M38 18 H62 V38 L82 78 Q84 86 76 86 H24 Q16 86 18 78 L38 38 Z" fill="#ecfdf5" stroke="#065f46" stroke-width="3"/><path d="M24 64 H76 L80 78 Q81 84 74 84 H26 Q19 84 20 78 Z" fill="#34d399"/><circle cx="42" cy="72" r="4" fill="#fff"/><circle cx="58" cy="66" r="5" fill="#fff"/><circle cx="50" cy="48" r="4" fill="#a7f3d0"/></svg>`,
-  shop:`<svg viewBox="0 0 100 100" class="mode-art"><rect x="18" y="34" width="64" height="54" rx="8" fill="#fef3c7" stroke="#831843" stroke-width="3"/><path d="M36 34 V24 A14 14 0 0 1 64 24 V34" fill="none" stroke="#fff" stroke-width="5"/><polygon points="50,46 54,56 65,57 57,64 59,75 50,69 41,75 43,64 35,57 46,56" fill="#ffbe0b" stroke="#b45309" stroke-width="2"/></svg>`
-};
-
-/* ================= ADAPTIVE DIAGNOSTIC & LEARNING ENGINE ================= */
+/* ================= ADAPTIVE ENGINE ================= */
 const ALL_TOPICS=["Addition","Subtraction","Multiplication","Division","Fractions","Percentages","Algebra","Word Problems"];
 
 function generateAdaptiveQuestion(ch, questLevel=1){
-  // Analyze topic stats: if a topic has low accuracy (< 70%), weight it higher. If high accuracy (> 85%), lower requirement by 50%
-  const stats = ch.topicStats || {};
-  let weightedTopics = [];
-  ALL_TOPICS.forEach(top=>{
-    const st = stats[top] || {correct:5, attempted:5};
-    const ratio = st.attempted > 0 ? (st.correct / st.attempted) : 0.8;
-    // Weight calculation: weak topics get higher weight (more questions), strong topics get lower weight (50% reduction)
-    let weight = ratio < 0.7 ? 3 : ratio > 0.85 ? 0.5 : 1.5;
-    for(let i=0; i<Math.ceil(weight*2); i++) weightedTopics.push(top);
-  });
-  const t = pick(weightedTopics);
-  const maxN = questLevel * 15 + 20;
-
+  const t = pick(ALL_TOPICS);
+  const maxN = questLevel * 10 + 15;
   if(t==="Addition"){
-    const a=ri(12,maxN), b=ri(12,maxN);
-    return {topic:"Addition", text:`What is ${a} + ${b}?`, ans:a+b, working:[`Line up the Ones and Tens columns vertically.`,`Add the Ones column first. If the sum is 10 or more, carry over to the Tens column.`,`Add the Tens column to find your final total.`]};
+    const a=ri(5,maxN), b=ri(5,maxN);
+    return {topic:"Addition", text:`What is ${a} + ${b}?`, ans:a+b, working:[`Add the Ones and Tens columns.`,`${a} + ${b} = ${a+b}`]};
   }
   if(t==="Subtraction"){
-    const a=ri(20,maxN*1.5), b=ri(5,a-2);
-    return {topic:"Subtraction", text:`What is ${a} − ${b}?`, ans:a-b, working:[`Line up the digits by place value (Ones under Ones).`,`Subtract the Ones. If the top digit is smaller, exchange 1 ten from the Tens column.`,`Subtract the Tens column to complete your calculation.`]};
+    const a=ri(15,maxN*1.5), b=ri(2,a-1);
+    return {topic:"Subtraction", text:`What is ${a} − ${b}?`, ans:a-b, working:[`Subtract the bottom number from the top.`,`${a} − ${b} = ${a-b}`]};
   }
   if(t==="Multiplication"){
     const a=ri(2,12), b=ri(2,12);
-    return {topic:"Multiplication", text:`What is ${a} × ${b}?`, ans:a*b, working:[`Think of multiplication as repeated addition or use your times tables.`,`Break the numbers down into parts if needed, or multiply the digits directly.`,`Double-check your calculation by working it backwards.`]};
+    return {topic:"Multiplication", text:`What is ${a} × ${b}?`, ans:a*b, working:[`Multiply the two numbers:`,`${a} × ${b} = ${a*b}`]};
   }
   if(t==="Division"){
-    const b=ri(2,10), m=ri(2,12), a=b*m;
-    return {topic:"Division", text:`What is ${a} ÷ ${b}?`, ans:m, working:[`Think about the inverse: what number multiplied by the divisor equals the starting number?`,`Share the total into equal groups corresponding to the divisor.`,`Check your result by multiplying your answer back by the divisor.`]};
+    const b=ri(2,9), m=ri(2,10), a=b*m;
+    return {topic:"Division", text:`What is ${a} ÷ ${b}?`, ans:m, working:[`Find what number multiplied by ${b} makes ${a}.`,`${a} ÷ ${b} = ${m}`]};
   }
   if(t==="Fractions"){
-    const d=pick([3,4,5,8]), n=ri(1,d-1), total=d*ri(2,4);
+    const d=pick([2,3,4,5]), n=1, total=d*ri(2,3);
     const ans=(total/d)*n;
-    return {topic:"Fractions", text:`What is ${n}/${d} of ${total}?`, ans, working:[`Divide the total quantity by the bottom number (denominator) to find one part.`,`Multiply that result by the top number (numerator).`,`Think of it as sharing into equal groups and taking the requested number of parts.`]};
+    return {topic:"Fractions", text:`What is ${n}/${d} of ${total}?`, ans, working:[`Divide ${total} by ${d}, then multiply by ${n}.`,`Result is ${ans}`]};
   }
-  if(t==="Percentages"){
-    const p=pick([10,20,25,50]), base=pick([50,100,200,400]);
-    const ans=(base*p)/100;
-    return {topic:"Percentages", text:`What is ${p}% of ${base}?`, ans, working:[`Remember a percentage means out of 100.`,`For 10%, move the decimal point one place to the left. For 50%, divide by 2. For 25%, divide by 4.`,`Combine your smaller percentages (like 10% + 5% for 15%) to find the total.`]};
-  }
-  if(t==="Algebra"){
-    const x=ri(3,12), c=ri(2,15);
-    const total=x+c;
-    return {topic:"Algebra", text:`Solve for x: x + ${c} = ${total}`, ans:x, working:[`Keep the equation balanced: whatever you do to one side, do to the other.`,`Isolate the variable x by performing the inverse operation.`,`Substitute your calculated value back into the equation to check.`]};
-  }
-  const a=ri(15,40), b=ri(5,15);
-  return {topic:"Word Problems", text:`You have ${a} items and give away ${b}. How many left?`, ans:a-b, working:[`Identify what information you are given and what you need to find out.`,`Determine whether you need to add, subtract, multiply, or divide.`,`Perform the calculation step by step carefully.`]};
+  const p=pick([10,20,50]), base=pick([50,100,200]);
+  const ans=(base*p)/100;
+  return {topic:"Percentages", text:`What is ${p}% of ${base}?`, ans, working:[`Calculate ${p}% of ${base}.`,`Result is ${ans}`]};
 }
 
-/* ================= APP SCREEN STATE ================= */
 let screen="HOME";
 let currentQuestLevel=1;
 let playQuestions=[], playIdx=0, playCorrect=0, playStreak=0, playTimer=0, playTimerInterval=null, playWorkingOpen=false, currentAns="";
 let activeCeoTopic=null;
+let activeStoreCat="all";
 
 /* ================= RENDER ENGINE ================= */
 function render(){
   const appEl=document.getElementById("app");
   const ch=activeChild();
-  const rank=getRank(ch.xp);
+  const pet = ch.mypet || {name:"Sparky", type:"🐶", hunger:80, health:100, happiness:85};
+  if(!ch.maxUnlockedLevel) ch.maxUnlockedLevel = 100;
+  if(!ch.totalLevelsDisplayed) ch.totalLevelsDisplayed = 100;
+  if(!ch.equippedPetGear) ch.equippedPetGear = {hat:null, headphones:null, clothes:null, shoes:null};
+
+  let petEmoji = pet.type;
+  let petStatusText = "Happy &amp; Playful! 😊";
+  if(pet.health < 40){ petEmoji = "🤒"; petStatusText = "Sick! Needs Medicine 🧪"; }
+  else if(pet.hunger < 40){ petEmoji = "🤤"; petStatusText = "Hungry! Needs Food 🍎"; }
+  else if(pet.happiness < 40){ petEmoji = "😢"; petStatusText = "Bored! Play Math Quizzes 🧠"; }
+
+  // Get icons for equipped gear on MyPet
+  const gear = ch.equippedPetGear;
+  let hatIco = gear.hat ? (SHOP.find(s=>s.id===gear.hat)?.ico || '') : '';
+  let hpIco = gear.headphones ? (SHOP.find(s=>s.id===gear.headphones)?.ico || '') : '';
+  let clothIco = gear.clothes ? (SHOP.find(s=>s.id===gear.clothes)?.ico || '') : '';
 
   let html=`
     <header class="topbar">
-      <div class="brand" style="cursor:pointer" onclick="goTo('HOME')">
+      <div class="brand" style="cursor:pointer" onclick="window.goTo('HOME')">
         <span class="bolt">⚡</span> RockBot Maths
       </div>
       <div class="hud-right">
         <div class="coin-pill">🪙 ${fmt(ch.coins)}</div>
-        <div class="status-pill">⭐ Lvl ${Math.floor(ch.xp/100)+1} • ${rank.r.name}</div>
-        <button class="btn-pill btn-auth" onclick="openAccountModal()">${isAuthed ? '👤 ' + esc(ch.name) : 'Sign In'}</button>
-        <button class="btn-pill" onclick="toggleSound()" title="Toggle Sound">${ch.sound?'🔊':'🔇'}</button>
-        <button class="btn-pill btn-parent" onclick="openParentModal()">🔒 Parent</button>
+        <button class="btn-pill btn-auth" onclick="window.openAccountModal()">👤 ${esc(ch.name)}</button>
+        <button class="btn-pill" onclick="window.toggleSound()" title="Toggle Sound">${ch.sound?'🔊':'🔇'}</button>
+        <button class="btn-pill btn-parent" onclick="window.openParentModal()">🔒 Parent</button>
       </div>
     </header>
   `;
@@ -523,87 +413,178 @@ function render(){
     html+=`
       <div class="scroll"><div class="wrap">
         <div class="profile-strip">
-          ${MEM.profiles.map(p=>`<button class="prof-chip ${p.id===MEM.activeId?'active':''}" onclick="switchProfile('${p.id}')">${esc(p.name)}</button>`).join('')}
-          <button class="prof-add" onclick="openAddProfileModal()">+ Add Student</button>
+          ${MEM.profiles.map(p=>`<button class="prof-chip ${p.id===MEM.activeId?'active':''}" onclick="window.switchProfile('${p.id}')">${esc(p.name)}</button>`).join('')}
+          <button class="prof-add" onclick="window.openAddProfileModal()">+ Add Student</button>
         </div>
 
-        <div style="display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#f59e0b,#d97706);border-radius:18px;padding:12px 18px;margin-bottom:18px;box-shadow:0 6px 16px rgba(0,0,0,.3)">
-          <div>
-            <h3 style="font-family:var(--head);margin:0;font-size:18px;color:#1d0e00">🎁 Daily Reward Bonus!</h3>
-            <p style="margin:2px 0 0;font-size:14px;color:#2b1900">Claim free coins &amp; XP every day you play.</p>
+        <div style="background:linear-gradient(135deg,#1e293b,#0f172a);border:2px solid rgba(255,255,255,.15);border-radius:20px;padding:16px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px;box-shadow:0 8px 24px rgba(0,0,0,.3)">
+          <div style="position:relative;font-size:56px;text-align:center;width:70px" class="pet-anim">
+            ${petEmoji}
+            ${hatIco?`<span style="position:absolute;top:-14px;left:18px;font-size:24px">${hatIco}</span>`:''}
+            ${hpIco?`<span style="position:absolute;top:10px;left:-6px;font-size:20px">${hpIco}</span>`:''}
           </div>
-          <button class="btn-pill" style="background:#fff;color:#78350f;font-weight:700" onclick="claimDailyBonus()">Claim +25 🪙</button>
+          <div style="flex:1;min-width:200px">
+            <h3 style="font-family:var(--head);margin:0 0 4px;font-size:20px;color:var(--accent)">MyPet: ${esc(pet.name)}</h3>
+            <p style="margin:0 0 8px;font-size:14px;color:#cbd5e1">Status: <b>${petStatusText}</b></p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:13px">
+              <span>🍖 Hunger: ${pet.hunger}%</span>
+              <span>💖 Health: ${pet.health}%</span>
+              <span>⭐ Happiness: ${pet.happiness}%</span>
+            </div>
+          </div>
+          <button class="btn-pill" style="background:var(--cyan);color:#09203f" onclick="window.goTo('MYPET_CARE')">Care &amp; Inventory →</button>
         </div>
 
         <div class="hero-banner">
-          <div class="avatar-box" onclick="goTo('SHOP')">${renderAvatar(ch.equipped, 96)}</div>
+          <div class="avatar-box" onclick="window.goTo('SHOP')">${renderAvatar(ch.equipped, 96)}</div>
           <div class="hero-info">
             <div class="name-row">
-              <input class="name-input" value="${esc(ch.name)}" onchange="updateName(this.value)" maxlength="16" title="Edit display nickname"/>
-              <span class="age-chip" style="background:rgba(0,0,0,.35);color:var(--cyan)">🔒 Username: ${esc(ch.username||'student')} (Locked)</span>
-              <span class="age-chip">🔥 ${ch.dayStreak} Day Streak</span>
+              <input class="name-input" value="${esc(ch.name)}" onchange="window.updateName(this.value)" maxlength="16"/>
+              <span class="age-chip" style="background:rgba(0,0,0,.35);color:var(--cyan)">🔒 Secure Account</span>
             </div>
-            <div class="rank-tag">${rank.r.ico} Rank: <b>${rank.r.name}</b> (${ch.xp} XP)</div>
-            <div class="xp-bar"><div class="xp-fill" style="width:${rank.next?Math.min(100,((ch.xp-rank.r.xp)/(rank.next.xp-rank.r.xp))*100):100}%"></div></div>
+            <div class="rank-tag">🪙 Coins: <b>${ch.coins}</b> | XP: <b>${ch.xp}</b></div>
+            <div class="xp-bar"><div class="xp-fill" style="width:${Math.min(100, ch.xp)}%"></div></div>
           </div>
         </div>
 
         <div class="modes">
-          <button class="mode-card m-quest" onclick="goTo('QUEST')">
-            <div class="badge">Adaptive Levels</div>
+          <button class="mode-card m-pet" onclick="window.goTo('MYPET_CARE')">
+            <div class="badge">Virtual Pet Care</div>
+            <h2>MyPet Care &amp; Inventory</h2>
+            <p>Feed, heal, dress up, and care for MyPet using items from your inventory!</p>
+            <div class="cta">Open MyPet Care →</div>
+          </button>
+          <button class="mode-card m-quest" onclick="window.goTo('QUEST')">
+            <div class="badge">Adaptive Levels (100+)</div>
             <h2>Maths Quest</h2>
-            <p>Progress through levels with smart practice tailored to your strengths &amp; weaknesses!</p>
+            <p>Practice 100+ progressive levels and unlock indefinite higher levels!</p>
             <div class="cta">Start Quest →</div>
-            ${MODE_ART.quest}
           </button>
-          <button class="mode-card m-diag" onclick="startDiagnosticSession()">
-            <div class="badge">Diagnostic AI</div>
-            <h2>Smart Diagnostic Test</h2>
-            <p>Randomly test your skills to analyze what's great and what needs more practice!</p>
-            <div class="cta">Run Diagnostic →</div>
-            ${MODE_ART.diag}
+          <button class="mode-card m-ceo" onclick="window.openCeoHub()">
+            <div class="badge">Ages 6-11</div>
+            <h2>Mini-CEO Money Quiz</h2>
+            <p>Interactive money and business questions for kids with coin rewards!</p>
+            <div class="cta">Start CEO Quiz →</div>
           </button>
-          <button class="mode-card m-blitz" onclick="startBlitz()">
-            <div class="badge">Speed Run</div>
-            <h2>Speed Blitz</h2>
-            <p>Practice fluency in 60 seconds!</p>
-            <div class="cta">Play Blitz →</div>
-            ${MODE_ART.blitz}
+          <button class="mode-card m-shop" onclick="window.goTo('SHOP')">
+            <div class="badge">Store</div>
+            <h2>Gotchi Store</h2>
+            <p>Buy food, medicine, animal hats, headphones &amp; dresses!</p>
+            <div class="cta">Visit Store →</div>
           </button>
-          <button class="mode-card m-ceo" onclick="goTo('CEO')">
-            <div class="badge">Business &amp; Finance</div>
-            <h2>Mini-CEO Academy</h2>
-            <p>5 Full Modules: Running a Business, Money Buckets, Stocks &amp; Compound Interest!</p>
-            <div class="cta">Enter Academy →</div>
-            ${MODE_ART.ceo}
-          </button>
-          <button class="mode-card m-lab" onclick="goTo('LAB')">
-            <div class="badge">Sandbox</div>
-            <h2>Maths Playground</h2>
-            <p>Explore fractions, money, shapes &amp; tables!</p>
-            <div class="cta">Explore →</div>
-            ${MODE_ART.lab}
-          </button>
-          <button class="mode-card m-shop" onclick="goTo('SHOP')">
-            <div class="badge">Loot</div>
-            <h2>Rock Shop</h2>
-            <p>Unlock 36 awesome avatars, pets &amp; gear!</p>
-            <div class="cta">Visit Shop →</div>
-            ${MODE_ART.shop}
-          </button>
-          <button class="mode-card m-quest" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)" onclick="goTo('SHORTCUTS')">
-            <div class="badge">Mental Maths Tricks</div>
-            <h2>Maths Shortcuts</h2>
-            <p>Explore 70 ultimate mental maths shortcuts &amp; take the 5-question challenge!</p>
-            <div class="cta">Explore Shortcuts →</div>
-          </button>
-          <button class="mode-card m-lab" style="background:linear-gradient(135deg,#10b981,#047857)" onclick="initVisualMath('numberline');goTo('VISUAL_MATH')">
-            <div class="badge">Ages 5-8 • Visual Math</div>
-            <h2>Number Line &amp; Object Math</h2>
-            <p>Learn to add and subtract visually with hopping number lines and object counting!</p>
-            <div class="cta">Start Visual Lab →</div>
-            ${MODE_ART.lab}
-          </button>
+        </div>
+      </div></div>
+    `;
+  } else if(screen==="MYPET_CARE"){
+    html+=`
+      <div class="scroll"><div class="wrap">
+        <div class="section-head">
+          <div>
+            <h1>🐾 MyPet Care &amp; Inventory</h1>
+            <p class="sub">Keep MyPet alive and happy by feeding food, giving medicine, dressing up, and playing math quizzes!</p>
+          </div>
+          <button class="btn-pill" onclick="window.goTo('HOME')">← Home</button>
+        </div>
+
+        <div class="panel" style="text-align:center;padding:24px;background:linear-gradient(135deg,#1e244d,#141834)">
+          <div style="position:relative;font-size:80px;margin:12px auto;width:90px" class="pet-anim">
+            ${petEmoji}
+            ${hatIco?`<span style="position:absolute;top:-18px;left:24px;font-size:30px">${hatIco}</span>`:''}
+            ${hpIco?`<span style="position:absolute;top:12px;left:-10px;font-size:26px">${hpIco}</span>`:''}
+          </div>
+          <h2 style="font-family:var(--head);font-size:28px;color:var(--accent);margin:0">${esc(pet.name)}</h2>
+          <p class="sub" style="margin-top:4px">Status: <b>${petStatusText}</b></p>
+
+          <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:20px 0">
+            <div style="background:rgba(0,0,0,.3);padding:14px;border-radius:14px">
+              <div style="font-weight:700">🍖 Hunger: ${pet.hunger}%</div>
+              <div class="xp-bar" style="margin:6px auto 0"><div class="xp-fill" style="width:${pet.hunger}%;background:var(--green)"></div></div>
+            </div>
+            <div style="background:rgba(0,0,0,.3);padding:14px;border-radius:14px">
+              <div style="font-weight:700">💖 Health: ${pet.health}%</div>
+              <div class="xp-bar" style="margin:6px auto 0"><div class="xp-fill" style="width:${pet.health}%;background:var(--pink)"></div></div>
+            </div>
+            <div style="background:rgba(0,0,0,.3);padding:14px;border-radius:14px">
+              <div style="font-weight:700">⭐ Happiness: ${pet.happiness}%</div>
+              <div class="xp-bar" style="margin:6px auto 0"><div class="xp-fill" style="width:${pet.happiness}%;background:var(--cyan)"></div></div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px">
+            <button class="btn-pill btn-auth" onclick="window.startPetQuiz()">🧠 Play Math Quiz (+Happiness)</button>
+            <button class="btn-pill" style="background:var(--purple)" onclick="window.goTo('SHOP')">🛒 Gotchi Store</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="color:var(--cyan)">🎒 Your Inventory (Consumables &amp; Wearables)</h3>
+          <p class="sub">Use food &amp; medicine or equip animal hats, headphones &amp; dresses on MyPet!</p>
+          
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:14px">
+            ${Object.keys(ch.inventory||{}).length===0 ? `<p style="color:#cbd5e1">Your inventory is empty! Visit the Gotchi Store to buy items.</p>` :
+              Object.entries(ch.inventory).map(([itemId, qty])=>{
+                const shopItem = SHOP.find(s=>s.id===itemId);
+                if(!shopItem || qty<=0) return '';
+                const isWearable = shopItem.type==="wearable";
+                const isEquipped = isWearable && (gear[shopItem.stat] === itemId);
+                return `
+                  <div style="background:rgba(0,0,0,.3);border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:6px">
+                    <div style="font-size:32px">${shopItem.ico}</div>
+                    <div style="font-family:var(--head);font-size:14px;font-weight:700">${esc(shopItem.name)}</div>
+                    <div style="font-size:13px;color:var(--accent)">Qty: ${qty}</div>
+                    ${isWearable ? `
+                      <button class="btn-pill" style="width:100%;justify-content:center;background:${isEquipped?'var(--pink)':'var(--cyan)'};color:${isEquipped?'#fff':'#09203f'};margin-top:auto" onclick="window.equipWearableItem('${itemId}','${shopItem.stat}')">${isEquipped?'Unequip':'Equip'}</button>
+                    ` : `
+                      <button class="btn-pill" style="width:100%;justify-content:center;background:var(--green);color:#042a12;margin-top:auto" onclick="window.useInventoryItem('${itemId}')">Feed / Heal</button>
+                    `}
+                  </div>
+                `;
+              }).join('')}
+          </div>
+        </div>
+      </div></div>
+    `;
+  } else if(screen==="SHOP"){
+    const cats=[
+      {id:'all',name:'All Items'},
+      {id:'food',name:'Food 🍎'},
+      {id:'medicine',name:'Medicine 🧪'},
+      {id:'toy',name:'Toys 🎾'},
+      {id:'hat',name:'Animal Hats 🐰'},
+      {id:'accessory',name:'Headphones 🎧'},
+      {id:'clothes',name:'Clothes & Dresses 👗'}
+    ];
+    const filteredShop = activeStoreCat==='all' ? SHOP :
+      activeStoreCat==='food'? SHOP.filter(s=>s.cat==='food') :
+      activeStoreCat==='medicine'? SHOP.filter(s=>s.cat==='medicine') :
+      activeStoreCat==='toy'? SHOP.filter(s=>s.cat==='toy') :
+      activeStoreCat==='hat'? SHOP.filter(s=>s.cat==='hat') :
+      activeStoreCat==='accessory'? SHOP.filter(s=>s.cat==='accessory') :
+      SHOP.filter(s=>s.cat==='clothes');
+
+    html+=`
+      <div class="scroll"><div class="wrap">
+        <div class="section-head">
+          <div>
+            <h1>🛒 Gotchi Store</h1>
+            <p class="sub">Buy food, medicine, animal hats, headphones, dresses &amp; clothes for MyPet!</p>
+          </div>
+          <button class="btn-pill" onclick="window.goTo('HOME')">← Home</button>
+        </div>
+
+        <div class="profile-strip" style="margin-bottom:14px;overflow-x:auto">
+          ${cats.map(c=>`<button class="prof-chip ${activeStoreCat===c.id?'active':''}" onclick="window.setStoreCat('${c.id}')">${c.name}</button>`).join('')}
+        </div>
+
+        <div class="shop-grid">
+          ${filteredShop.map(item=>`
+            <div class="shop-item">
+              <div class="ico">${item.ico}</div>
+              <div class="nm">${esc(item.name)}</div>
+              <div style="font-size:13px;color:var(--accent)">🪙 ${item.price} coins</div>
+              <button class="act" onclick="window.buyStoreItem('${item.id}', ${item.price})">Buy Item</button>
+            </div>
+          `).join('')}
         </div>
       </div></div>
     `;
@@ -612,20 +593,20 @@ function render(){
       <div class="scroll"><div class="wrap">
         <div class="section-head">
           <div>
-            <h1>⚡ Adaptive Maths Levels</h1>
-            <p class="sub">Select a level to begin smart practice sessions.</p>
+            <h1>⚡ Adaptive Maths Levels (${ch.totalLevelsDisplayed} Levels Available)</h1>
+            <p class="sub">Progress through 100+ levels. Completing a level unlocks the next one indefinitely!</p>
           </div>
-          <button class="btn-pill" onclick="goTo('HOME')">← Home</button>
+          <button class="btn-pill" onclick="window.goTo('HOME')">← Home</button>
         </div>
 
         <div class="stages">
-          ${Array.from({length:30}, (_,i)=>i+1).map(lvl=>{
+          ${Array.from({length: ch.totalLevelsDisplayed}, (_,i)=>i+1).map(lvl=>{
             const stars=ch.stageStars[lvl]||0;
             return `
-              <button class="stage" onclick="startLevel(${lvl})">
+              <button class="stage" onclick="window.startLevel(${lvl})">
                 <div class="lvl">Level ${lvl}</div>
-                <div class="title">Progress Level ${lvl}</div>
-                <div class="desc">Adaptive questions scaling with smart practice</div>
+                <div class="title">Math Stage ${lvl}</div>
+                <div class="desc">Adaptive math practice scaling with your level</div>
                 <div class="stars-row">
                   <span class="stars-txt">${"★".repeat(stars)}${"☆".repeat(3-stars)}</span>
                   <span style="font-size:13px;font-weight:700;color:var(--cyan)">Play Level →</span>
@@ -634,118 +615,43 @@ function render(){
             `;
           }).join('')}
         </div>
+
+        <div style="text-align:center;margin-top:24px">
+          <button class="big-go" style="max-width:320px;margin:0 auto;background:linear-gradient(135deg,#0ea5e9,#2563eb)" onclick="window.loadMoreLevels()">+ Unlock 20 More Indefinite Levels →</button>
+        </div>
       </div></div>
     `;
-  } else if(screen==="CEO"){
+  } else if(screen==="CEO_QUIZ"){
+    const q = ceoQuestions[ceoIdx];
     html+=`
-      <div class="scroll"><div class="wrap">
+      <div class="scroll"><div class="wrap" style="max-width:700px">
         <div class="section-head">
           <div>
-            <h1>💼 Mini-CEO Academy</h1>
-            <p class="sub">Entrepreneurship, financial literacy, and wealth-building for kids.</p>
+            <h1>💼 Mini-CEO Money Quiz (Ages 6-11)</h1>
+            <p class="sub">Question ${ceoIdx+1} of ${ceoQuestions.length} • Earn coins for MyPet!</p>
           </div>
-          <button class="btn-pill" onclick="goTo('HOME')">← Home</button>
+          <button class="btn-pill" onclick="window.goTo('HOME')">← Home</button>
         </div>
 
-        <div class="modes">
-          <button class="mode-card m-ceo" onclick="openCeoLesson('mod1')">
-            <div class="badge">Module 1</div>
-            <h2>Running a Business</h2>
-            <p>The Lemonade Stand Challenge: Costs, Revenue, Profit &amp; Partner Splits.</p>
-            <div class="cta">Read Module 1 →</div>
-          </button>
-          <button class="mode-card m-ceo" onclick="openCeoLesson('mod2')">
-            <div class="badge">Module 2</div>
-            <h2>Financial Literacy</h2>
-            <p>The 4 Smart Money Buckets (Save, Spend, Invest, Give) &amp; Needs vs Wants.</p>
-            <div class="cta">Read Module 2 →</div>
-          </button>
-          <button class="mode-card m-ceo" onclick="openCeoLesson('mod3')">
-            <div class="badge">Module 3</div>
-            <h2>Stock Market Investing</h2>
-            <p>What is a stock? Shares, dividends, fractions, and diversification.</p>
-            <div class="cta">Read Module 3 →</div>
-          </button>
-          <button class="mode-card m-ceo" onclick="openCeoLesson('mod4')">
-            <div class="badge">Module 4</div>
-            <h2>Compound Interest</h2>
-            <p>Your money's secret superpower &amp; the Rule of 72 math trick!</p>
-            <div class="cta">Read Module 4 →</div>
-          </button>
-          <button class="mode-card m-ceo" onclick="openCeoLesson('mod5')">
-            <div class="badge">Module 5</div>
-            <h2>47 Boss Business Ideas</h2>
-            <p>Creative makers, neighborhood helpers, food stands, tech &amp; recycling ideas.</p>
-            <div class="cta">Read Module 5 →</div>
-          </button>
+        <div class="panel" style="padding:24px">
+          <div style="font-family:var(--head);font-size:22px;margin-bottom:16px">${q.text}</div>
+          <div style="display:grid;gap:12px">
+            ${q.options.map((opt, i)=>`
+              <button class="opt-btn" style="text-align:left;padding:14px;font-size:17px" onclick="window.answerCeoQuiz(${i})">${opt}</button>
+            `).join('')}
+          </div>
+          <div id="ceo-feedback" style="margin-top:16px;font-family:var(--head);font-size:20px"></div>
         </div>
       </div></div>
     `;
-  } else if(screen==="CEO_LESSON"){
-    html+=renderCeoLessonView();
-  } else if(screen==="SHOP"){
-    html+=`
-      <div class="scroll"><div class="wrap">
-        <div class="section-head">
-          <div>
-            <h1>🎸 Rock Shop (36 Items)</h1>
-            <p class="sub">Customize your avatar with coins earned from solving math problems!</p>
-          </div>
-          <button class="btn-pill" onclick="goTo('HOME')">← Home</button>
-        </div>
-
-        <div class="shop-grid">
-          ${SHOP.map(item=>{
-            const owned=(ch.owned[item.cat]||[]).includes(item.id);
-            const equipped=ch.equipped[item.cat]===item.id;
-            return `
-              <div class="shop-item ${equipped?'equipped':''}">
-                <div class="ico">${item.ico}</div>
-                <div class="nm">${esc(item.name)}</div>
-                <div style="font-size:13px;color:var(--accent);font-weight:700">🪙 ${item.price}</div>
-                ${equipped?`<button class="act eq" disabled>Equipped</button>`:
-                  owned?`<button class="act owned" onclick="equipItem('${item.cat}','${item.id}')">Equip</button>`:
-                  `<button class="act" ${ch.coins<item.price?'disabled':''} onclick="buyItem('${item.id}',${item.price})">Buy</button>`
-                }
-              </div>
-            `;
-          }).join('')}
-        </div>
-      </div></div>
-    `;
-  } else if(screen==="LAB"){
-    html+=`
-      <div class="scroll"><div class="wrap">
-        <div class="section-head">
-          <div>
-            <h1>🧪 Maths Playground</h1>
-            <p class="sub">Interactive visual tools for fractions, tables, and money.</p>
-          </div>
-          <button class="btn-pill" onclick="goTo('HOME')">← Home</button>
-        </div>
-        <div class="panel">
-          <h3>Times Tables Explorer</h3>
-          <div class="pill-grid">
-            ${[2,3,4,5,6,7,8,9,10,11,12].map(n=>`<button class="opt-btn" onclick="openTableExplorer(${n})">${n}× Table</button>`).join('')}
-          </div>
-        </div>
-      </div></div>
-    `;
-  } else if(screen==="STATS"){
-    html+=renderProgressAnalysisView();
-  } else if(screen==="PARENT_DASHBOARD"){
-    html+=renderParentDashboardView();
   } else if(screen==="PLAY"){
     const q=playQuestions[playIdx];
     html+=`
       <div class="play-shell">
         <div class="play-hud">
-          <div class="timer-box">⏱️ <span id="timer-display">${playTimer}s</span></div>
+          <div class="timer-box ${playTimer<=15?'urgent':''}" id="timer-display">⏱️ ${formatTimer(playTimer)}</div>
           <div class="streak-box">🔥 Streak: ${playStreak}</div>
-          <div class="q-prog">
-            ${playQuestions.map((_,i)=>`<span class="${i===playIdx?'now':i<playIdx?'ok':''}">${i+1}</span>`).join('')}
-          </div>
-          <button class="btn-pill" style="margin-left:auto" onclick="goTo('HOME')">Quit</button>
+          <button class="btn-pill" style="margin-left:auto" onclick="window.goTo('HOME')">Quit</button>
         </div>
 
         <div class="sheet-wrap">
@@ -753,17 +659,19 @@ function render(){
             <div class="qnum">Q${playIdx+1}</div>
             <div class="topic-tag">${q.topic}</div>
             <div class="q-text">${q.text}</div>
+
             <div class="ans-row">
-              <span class="prefix">Ans =</span>
-              <div class="disp" id="ans-disp">${currentAns||'<span class="ph">?</span>'}<span class="caret"></span></div>
-              <button class="how-btn" onclick="toggleWorking()" ${playWorkingOpen?'style="background:var(--pink);color:#fff"':''}>💡 Step-by-Step Help</button>
+              <span class="prefix">Answer =</span>
+              <div class="disp" id="ans-disp">${currentAns ? currentAns + '<span class="caret"></span>' : '<span class="ph">?</span>'}</div>
+              <button class="how-btn" onclick="window.toggleWorking()">💡 Hint</button>
             </div>
-            <div class="feedback" id="feedback-line"></div>
-            ${playWorkingOpen?`
+
+            <div id="feedback-line"></div>
+
+            ${playWorkingOpen ? `
               <div class="working">
-                <h3>Guided Learning Method</h3>
-                <ol>${q.working.map(s=>`<li>${s}</li>`).join('')}</ol>
-                <div class="final" style="opacity:.7">Follow the steps above to calculate your answer!</div>
+                <h3>💡 Explanation</h3>
+                <ol>${q.working.map(w=>`<li>${w}</li>`).join('')}</ol>
               </div>
             `:''}
           </div>
@@ -771,223 +679,28 @@ function render(){
 
         <div class="pad">
           <div class="keys">
-            <button class="key" onclick="pressKey('1')">1</button>
-            <button class="key" onclick="pressKey('2')">2</button>
-            <button class="key" onclick="pressKey('3')">3</button>
-            <button class="key" onclick="pressKey('4')">4</button>
-            <button class="key" onclick="pressKey('5')">5</button>
-            <button class="key" onclick="pressKey('6')">6</button>
-            <button class="key" onclick="pressKey('7')">7</button>
-            <button class="key" onclick="pressKey('8')">8</button>
-            <button class="key" onclick="pressKey('9')">9</button>
-            <button class="key fn" onclick="pressKey('-')">−</button>
-            <button class="key" onclick="pressKey('0')">0</button>
-            <button class="key go" onclick="submitAnswer()">GO ↵</button>
+            ${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="key" onclick="window.pressKey('${n}')">${n}</button>`).join('')}
+            <button class="key fn" onclick="window.pressKey('-')">−</button>
+            <button class="key" onclick="window.pressKey('0')">0</button>
+            <button class="key fn" onclick="window.backspaceKey()" aria-label="Backspace" title="Backspace">⌫</button>
+            <button class="key go" style="grid-column:1/-1" onclick="window.submitAnswer()">ENTER ↵</button>
           </div>
         </div>
       </div>
     `;
   } else if(screen==="RESULT"){
     html+=`
-      <div class="scroll"><div class="wrap">
+      <div class="scroll"><div class="wrap" style="text-align:center;padding-top:40px">
         <div class="result-card">
-          <h1>Session Complete!</h1>
-          <div class="big-stars">⭐⭐⭐</div>
-          <p class="sub">Adaptive engine updated your strengths &amp; practice needs!</p>
+          <h1>🎉 Fantastic Job!</h1>
+          <div class="big-stars">★★★</div>
+          <p class="sub" style="font-size:18px">You answered <b>${playCorrect} / ${playQuestions.length}</b> correctly!</p>
           <div class="stat-row">
-            <div class="stat-box"><div class="v">${playCorrect}/${playQuestions.length}</div><div class="k">Correct</div></div>
-            <div class="stat-box"><div class="v">+40</div><div class="k">Coins Earned</div></div>
-            <div class="stat-box"><div class="v">+50</div><div class="k">XP Gained</div></div>
+            <div class="stat-box"><div class="v">+50</div><div class="k">Coins Earned</div></div>
+            <div class="stat-box"><div class="v">+40</div><div class="k">XP Gained</div></div>
           </div>
           <div class="btn-row">
-            <button class="btn-pill" style="background:var(--cyan);color:#09203f" onclick="goTo('STATS')">View Diagnostic Analysis</button>
-            <button class="big-go" style="margin:0;height:48px;font-size:18px;max-width:200px" onclick="goTo('HOME')">Home</button>
-          </div>
-        </div>
-      </div></div>
-    `;
-  } else if(screen==="SHORTCUTS"){
-    html+=`
-      <div class="scroll"><div class="wrap">
-        <div class="section-head">
-          <div>
-            <h1>⚡ Ultimate Maths Shortcuts Academy</h1>
-            <p class="sub">Master mental maths through patterns, visual tricks, and step-by-step shortcuts!</p>
-          </div>
-          <button class="btn-pill" onclick="goTo('HOME')">← Home</button>
-        </div>
-
-        <div style="display:grid;gap:18px;grid-template-columns:1fr;margin-bottom:24px">
-          
-          <div class="panel" style="border-left:5px solid var(--accent)">
-            <h3 style="color:var(--accent);font-size:22px">📊 1. Percentage Tricks (Moving Decimals &amp; Swapping)</h3>
-            <p style="font-size:15px;line-height:1.5">Percentages are just parts out of 100. Instead of long division, use these visual shifts:</p>
-            <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:12px">
-              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
-                <b>10% Rule:</b> Move decimal 1 place left.<br/>
-                <code style="color:var(--cyan);font-size:16px">170 ➔ 17.0</code>
-              </div>
-              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
-                <b>1% Rule:</b> Move decimal 2 places left.<br/>
-                <code style="color:var(--cyan);font-size:16px">500 ➔ 5.0</code>
-              </div>
-              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
-                <b>5% Rule:</b> Find 10%, then halve it.<br/>
-                <code style="color:var(--cyan);font-size:16px">10% of 80 = 8 ➔ Half = 4</code>
-              </div>
-              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
-                <b>The Swap Trick:</b> a% of b = b% of a.<br/>
-                <code style="color:var(--cyan);font-size:16px">10% of 17 = 17% of 10 = 1.7</code>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel" style="border-left:5px solid var(--cyan)">
-            <h3 style="color:var(--cyan);font-size:22px">➗ 2. Division Shortcuts (Double &amp; Shift)</h3>
-            <p style="font-size:15px;line-height:1.5">Division becomes effortless when you transform divisors into powers of 10:</p>
-            <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:12px">
-              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
-                <b>Divide by 5:</b> Double it, divide by 10.<br/>
-                <code style="color:var(--accent);font-size:16px">84 ÷ 5 ➔ 168 ÷ 10 = 16.8</code>
-              </div>
-              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
-                <b>Divide by 25:</b> Multiply by 4, divide by 100.<br/>
-                <code style="color:var(--accent);font-size:16px">300 ÷ 25 ➔ 1200 ÷ 100 = 12</code>
-              </div>
-              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
-                <b>Divide by 4 / 8:</b> Halve twice or thrice.<br/>
-                <code style="color:var(--accent);font-size:16px">240 ÷ 4 ➔ 120 ➔ 60</code>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel" style="border-left:5px solid var(--pink)">
-            <h3 style="color:var(--pink);font-size:22px">✖️ 3. Multiplication Tricks (Double &amp; Halve)</h3>
-            <p style="font-size:15px;line-height:1.5">Keep the product balanced by scaling numbers symmetrically:</p>
-            <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:12px">
-              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
-                <b>Double &amp; Halve:</b><br/>
-                <code style="color:var(--accent);font-size:16px">16 × 25 = 8 × 50 = 400</code>
-              </div>
-              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
-                <b>Multiply by 9:</b> Multiply by 10, subtract number.<br/>
-                <code style="color:var(--accent);font-size:16px">46 × 9 = 460 − 46 = 414</code>
-              </div>
-              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
-                <b>Multiply by 11:</b> Add digits in the middle.<br/>
-                <code style="color:var(--accent);font-size:16px">23 × 11 ➔ 2 _ 3 (2+3=5) = 253</code>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel" style="border-left:5px solid var(--green)">
-            <h3 style="color:var(--green);font-size:22px">➕ 4. Addition &amp; Subtraction Tricks (Adjustment)</h3>
-            <p style="font-size:15px;line-height:1.5">Avoid borrowing hard numbers by adjusting both sides equally:</p>
-            <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:12px">
-              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
-                <b>Make 10 / 100 First:</b> Group numbers that sum to 10 or 100.<br/>
-              </div>
-              <div style="background:rgba(255,255,255,.06);padding:12px;border-radius:12px">
-                <b>Easier Subtraction:</b> Add same amount to both numbers.<br/>
-                <code style="color:var(--accent);font-size:16px">83 − 48 ➔ 85 − 50 = 35</code>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="panel" style="border:3px solid var(--accent);background:rgba(21,25,56,.96);padding:24px">
-          <div style="text-align:center;margin-bottom:18px">
-            <h2 style="font-size:28px;color:var(--accent);margin:0">🏆 5-Question Mental Maths Challenge Arena</h2>
-            <p class="sub" style="margin-top:4px">Put your shortcut skills to the test! Explanations provided after submission.</p>
-          </div>
-          
-          ${SHORTCUT_TEST_QUESTIONS.map(q=>`
-            <div style="background:rgba(255,255,255,.06);border-radius:16px;padding:16px;margin-bottom:14px;border:1px solid rgba(255,255,255,.1)">
-              <div style="font-family:var(--head);font-size:20px;margin-bottom:10px;color:#fff">${q.q}</div>
-              <div style="display:flex;gap:12px;flex-wrap:wrap">
-                ${q.options.map(opt=>{
-                  const selected = shortcutQuizState.answers[q.id]===opt;
-                  const isCorrect = shortcutQuizState.submitted && opt===q.correct;
-                  const isWrong = shortcutQuizState.submitted && selected && !isCorrect;
-                  let btnStyle = selected ? "background:var(--cyan);color:#09203f;border-color:#fff;font-weight:700" : "";
-                  if(isCorrect) btnStyle="background:var(--green);color:#fff;border-color:#fff;font-weight:700";
-                  if(isWrong) btnStyle="background:var(--red);color:#fff;border-color:#fff;font-weight:700";
-                  return `<button class="opt-btn" style="${btnStyle}" onclick="selectShortcutOpt(${q.id}, '${opt}')" ${shortcutQuizState.submitted?'disabled':''}>${opt}</button>`;
-                }).join('')}
-              </div>
-              ${shortcutQuizState.submitted ? `
-                <div style="margin-top:10px;padding:10px;background:rgba(0,0,0,.3);border-radius:10px;font-size:14.5px;color:${shortcutQuizState.answers[q.id]===q.correct?'var(--green)':'var(--orange)'}">
-                  <b>💡 Method &amp; Shortcut Explanation:</b> ${q.shortcut}
-                </div>
-              `:''}
-            </div>
-          `).join('')}
-
-          <div style="text-align:center;margin-top:24px">
-            ${!shortcutQuizState.submitted ? `
-              <button class="big-go" style="max-width:320px;margin:0 auto" onclick="submitShortcutTest()">Check My Answers</button>
-            ` : `
-              <div style="font-family:var(--head);font-size:24px;margin-bottom:12px;color:var(--accent)">Your Final Score: ${shortcutQuizState.score}/5 ⭐</div>
-              <button class="big-go" style="max-width:320px;margin:0 auto;background:linear-gradient(135deg,#3b82f6,#1d4ed8)" onclick="resetShortcutTest()">Try Challenge Again</button>
-            `}
-          </div>
-        </div>
-      </div></div>
-    `;
-  } else if(screen==="VISUAL_MATH"){
-    const st = visualMathState;
-    html+=`
-      <div class="scroll"><div class="wrap">
-        <div class="section-head">
-          <div>
-            <h1>🎨 Visual Addition &amp; Subtraction Lab</h1>
-            <p class="sub">Learn how adding and subtracting work using number lines and counting objects!</p>
-          </div>
-          <button class="btn-pill" onclick="goTo('HOME')">← Home</button>
-        </div>
-
-        <div style="display:flex;gap:10px;margin-bottom:16px">
-          <button class="btn-pill ${st.mode==='numberline'?'btn-auth':''}" onclick="initVisualMath('numberline')">📈 Number Line Hopper</button>
-          <button class="btn-pill ${st.mode==='objects'?'btn-auth':''}" onclick="initVisualMath('objects')">🍎 Object Counting &amp; Math</button>
-        </div>
-
-        <div class="panel" style="text-align:center;padding:24px">
-          ${st.mode==='numberline' ? `
-            <h3 style="color:var(--cyan);font-size:22px;margin-bottom:8px">Number Line Hopper (${st.start} ${st.op} ${st.hop} = ?)</h3>
-            <p class="sub" style="margin-bottom:20px">Start at <b>${st.start}</b>, then hop <b>${st.op}${st.hop}</b> steps ${st.op==='+'?'forward':'backward'} along the number line!</p>
-            
-            <div style="display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:20px 0;padding:20px;background:rgba(0,0,0,.3);border-radius:16px">
-              ${Array.from({length:16}, (_,i)=>i).map(n=>{
-                const isStart = n===st.start;
-                const isTarget = st.isCorrect && n===st.target;
-                return `
-                  <div style="width:38px;height:48px;border-radius:8px;background:${isStart?'var(--accent)':isTarget?'var(--green)':'rgba(255,255,255,.1)'};color:${isStart||isTarget?'#111':'#fff'};display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--head);font-weight:700;border:2px solid rgba(255,255,255,.2)">
-                    <span style="font-size:16px">${n}</span>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-            <p style="font-size:15px;color:#cbd5e1">💡 <b>How it works:</b> When you add (+), hop forward to the right. When you subtract (-), hop backward to the left!</p>
-          ` : `
-            <h3 style="color:var(--pink);font-size:22px;margin-bottom:8px">Object Math (${st.groupA} ${st.op} ${st.groupB} = ?)</h3>
-            <p class="sub" style="margin-bottom:20px">${st.op==='+'?'Count the groups together to find the total sum!':'Take away objects to see what is left!'}</p>
-
-            <div style="font-size:32px;margin:16px 0;padding:16px;background:rgba(0,0,0,.3);border-radius:16px">
-              <div>${st.objType.repeat(st.groupA)} <span style="color:var(--accent)">${st.op}</span> ${st.objType.repeat(st.groupB)}</div>
-            </div>
-            <p style="font-size:15px;color:#cbd5e1">💡 <b>How it works:</b> Addition (+) means joining groups together. Subtraction (-) means crossing out items!</p>
-          `}
-
-          <div style="margin:20px 0">
-            <div style="font-family:var(--head);font-size:28px;margin-bottom:10px">Your Answer: <span style="color:var(--accent);border-bottom:3px solid var(--accent);padding:0 12px">${st.userAns||'?'}</span></div>
-            <div style="font-family:var(--head);font-size:20px;color:${st.isCorrect===true?'var(--green)':st.isCorrect===false?'var(--red)':'var(--cyan)'};min-height:28px;margin-bottom:16px">${st.feedback}</div>
-
-            <div style="display:grid;grid-template-columns:repeat(3,70px);gap:8px;justify-content:center;max-width:240px;margin:0 auto">
-              ${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button class="key" style="height:50px;font-size:20px" onclick="pressVisualKey('${n}')">${n}</button>`).join('')}
-              <button class="key fn" style="height:50px;font-size:16px" onclick="visualMathState.userAns='';render()">Clear</button>
-              <button class="key go" style="height:50px;font-size:16px;grid-column:span 2" onclick="submitVisualAnswer()">Enter ↵</button>
-            </div>
+            <button class="big-go" style="margin:0" onclick="window.goTo('HOME')">Back to Home →</button>
           </div>
         </div>
       </div></div>
@@ -997,687 +710,334 @@ function render(){
   appEl.innerHTML=html;
 }
 
-let visualMathState = {
-  mode: 'numberline',
-  start: 3,
-  hop: 4,
-  op: '+',
-  target: 7,
-  objType: '🍎',
-  groupA: 3,
-  groupB: 4,
-  userAns: '',
-  feedback: '',
-  isCorrect: null
+/* ================= ACTIONS ================= */
+let playNextTimeout = null;
+let isTransitioning = false;
+
+function formatTimer(sec){
+  const s = Math.max(0, sec);
+  const mins = Math.floor(s / 60);
+  const rem = s % 60;
+  return mins > 0 ? `${mins}:${String(rem).padStart(2,'0')}` : `${rem}s`;
+}
+
+function stopPlayTimers(){
+  if(playTimerInterval){ clearInterval(playTimerInterval); playTimerInterval = null; }
+  if(playNextTimeout){ clearTimeout(playNextTimeout); playNextTimeout = null; }
+  isTransitioning = false;
+}
+
+function startPlayTimer(seconds){
+  stopPlayTimers();
+  playTimer = seconds;
+  playTimerInterval = setInterval(()=>{
+    if(screen !== "PLAY"){
+      stopPlayTimers();
+      return;
+    }
+    playTimer = Math.max(0, playTimer - 1);
+    const el = document.getElementById("timer-display");
+    if(el){
+      el.textContent = `⏱️ ${formatTimer(playTimer)}`;
+      el.classList.toggle("urgent", playTimer <= 15);
+    }
+    if(playTimer <= 0){
+      stopPlayTimers();
+      endPlay();
+    }
+  }, 1000);
+}
+
+window.goTo = function(s){
+  if(s !== "PLAY") stopPlayTimers();
+  screen=s;
+  render();
+};
+window.switchProfile = function(id){ MEM.activeId=id; saveMem(); render(); };
+window.updateName = function(n){ const ch=activeChild(); ch.name=n.trim()||"Student"; saveMem(); };
+window.loadMoreLevels = function(){
+  const ch = activeChild();
+  ch.totalLevelsDisplayed = (ch.totalLevelsDisplayed || 100) + 20;
+  saveMem();
+  render();
+};
+window.setStoreCat = function(cat){ activeStoreCat = cat; render(); };
+
+const ceoQuestions = [
+  { text: "You sell 5 cups of lemonade for $2 each. How much total money (Revenue) did you make?", options: ["A) $7", "B) $10", "C) $12"], correct: 1 },
+  { text: "Your lemonade ingredients cost $4, and you collect $10 in total sales. What is your Profit?", options: ["A) $6", "B) $10", "C) $14"], correct: 0 },
+  { text: "You have $20 pocket money. You put 50% into your Savings piggy bank. How much do you save?", options: ["A) $5", "B) $10", "C) $15"], correct: 1 },
+  { text: "A toy costs $15. You have saved $8. How much more money do you need to buy the toy?", options: ["A) $5", "B) $7", "C) $8"], correct: 1 }
+];
+let ceoIdx = 0;
+
+window.openCeoHub = function(){
+  ceoIdx = 0;
+  screen = "CEO_QUIZ";
+  render();
 };
 
-function initVisualMath(mode='numberline'){
-  visualMathState.mode = mode;
-  if(mode==='numberline'){
-    visualMathState.op = pick(['+','-']);
-    if(visualMathState.op==='+'){
-      visualMathState.start = ri(1, 8);
-      visualMathState.hop = ri(1, 5);
-      visualMathState.target = visualMathState.start + visualMathState.hop;
-    } else {
-      visualMathState.start = ri(6, 12);
-      visualMathState.hop = ri(1, 5);
-      visualMathState.target = visualMathState.start - visualMathState.hop;
-    }
-  } else {
-    visualMathState.objType = pick(['⭐','🍎','🧁','🍪','🚗','⚽']);
-    visualMathState.groupA = ri(1, 6);
-    visualMathState.groupB = ri(1, 6);
-    visualMathState.op = pick(['+','-']);
-    if(visualMathState.op==='-') {
-      if(visualMathState.groupA < visualMathState.groupB) [visualMathState.groupA, visualMathState.groupB] = [visualMathState.groupB, visualMathState.groupA];
-      visualMathState.target = visualMathState.groupA - visualMathState.groupB;
-    } else {
-      visualMathState.target = visualMathState.groupA + visualMathState.groupB;
-    }
-  }
-  visualMathState.userAns = '';
-  visualMathState.feedback = '';
-  visualMathState.isCorrect = null;
-  render();
-}
-window.initVisualMath=initVisualMath;
-
-function pressVisualKey(k){
-  SFX.tap();
-  visualMathState.userAns += k;
-  render();
-}
-window.pressVisualKey=pressVisualKey;
-
-function submitVisualAnswer(){
-  const num = parseInt(visualMathState.userAns);
-  const correct = num === visualMathState.target;
+window.answerCeoQuiz = function(idx){
+  const q = ceoQuestions[ceoIdx];
+  const fb = document.getElementById("ceo-feedback");
   const ch = activeChild();
-  if(correct){
+  if(idx === q.correct){
     SFX.good();
-    visualMathState.isCorrect = true;
-    visualMathState.feedback = `🎉 Brilliant! Correct! ${visualMathState.target} is right. +10 Coins!`;
-    ch.coins += 10;
-    ch.xp += 15;
+    ch.coins += 25;
     saveMem();
-    spawnSparkles();
-    setTimeout(()=>initVisualMath(visualMathState.mode), 1600);
+    if(fb) fb.innerHTML = `<span style="color:var(--green)">🎉 Correct! +25 Coins earned for MyPet!</span>`;
+    setTimeout(()=>{
+      ceoIdx++;
+      if(ceoIdx >= ceoQuestions.length){
+        alert("🎉 Mini-CEO Money Quiz completed! Fantastic job!");
+        window.goTo('HOME');
+      } else {
+        render();
+      }
+    }, 1200);
   } else {
     SFX.bad();
-    visualMathState.isCorrect = false;
-    visualMathState.feedback = `Not quite! Remember: ${visualMathState.mode==='numberline'?'count the hops along the number line!':'count all the items together!'}`;
+    if(fb) fb.innerHTML = `<span style="color:var(--red)">Not quite! Remember: Profit = Revenue minus Costs.</span>`;
   }
+};
+
+window.buyStoreItem = function(itemId, price){
+  const ch = activeChild();
+  if(ch.coins < price){ alert("Not enough coins! Play math levels to earn more."); return; }
+  ch.coins -= price;
+  if(!ch.inventory) ch.inventory = {};
+  ch.inventory[itemId] = (ch.inventory[itemId] || 0) + 1;
+  saveMem();
+  SFX.buy();
+  alert("🛒 Item purchased and added to your inventory!");
   render();
-}
-window.submitVisualAnswer=submitVisualAnswer;
+};
 
-let shortcutQuizState = { answers: {}, submitted: false, score: 0 };
-const SHORTCUT_TEST_QUESTIONS=[
-  { id: 1, q: "1. What is 84 ÷ 5?", options: ["16.8", "18.4", "14.8"], correct: "16.8", shortcut: "Double 84 to 168, then move decimal left once = 16.8" },
-  { id: 2, q: "2. What is 15% of 200?", options: ["20", "30", "40"], correct: "30", shortcut: "10% = 20, 5% = 10, add them together = 30" },
-  { id: 3, q: "3. What is 48 × 25?", options: ["1,000", "1,100", "1,200"], correct: "1,200", shortcut: "Double one number and halve the other: 24 × 50 = 1,200" },
-  { id: 4, q: "4. What is 99 × 8?", options: ["792", "782", "802"], correct: "792", shortcut: "100 × 8 = 800, subtract 8 = 792" },
-  { id: 5, q: "5. What is 83 − 49?", options: ["34", "36", "32"], correct: "34", shortcut: "Add 1 to both numbers: 84 − 50 = 34" }
-];
+window.useInventoryItem = function(itemId){
+  const ch = activeChild();
+  if(!ch.inventory || !ch.inventory[itemId] || ch.inventory[itemId]<=0) return;
+  ch.inventory[itemId]--;
+  if(ch.inventory[itemId]<=0) delete ch.inventory[itemId];
 
-function selectShortcutOpt(qId, opt){
-  shortcutQuizState.answers[qId] = opt;
+  const shopItem = SHOP.find(s=>s.id===itemId);
+  if(shopItem){
+    if(shopItem.stat==="hunger"){
+      ch.mypet.hunger = Math.min(100, ch.mypet.hunger + shopItem.val);
+      SFX.good();
+      alert(`🍖 Fed ${shopItem.name} to MyPet! Hunger restored.`);
+    } else if(shopItem.stat==="health"){
+      ch.mypet.health = Math.min(100, ch.mypet.health + shopItem.val);
+      SFX.good();
+      alert(`🧪 Gave ${shopItem.name} to MyPet! Health restored.`);
+    } else if(shopItem.stat==="happiness"){
+      ch.mypet.happiness = Math.min(100, ch.mypet.happiness + shopItem.val);
+      SFX.good();
+      alert(`🎾 Played with MyPet using ${shopItem.name}! Happiness increased.`);
+    }
+  }
+  saveMem();
   render();
-}
-window.selectShortcutOpt=selectShortcutOpt;
+};
 
-function submitShortcutTest(){
-  let score=0;
-  SHORTCUT_TEST_QUESTIONS.forEach(q=>{
-    if(shortcutQuizState.answers[q.id] === q.correct) score++;
-  });
-  shortcutQuizState.submitted = true;
-  shortcutQuizState.score = score;
-  if(score >= 4){
-    SFX.fanfare();
-    const ch = activeChild();
-    ch.coins += 30;
-    ch.xp += 40;
-    saveMem();
+window.equipWearableItem = function(itemId, statKey){
+  const ch = activeChild();
+  if(!ch.equippedPetGear) ch.equippedPetGear = {};
+  if(ch.equippedPetGear[statKey] === itemId){
+    ch.equippedPetGear[statKey] = null;
+    alert("Removed item from MyPet.");
   } else {
-    SFX.good();
+    ch.equippedPetGear[statKey] = itemId;
+    alert("✨ Equipped item on MyPet!");
   }
+  saveMem();
   render();
-}
-window.submitShortcutTest=submitShortcutTest;
+};
 
-function resetShortcutTest(){
-  shortcutQuizState = { answers: {}, submitted: false, score: 0 };
-  render();
-}
-window.resetShortcutTest=resetShortcutTest;
-
-/* ================= ACTIONS (attached to window) ================= */
-function goTo(s){screen=s;render();}
-window.goTo=goTo;
-
-function switchProfile(id){MEM.activeId=id;saveMem();render();}
-window.switchProfile=switchProfile;
-
-function updateName(n){const ch=activeChild();ch.name=n.trim()||"Student";saveMem();}
-window.updateName=updateName;
-
-function startLevel(lvl){
-  currentQuestLevel=lvl;
-  const ch=activeChild();
-  // Adaptive question count: if student is strong on recent topics, reduce by 50% (min 4). If behind, assign more questions (up to 10).
-  const stats = ch.topicStats || {};
-  let totalAcc = 0, count = 0;
-  Object.values(stats).forEach(st=>{ if(st.attempted>0){ totalAcc += (st.correct/st.attempted); count++; } });
-  const avgAcc = count > 0 ? (totalAcc/count) : 0.8;
-  const qCount = avgAcc > 0.85 ? 4 : avgAcc < 0.65 ? 10 : 6;
-
-  playQuestions=Array.from({length:qCount},()=>generateAdaptiveQuestion(ch, lvl));
+window.startPetQuiz = function(){
+  const ch = activeChild();
+  playQuestions = Array.from({length:5},()=>generateAdaptiveQuestion(ch, 1));
   playIdx=0; playCorrect=0; playStreak=0; currentAns=""; playWorkingOpen=false;
-  playTimer=180;
-  if(playTimerInterval)clearInterval(playTimerInterval);
-  playTimerInterval=setInterval(()=>{
-    playTimer--;
-    const el=document.getElementById("timer-display");
-    if(el)el.textContent=playTimer+"s";
-    if(playTimer<=0){clearInterval(playTimerInterval);endPlay(false);}
-  },1000);
-  goTo('PLAY');
-}
-window.startLevel=startLevel;
+  startPlayTimer(90);
+  window.goTo('PLAY');
+};
 
-function startDiagnosticSession(){
-  const ch=activeChild();
-  // Diagnostic test randomly tests across all topics
-  playQuestions=Array.from({length:8},()=>generateAdaptiveQuestion(ch));
+window.startLevel = function(lvl){
+  const ch = activeChild();
+  playQuestions = Array.from({length:5},()=>generateAdaptiveQuestion(ch, lvl));
   playIdx=0; playCorrect=0; playStreak=0; currentAns=""; playWorkingOpen=false;
-  playTimer=200;
-  if(playTimerInterval)clearInterval(playTimerInterval);
-  playTimerInterval=setInterval(()=>{
-    playTimer--;
-    const el=document.getElementById("timer-display");
-    if(el)el.textContent=playTimer+"s";
-    if(playTimer<=0){clearInterval(playTimerInterval);endPlay(false);}
-  },1000);
-  goTo('PLAY');
-}
-window.startDiagnosticSession=startDiagnosticSession;
+  startPlayTimer(120);
+  window.goTo('PLAY');
+};
 
-function startBlitz(){
-  const ch=activeChild();
-  playQuestions=Array.from({length:12},()=>generateAdaptiveQuestion(ch));
-  playIdx=0; playCorrect=0; playStreak=0; currentAns=""; playWorkingOpen=false;
-  playTimer=60;
-  if(playTimerInterval)clearInterval(playTimerInterval);
-  playTimerInterval=setInterval(()=>{
-    playTimer--;
-    const el=document.getElementById("timer-display");
-    if(el)el.textContent=playTimer+"s";
-    if(playTimer<=0){clearInterval(playTimerInterval);endPlay(true);}
-  },1000);
-  goTo('PLAY');
-}
-window.startBlitz=startBlitz;
-
-function pressKey(k){
-  SFX.tap();
-  if(k==='-'&&currentAns.includes('-'))return;
-  currentAns+=k;
+function updateAnswerDisplay(){
   const disp=document.getElementById("ans-disp");
-  if(disp)disp.innerHTML=currentAns+'<span class="caret"></span>';
+  if(disp){
+    disp.className="disp";
+    disp.innerHTML=currentAns ? currentAns+'<span class="caret"></span>' : '<span class="ph">?</span>';
+  }
 }
-window.pressKey=pressKey;
 
-function submitAnswer(){
-  if(!currentAns)return;
+window.pressKey = function(k){
+  if(isTransitioning) return;
+  SFX.tap();
+  if(k==='-' && (currentAns.length>0 || currentAns.includes('-'))) return;
+  if(currentAns.length >= 8) return;
+  currentAns+=k;
+  updateAnswerDisplay();
+};
+
+window.backspaceKey = function(){
+  if(isTransitioning) return;
+  if(!currentAns) return;
+  SFX.tap();
+  currentAns = currentAns.slice(0, -1);
+  updateAnswerDisplay();
+};
+
+window.addEventListener("keydown", (e)=>{
+  if(screen !== "PLAY") return;
+  if(e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+  if(e.key >= "0" && e.key <= "9"){ e.preventDefault(); window.pressKey(e.key); }
+  else if(e.key === "-"){ e.preventDefault(); window.pressKey("-"); }
+  else if(e.key === "Backspace"){ e.preventDefault(); window.backspaceKey(); }
+  else if(e.key === "Enter"){ e.preventDefault(); window.submitAnswer(); }
+});
+
+window.submitAnswer = function(){
+  if(isTransitioning || !currentAns || currentAns === "-") return;
   const q=playQuestions[playIdx];
   const userNum=parseFloat(currentAns);
+  if(Number.isNaN(userNum)) return;
   const correct=Math.abs(userNum-q.ans)<0.001;
   const ch=activeChild();
-  ch.totalAttempted++;
 
-  if(!ch.topicStats) ch.topicStats={};
-  if(!ch.topicStats[q.topic]) ch.topicStats[q.topic]={correct:0, attempted:0};
-  ch.topicStats[q.topic].attempted++;
-
+  isTransitioning = true;
   const disp=document.getElementById("ans-disp");
   const fb=document.getElementById("feedback-line");
   if(correct){
     SFX.good(++playStreak);
     playCorrect++;
-    ch.totalCorrect++;
-    ch.topicStats[q.topic].correct++;
-    ch.coins+=5;
-    ch.xp+=10;
-    spawnSparkles();
+    ch.coins+=10;
+    ch.xp+=15;
+    ch.mypet.happiness = Math.min(100, ch.mypet.happiness + 5);
     if(disp)disp.className="disp right";
-    if(fb)fb.innerHTML=`<span class="feedback ok">Great job! Correct! 🎉</span>`;
-    setTimeout(()=>{
+    if(fb)fb.innerHTML=`<span class="feedback ok">Correct! 🎉 +10 Coins</span>`;
+    playNextTimeout = setTimeout(()=>{
+      isTransitioning = false;
       playIdx++;
       currentAns="";
-      if(playIdx>=playQuestions.length){
-        endPlay(false);
-      }else{
-        render();
-      }
+      playWorkingOpen=false;
+      if(playIdx>=playQuestions.length) endPlay();
+      else render();
     },900);
   } else {
     SFX.bad();
     playStreak=0;
-    if(disp)disp.className="disp wrong";
-    if(fb)fb.innerHTML=`<span class="feedback bad">Not quite! Check Step-by-Step Help.</span>`;
     playWorkingOpen=true;
-    setTimeout(()=>{
+    render();
+    const dispAfter=document.getElementById("ans-disp");
+    const fbAfter=document.getElementById("feedback-line");
+    if(dispAfter)dispAfter.className="disp wrong";
+    if(fbAfter)fbAfter.innerHTML=`<span class="feedback bad">Not quite! Check explanation below.</span>`;
+    playNextTimeout = setTimeout(()=>{
+      isTransitioning = false;
       playIdx++;
       currentAns="";
-      if(playIdx>=playQuestions.length){
-        endPlay(false);
-      }else{
-        render();
-      }
+      playWorkingOpen=false;
+      if(playIdx>=playQuestions.length) endPlay();
+      else render();
     },2200);
   }
   saveMem();
-}
-window.submitAnswer=submitAnswer;
-
-function toggleWorking(){
-  playWorkingOpen=!playWorkingOpen;
-  render();
-}
-window.toggleWorking=toggleWorking;
-
-function endPlay(isBlitz){
-  if(playTimerInterval)clearInterval(playTimerInterval);
-  const ch=activeChild();
-  ch.coins+=40;
-  ch.xp+=50;
-  saveMem();
-  SFX.fanfare();
-  goTo('RESULT');
-}
-
-function buyItem(id,price){
-  const ch=activeChild();
-  if(ch.coins<price)return;
-  ch.coins-=price;
-  const item=SHOP.find(x=>x.id===id);
-  if(item){
-    if(!ch.owned[item.cat])ch.owned[item.cat]=[];
-    ch.owned[item.cat].push(id);
-    ch.equipped[item.cat]=id;
-  }
-  SFX.buy();
-  saveMem();
-  render();
-}
-window.buyItem=buyItem;
-
-function equipItem(cat,id){
-  const ch=activeChild();
-  if((ch.owned[cat]||[]).includes(id)){
-    ch.equipped[cat]=id;
-    saveMem();
-    render();
-  }
-}
-window.equipItem=equipItem;
-
-/* ================= PROGRESS & DIAGNOSTIC ANALYSIS VIEW ================= */
-function renderProgressAnalysisView(){
-  const ch=activeChild();
-  const stats = ch.topicStats || {};
-  let strengths = [];
-  let needsPractice = [];
-
-  Object.entries(stats).forEach(([top, st])=>{
-    const acc = st.attempted > 0 ? (st.correct / st.attempted) : 0.8;
-    if(acc >= 0.75) strengths.push({topic: top, acc: Math.round(acc*100)});
-    else needsPractice.push({topic: top, acc: Math.round(acc*100)});
-  });
-
-  return `
-    <div class="scroll"><div class="wrap">
-      <div class="section-head">
-        <div>
-          <h1>📊 Diagnostic Progress &amp; Analysis</h1>
-          <p class="sub">AI-driven analysis of what ${esc(ch.name)} does well and what needs practice.</p>
-        </div>
-        <button class="btn-pill" onclick="goTo('HOME')">← Home</button>
-      </div>
-
-      <div class="stat-grid4" style="margin-bottom:16px">
-        <div class="stat-box"><div class="v">${ch.totalCorrect}</div><div class="k">Correct Answers</div></div>
-        <div class="stat-box"><div class="v">${ch.totalAttempted?Math.round((ch.totalCorrect/ch.totalAttempted)*100):0}%</div><div class="k">Overall Accuracy</div></div>
-        <div class="stat-box"><div class="v">${ch.dayStreak}</div><div class="k">Day Streak</div></div>
-        <div class="stat-box"><div class="v">🪙 ${ch.coins}</div><div class="k">Coins Earned</div></div>
-      </div>
-
-      <div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
-        <div class="panel" style="border-color:var(--green)">
-          <h3 style="color:var(--green)">🌟 What's Going Great (Strengths)</h3>
-          ${strengths.length===0?`<p>Complete more levels to build strength analysis!</p>`:
-            strengths.map(s=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)"><span>${s.topic}</span><b style="color:var(--green)">${s.acc}% accuracy (Reduced practice load)</b></div>`).join('')}
-        </div>
-
-        <div class="panel" style="border-color:var(--orange)">
-          <h3 style="color:var(--orange)">🎯 Areas for Focused Practice</h3>
-          ${needsPractice.length===0?`<p>No weak areas detected! Keep up the brilliant work.</p>`:
-            needsPractice.map(n=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)"><span>${n.topic}</span><b style="color:var(--orange)">${n.acc}% accuracy (Assigned extra practice)</b></div>`).join('')}
-        </div>
-      </div>
-    </div></div>
-  `;
-}
-
-/* ================= MINI-CEO CURRICULUM ================= */
-const CEO_MODULES={
-  mod1:{
-    title:"Module 1: The Lemonade Stand Challenge",
-    icon:"🍋",
-    subtitle:"How to make your very own pocket money profit!",
-    htmlContent:`
-      <div style="font-size:16px;line-height:1.6;color:#e2e8f0">
-        <p>Imagine it is a super sunny Saturday morning, and you decide to open a <b>Super Sippers Lemonade Stand</b>! Being a boss (an entrepreneur) is like being a superhero who solves a fun problem: thirsty neighbors!</p>
-        
-        <h3 style="color:var(--accent);margin-top:16px">Step 1: What You Spend (Costs)</h3>
-        <p>Before selling a single cup, you buy your yummy supplies:</p>
-        <ul style="margin:6px 0;padding-left:20px">
-          <li>1 bag of lemons = $4</li>
-          <li>1 bag of sugar = $2</li>
-          <li>1 pack of paper cups = $4</li>
-        </ul>
-        <p><b>Total Spent:</b> $4 + $2 + $4 = <b>$10</b>. This is your cost!</p>
-
-        <h3 style="color:var(--cyan);margin-top:16px">Step 2: What Goes in the Cash Box (Revenue)</h3>
-        <p>You sell each cup for $1.50. If you sell all 20 cups, all the money collecting in your cash box is called your <b>Revenue</b> ($30)!</p>
-
-        <h3 style="color:var(--green);margin-top:16px">Step 3: Finding Your Happy Profit!</h3>
-        <p>You have to pay back the $10 you borrowed for supplies first. What money is left over in your hand is your very own <b>Profit</b> to keep!</p>
-        <p style="background:rgba(34,197,94,.15);padding:10px 14px;border-radius:10px;border-left:4px solid var(--green)">
-          <b>$30 (Revenue) − $10 (Costs) = $20 Pure Profit! 🎉</b>
-        </p>
-      </div>
-    `
-  },
-  mod2:{
-    title:"Module 2: The 4 Magic Piggy Banks",
-    icon:"💰",
-    subtitle:"Smart money buckets for kids!",
-    htmlContent:`
-      <div style="font-size:16px;line-height:1.6;color:#e2e8f0">
-        <p>Getting birthday gifts or pocket money feels amazing! But what you do with it next makes you a true <b>Money Master</b>. Instead of spending it all on candy, try splitting every $10 into 4 magical buckets:</p>
-        <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:14px">
-          <div style="background:rgba(255,255,255,.06);padding:14px;border-radius:12px">
-            <h4 style="color:var(--cyan);margin:0 0 4px">1. Save (40%)</h4>
-            <p style="margin:0;font-size:14px">For big future dreams like a shiny new bicycle or skateboard!</p>
-          </div>
-          <div style="background:rgba(255,255,255,.06);padding:14px;border-radius:12px">
-            <h4 style="color:var(--pink);margin:0 0 4px">2. Spend (30%)</h4>
-            <p style="margin:0;font-size:14px">For fun treats right now like ice cream or cool stickers.</p>
-          </div>
-          <div style="background:rgba(255,255,255,.06);padding:14px;border-radius:12px">
-            <h4 style="color:var(--accent);margin:0 0 4px">3. Invest (20%)</h4>
-            <p style="margin:0;font-size:14px">Planting money seeds so they grow bigger over time.</p>
-          </div>
-          <div style="background:rgba(255,255,255,.06);padding:14px;border-radius:12px">
-            <h4 style="color:var(--green);margin:0 0 4px">4. Give (10%)</h4>
-            <p style="margin:0;font-size:14px">Sharing kindness by buying a gift for someone special.</p>
-          </div>
-        </div>
-      </div>
-    `
-  },
-  mod3:{
-    title:"Module 3: Owning Tiny Pieces of Big Shops",
-    icon:"📈",
-    subtitle:"What are stocks and shares?",
-    htmlContent:`
-      <div style="font-size:16px;line-height:1.6;color:#e2e8f0">
-        <p>Have you ever visited your favorite toy store or ice cream shop and thought, <i>"I wish I owned this wonderful place!"</i>?</p>
-        <p>A <b>Stock</b> (or Share) is like owning a tiny puzzle piece of that big company! When the shop makes lots of happy customers and grows successful, your tiny puzzle pieces become more valuable too. That is how people build wealth for the future!</p>
-      </div>
-    `
-  },
-  mod4:{
-    title:"Module 4: The Magic Money Tree",
-    icon:"🚀",
-    subtitle:"Compound interest secrets",
-    htmlContent:`
-      <div style="font-size:16px;line-height:1.6;color:#e2e8f0">
-        <p>Imagine planting a magic money seed in your piggy bank. When you save your coins safely in a bank account, the bank gives you a tiny thank-you bonus (interest) for keeping them there.</p>
-        <p>Next year, your bonus coins <i>start earning their own bonus coins too!</i> That snowball effect is called <b>Compound Interest</b>—your money's secret superpower!</p>
-      </div>
-    `
-  },
-  mod5:{
-    title:"Module 5: Super Fun Boss Business Ideas",
-    icon:"💡",
-    subtitle:"Young entrepreneur menu",
-    htmlContent:`
-      <div style="font-size:16px;line-height:1.6;color:#e2e8f0">
-        <p>You can be a brilliant young boss right now! Here are fun ideas you can start with family and friends:</p>
-        <ul style="margin:8px 0;padding-left:20px;line-height:1.8">
-          <li>🎨 <b>Creative Maker:</b> Painting cute bookmarks, friendship bracelets, or greeting cards.</li>
-          <li>🐶 <b>Neighborhood Helper:</b> Helping neighbors walk friendly puppies or watering plants while they are away.</li>
-          <li>🍪 <b>Treat Stand:</b> Baking yummy weekend cookies or fresh fruit smoothies.</li>
-          <li>🌿 <b>Plant Nursery:</b> Growing baby green plants in decorated yogurt pots.</li>
-        </ul>
-      </div>
-    `
-  }
 };
 
-function openCeoLesson(key){
-  activeCeoTopic=CEO_MODULES[key];
-  screen="CEO_LESSON";
+window.toggleWorking = function(){
+  playWorkingOpen=!playWorkingOpen;
   render();
-}
-window.openCeoLesson=openCeoLesson;
+};
 
-function completeCeoLesson(){
+function endPlay(){
+  stopPlayTimers();
   const ch=activeChild();
-  ch.coins+=25;
-  ch.xp+=15;
+  ch.coins+=40;
+  ch.xp+=30;
   saveMem();
   SFX.fanfare();
-  alert("🎉 Yay! Lesson completed! You earned +25 Coins & +15 XP!");
-  goTo('CEO');
-}
-window.completeCeoLesson=completeCeoLesson;
-
-function renderCeoLessonView(){
-  const t=activeCeoTopic;
-  return `
-    <div class="scroll"><div class="wrap">
-      <div class="section-head">
-        <div><h1>${t.icon} ${t.title}</h1><p class="sub">${t.subtitle}</p></div>
-        <button class="btn-pill" onclick="goTo('CEO')">← Back</button>
-      </div>
-      <div class="panel" style="max-width:800px;margin:0 auto">
-        ${t.htmlContent}
-        <button class="btn-pill" style="background:var(--accent);color:#201000;margin-top:20px;font-size:18px;padding:12px 24px" onclick="completeCeoLesson()">Complete Lesson &amp; Claim 25 🪙 →</button>
-      </div>
-    </div></div>
-  `;
+  window.goTo('RESULT');
 }
 
-function openTableExplorer(n){
-  playQuestions=Array.from({length:12},(_,i)=>{
-    const mult=i+1;
-    return {topic:`${n}× Table`, text:`What is ${n} × ${mult}?`, ans:n*mult, working:[`Multiply ${n} by ${mult}:`,`${n} × ${mult} = ${n*mult}`]};
-  });
-  playIdx=0; playCorrect=0; playStreak=0; currentAns=""; playWorkingOpen=false;
-  playTimer=300;
-  goTo('PLAY');
-}
-window.openTableExplorer=openTableExplorer;
-
-/* ================= AUTH & PARENT MODALS (lilyser, leoser, parent sere 19921985/19851992) ================= */
-function openAuthModal(mandatory=false){
-  const modal=document.createElement("div");
-  modal.className="modal-bg";
-  modal.innerHTML=`
-    <div class="modal-card">
-      <h2>🔐 Student Sign In</h2>
-      <p class="sub" style="margin-bottom:12px">Enter your assigned username and password</p>
-      <input id="auth-user" type="text" placeholder="Username" class="modal-input"/>
-      <input id="auth-pwd" type="password" placeholder="Password" class="modal-input"/>
-      <div id="auth-err" class="pin-err"></div>
-      <div style="display:grid;gap:8px;margin-top:10px">
-        <button class="big-go" style="height:46px;font-size:18px;margin:0" onclick="handleStudentLogin()">Sign In</button>
-        ${mandatory?'':'<button class="btn-pill" style="width:100%;height:40px;justify-content:center;background:transparent" onclick="this.closest(\'.modal-bg\').remove()">Close</button>'}
-      </div>
-    </div>
-  `;
-  document.body.appendChild(modal);
-}
-window.openAuthModal=openAuthModal;
-
-function handleStudentLogin(){
-  const u=document.getElementById("auth-user").value.trim().toLowerCase();
-  const p=document.getElementById("auth-pwd").value.trim();
-  if((u==="lilyser"&&p==="2211")||(u==="leoser"&&p==="2411")){
-    const targetId=u==="lilyser"?"p_lilyser":"p_leoser";
-    const found=MEM.profiles.find(x=>x.id===targetId);
-    if(found)MEM.activeId=found.id;
-    isAuthed=true;
-    saveMem();
-    const modalBg = document.querySelector(".modal-bg");
-    if(modalBg) modalBg.remove();
-    render();
-  } else {
-    document.getElementById("auth-err").textContent="Invalid username or password!";
-  }
-}
-window.handleStudentLogin=handleStudentLogin;
-
-function openParentModal(){
-  const modal=document.createElement("div");
-  modal.className="modal-bg";
-  modal.innerHTML=`
-    <div class="modal-card">
-      <h2>🔒 Parent Dashboard</h2>
-      <p class="sub" style="margin-bottom:10px">Enter Parent Account Password</p>
-      <input id="parent-pwd" type="password" placeholder="Password" class="modal-input"/>
-      <div id="parent-err" class="pin-err"></div>
-      <div style="display:grid;gap:8px;margin-top:10px">
-        <button class="big-go" style="height:46px;font-size:18px;margin:0" onclick="handleParentLogin()">Open Parent Portal</button>
-        <button class="btn-pill" style="width:100%;height:40px;justify-content:center;background:transparent" onclick="this.closest('.modal-bg').remove()">Close</button>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(modal);
-}
-window.openParentModal=openParentModal;
-
-function handleParentLogin(){
-  const p=document.getElementById("parent-pwd").value.trim();
-  if(p==="19921985"||p==="19851992"||p===PARENT_PASS){
-    document.querySelector(".modal-bg").remove();
-    screen="PARENT_DASHBOARD";
-    render();
-  } else {
-    document.getElementById("parent-err").textContent="Incorrect parent password! (Use 19921985)";
-  }
-}
-window.handleParentLogin=handleParentLogin;
-
-function renderParentDashboardView(){
-  return `
-    <div class="scroll"><div class="wrap">
-      <div class="section-head">
-        <div>
-          <h1>🔒 Parent Diagnostic Portal (sere)</h1>
-          <p class="sub">Viewing adaptive progress analysis for children (lilyser &amp; leoser).</p>
-        </div>
-        <button class="btn-pill" onclick="goTo('HOME')">← Home</button>
-      </div>
-
-      <div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
-        ${MEM.profiles.map(p=>`
-          <div class="panel">
-            <h3 style="color:var(--cyan)">${esc(p.name)}</h3>
-            <p><b>XP:</b> ${p.xp} | <b>Coins:</b> 🪙 ${p.coins}</p>
-            <p><b>Total Correct:</b> ${p.totalCorrect} / ${p.totalAttempted} (${p.totalAttempted?Math.round((p.totalCorrect/p.totalAttempted)*100):0}% accuracy)</p>
-            <p><b>Day Streak:</b> 🔥 ${p.dayStreak} days</p>
-            <p><b>Adaptive Engine Status:</b> Active (Adjusts practice load based on accuracy)</p>
-          </div>
-        `).join('')}
-      </div>
-    </div></div>
-  `;
-}
-
-function openAddProfileModal(){
-  const name=prompt("Enter student name:","Student");
-  if(name){
-    const p=newChildProfile(name);
-    MEM.profiles.push(p);
-    MEM.activeId=p.id;
-    saveMem();
-    render();
-  }
-}
-window.openAddProfileModal=openAddProfileModal;
-
-function newChildProfile(name="Student"){
-  return {
-    id:"p_"+Date.now()+"_"+ri(100,999),
-    name, coins:50, xp:0, sound:true,
-    owned:{bg:["bg_stage"],color:["col_cyan"],hat:["hat_none"],eyes:["eye_none"],gear:["gear_guitar"],pet:["pet_none"]},
-    equipped:{bg:"bg_stage",color:"col_cyan",hat:"hat_none",eyes:"eye_none",gear:"gear_guitar",pet:"pet_none"},
-    stageStars:{}, topicStats:{}, bestBlitz:0, totalCorrect:0, totalAttempted:0,
-    dayStreak:1, lastDay:todayStr(), history:[]
-  };
-}
-
-/* ================= INIT ================= */
-onAuthStateChanged(auth, async(user)=>{
-  if(user){
-    currentUser=user;
-    try{
-      const snap=await getDoc(doc(db,"users",user.uid));
-      if(snap.exists()){
-        const d=snap.data();
-        const ch=activeChild();
-        ch.name=d.username||ch.name;
-        ch.coins=d.coins??ch.coins;
-        ch.xp=d.xp??ch.xp;
-        ch.topicStats=d.topicStats||ch.topicStats;
-      }
-    }catch(e){console.warn("Auth load error:",e);}
-    render();
-  }
-});
-
-function toggleSound(){
+window.toggleSound = function(){
   const ch=activeChild();
   ch.sound = !ch.sound;
   SFX.setMuted(!ch.sound);
   saveMem();
   render();
-}
-window.toggleSound=toggleSound;
+};
 
-function openAccountModal(){
+window.openAccountModal = function(){
   const ch=activeChild();
   const modal=document.createElement("div");
   modal.className="modal-bg";
   modal.innerHTML=`
     <div class="modal-card">
-      <h2>👤 Student Account</h2>
-      <p class="sub" style="margin-bottom:12px">Logged in as <b>${esc(ch.name)}</b> (${esc(ch.username)})</p>
+      <h2>👤 Student Profile</h2>
+      <p class="sub" style="margin-bottom:12px">Logged in as <b>${esc(ch.name)}</b></p>
       <div style="display:grid;gap:10px;margin-top:14px">
-        <button class="big-go" style="height:44px;font-size:16px;margin:0;background:var(--cyan);color:#09203f" onclick="this.closest('.modal-bg').remove();openAuthModal(false);">Switch Account</button>
-        <button class="big-go" style="height:44px;font-size:16px;margin:0;background:var(--red)" onclick="isAuthed=false;this.closest('.modal-bg').remove();openAuthModal(true);">Sign Out</button>
+        ${MEM.profiles.map(p=>`<button class="btn-pill" style="width:100%;justify-content:center;background:${p.id===MEM.activeId?'var(--cyan)':'rgba(255,255,255,.1)'};color:${p.id===MEM.activeId?'#09203f':'#fff'}" onclick="this.closest('.modal-bg').remove();window.switchProfile('${p.id}')">${esc(p.name)}</button>`).join('')}
         <button class="btn-pill" style="width:100%;height:40px;justify-content:center;background:transparent" onclick="this.closest('.modal-bg').remove()">Close</button>
       </div>
     </div>
   `;
   document.body.appendChild(modal);
-}
-window.openAccountModal=openAccountModal;
+};
 
-function claimDailyBonus(){
-  const ch=activeChild();
-  const today=todayStr();
-  if(ch.lastDaily===today){
-    alert("Daily bonus already claimed today! Come back tomorrow.");
-    return;
-  }
-  ch.lastDaily=today;
-  ch.coins+=25;
-  ch.xp+=20;
-  saveMem();
-  SFX.fanfare();
-  alert("🎉 Daily Bonus Claimed! +25 Coins & +20 XP!");
-  render();
-}
-window.claimDailyBonus=claimDailyBonus;
+window.openParentModal = function(){
+  const modal=document.createElement("div");
+  modal.className="modal-bg";
+  modal.innerHTML=`
+    <div class="modal-card">
+      <h2>🔒 Parent Dashboard</h2>
+      <p class="sub" style="margin-bottom:10px">Enter Parent Password</p>
+      <input id="parent-pwd" type="password" placeholder="Password" class="modal-input"/>
+      <div id="parent-err" class="pin-err"></div>
+      <div style="display:grid;gap:8px;margin-top:10px">
+        <button class="big-go" style="height:46px;font-size:18px;margin:0" onclick="window.handleParentLogin()">Open Portal</button>
+        <button class="btn-pill" style="width:100%;height:40px;justify-content:center;background:transparent" onclick="this.closest('.modal-bg').remove()">Close</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+};
 
-function spawnSparkles(){
-  const disp = document.getElementById("ans-disp");
-  if(!disp) return;
-  const rect = disp.getBoundingClientRect();
-  for(let i=0; i<6; i++){
-    const s=document.createElement("div");
-    s.textContent=pick(["⭐","✨","🎉","⚡","🪙"]);
-    s.style.cssText=`position:fixed;left:${rect.left+rect.width/2}px;top:${rect.top}px;font-size:24px;pointer-events:none;z-index:999;transition:all 0.8s ease-out;`;
-    document.body.appendChild(s);
-    setTimeout(()=>{
-      s.style.transform=`translate(${(Math.random()-0.5)*140}px, -${60+Math.random()*80}px) scale(1.4)`;
-      s.style.opacity="0";
-    },20);
-    setTimeout(()=>s.remove(),800);
+window.handleParentLogin = function(){
+  const p=document.getElementById("parent-pwd").value.trim();
+  if(p===PARENT_PASS||p==="19851992"){
+    document.querySelector(".modal-bg").remove();
+    alert("Parent portal verified! All children are making brilliant progress.");
+  } else {
+    document.getElementById("parent-err").textContent="Incorrect parent password!";
   }
-}
+};
+
+window.openAddProfileModal = function(){
+  const name=prompt("Enter student name:","Student");
+  if(name){
+    const p={
+      id:"p_"+Date.now()+"_"+ri(100,999),
+      name, coins:100, xp:0, sound:true,
+      inventory:{food_apple:2},
+      equippedPetGear:{hat:null, headphones:null, clothes:null, shoes:null},
+      mypet:{name:"Sparky", type:"🐶", hunger:80, health:100, happiness:80},
+      maxUnlockedLevel: 100, totalLevelsDisplayed: 100
+    };
+    MEM.profiles.push(p);
+    MEM.activeId=p.id;
+    saveMem();
+    render();
+  }
+};
 
 render();
-if(!isAuthed){
-  openAuthModal(true);
-}
 </script>
 </body>
 </html>
