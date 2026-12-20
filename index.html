@@ -58,6 +58,26 @@ input,select{font:inherit;font-size:16px}
 .btn-pill:active{transform:scale(.96)}
 .btn-parent{background:linear-gradient(135deg,#334155,#1e293b);border:1.5px solid rgba(255,255,255,.25)}
 .btn-auth{background:linear-gradient(135deg,#0ea5e9,#2563eb);border:1.5px solid rgba(255,255,255,.3)}
+.btn-lang{background:linear-gradient(135deg,#4f46e5,#7c3aed);border:1.5px solid rgba(255,255,255,.28)}
+.lang-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.lang-choice{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:12px 14px;border-radius:16px;
+  background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);
+  color:#fff;font-family:var(--head);font-size:16px;font-weight:700;
+  transition:transform .12s,border-color .15s,background .15s;
+}
+.lang-choice:hover{background:rgba(255,255,255,.14);border-color:rgba(0,212,255,.6)}
+.lang-choice:active{transform:scale(.97)}
+.lang-choice.active{background:rgba(0,212,255,.18);border-color:var(--cyan);box-shadow:0 0 0 2px rgba(0,212,255,.25)}
+.lang-strip{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0 4px}
+.lang-mini{
+  height:34px;padding:0 10px;border-radius:12px;
+  background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.16);
+  color:#e2e8f0;font-family:var(--head);font-size:13px;font-weight:700;
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.lang-mini.active{background:var(--cyan);color:#09203f;border-color:var(--cyan)}
 .hud-right{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
 .coin-pill{
   height:38px;padding:0 11px;border-radius:19px;
@@ -184,30 +204,94 @@ input,select{font:inherit;font-size:16px}
 .xp-bar{height:10px;border-radius:6px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden;max-width:380px}
 .xp-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:6px;transition:width .4s}
 
-.modes{display:grid;gap:14px;grid-template-columns:1fr}
+.modes{display:grid;gap:16px;grid-template-columns:1fr}
 @media(min-width:640px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:980px){.modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .mode-card{
-  position:relative;border-radius:22px;padding:18px 18px 16px;
-  text-align:left;color:#fff;display:flex;flex-direction:column;gap:6px;
+  position:relative;border-radius:22px;padding:0;
+  text-align:left;color:#fff;display:flex;flex-direction:column;
   box-shadow:0 8px 0 rgba(0,0,0,.28),0 14px 28px rgba(0,0,0,.35);
-  transition:transform .12s;min-height:172px;overflow:hidden;
+  border:1.5px solid rgba(255,255,255,.16);
+  transition:transform .16s ease,box-shadow .16s ease,border-color .18s ease;
+  min-height:256px;overflow:hidden;
 }
-.mode-card:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(0,0,0,.28)}
-.m-quest{background:linear-gradient(135deg,#0ea5e9,#2563eb)}
-.m-blitz{background:linear-gradient(135deg,#f43f5e,#9333ea)}
-.m-diag{background:linear-gradient(135deg,#22c55e,#0d9488)}
-.m-ceo{background:linear-gradient(135deg,#f59e0b,#d97706)}
-.m-lab{background:linear-gradient(135deg,#8b5cf6,#6366f1)}
-.m-shop{background:linear-gradient(135deg,#ec4899,#be185d)}
-.m-pet{background:linear-gradient(135deg,#10b981,#3b82f6)}
-.m-robot{background:linear-gradient(135deg,#6366f1,#ec4899)}
-.m-sandbox{background:linear-gradient(135deg,#06b6d4,#0d9488)}
-.mode-card .badge{align-self:flex-start;background:rgba(0,0,0,.24);color:#fff;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
-.mode-card h2{font-family:var(--head);font-size:23px;margin:2px 0 0;line-height:1.15;max-width:82%}
-.mode-card p{margin:0;font-size:14.5px;opacity:.95;line-height:1.35;max-width:82%}
-.mode-card .cta{margin-top:auto;padding-top:8px;font-family:var(--head);font-weight:700;font-size:16px}
-.mode-card .card-ico{position:absolute;right:14px;bottom:10px;font-size:52px;opacity:.22;pointer-events:none;line-height:1}
+.mode-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.42)}
+.mode-card:active{transform:translateY(3px);box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.m-quest{background:linear-gradient(155deg,#0ea5e9,#1d4ed8)}
+.m-blitz{background:linear-gradient(155deg,#e11d48,#7e22ce)}
+.m-diag{background:linear-gradient(155deg,#16a34a,#0f766e)}
+.m-ceo{background:linear-gradient(155deg,#d97706,#b45309)}
+.m-lab{background:linear-gradient(155deg,#7c3aed,#4f46e5)}
+.m-shop{background:linear-gradient(155deg,#db2777,#9d174d)}
+.m-pet{background:linear-gradient(155deg,#059669,#2563eb)}
+.m-robot{background:linear-gradient(155deg,#4f46e5,#db2777)}
+.m-sandbox{background:linear-gradient(155deg,#0891b2,#0f766e)}
+.mode-art{
+  position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;
+  background:#0f172a;flex:none;
+}
+.mode-art-fallback{
+  position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;
+}
+.mode-art-fallback svg{width:100%;height:100%;display:block}
+.mode-art img,.mode-art > svg.mode-scene-svg{
+  position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .35s ease;
+}
+.mode-card:hover .mode-art img,.mode-card:hover .mode-art > svg.mode-scene-svg{transform:scale(1.05)}
+.mode-art::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(15,23,42,0) 46%,rgba(15,23,42,.52) 100%);
+}
+.mode-body{
+  padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px;flex:1;
+}
+.mode-card .badge{align-self:flex-start;background:rgba(0,0,0,.28);color:#fff;padding:3px 10px;border-radius:10px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.mode-card h2{font-family:var(--head);font-size:21px;margin:2px 0 0;line-height:1.15}
+.mode-card p{margin:0;font-size:14px;opacity:.94;line-height:1.35}
+.mode-card .cta{margin-top:auto;padding-top:8px;font-family:var(--head);font-weight:700;font-size:15.5px;display:inline-flex;align-items:center;gap:6px}
+
+.ui-ico{display:inline-block;vertical-align:-0.18em;flex:none}
+.flag-svg{display:inline-block;vertical-align:-0.16em;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.35);flex:none}
+.species-svg{display:block;flex:none}
+.ico-inline{display:inline-flex;align-items:center;gap:5px}
+.lang-choice-left{display:inline-flex;align-items:center;gap:9px}
+.item-art-box{
+  width:70px;height:70px;border-radius:16px;margin:0 auto 2px;
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.15),rgba(15,23,42,.58));
+  border:1.5px solid rgba(255,255,255,.14);
+  display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+}
+.screen-hero-art{
+  position:relative;width:100%;height:148px;border-radius:22px;overflow:hidden;
+  margin-bottom:16px;border:2px solid rgba(255,255,255,.16);
+  box-shadow:0 12px 28px rgba(0,0,0,.38);background:#0f172a;
+}
+.screen-hero-art img{width:100%;height:100%;object-fit:cover;display:block}
+.screen-hero-art .hero-scrim{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(15,23,42,.84) 0%,rgba(15,23,42,.44) 55%,rgba(15,23,42,.12) 100%);
+  display:flex;align-items:flex-end;justify-content:space-between;padding:16px 20px;gap:12px;
+}
+.login-hero-art{
+  width:calc(100% + 44px);margin:-26px -22px 18px;height:152px;
+  overflow:hidden;position:relative;border-bottom:2px solid rgba(255,255,255,.14);
+  border-radius:24px 24px 0 0;background:#0f172a;
+}
+.login-hero-art img{width:100%;height:100%;object-fit:cover;display:block}
+.login-hero-art::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(20,24,52,.08) 0%,rgba(37,44,92,.82) 100%);
+}
+.species-chip{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;
+  border-radius:16px;background:rgba(255,255,255,.1);
+  font-family:var(--head);font-weight:700;font-size:14.5px;border:2px solid transparent;
+  transition:transform .12s,background .15s;
+}
+.species-chip.active{background:var(--cyan);color:#09203f;border-color:#fff}
+.res-ribbon{display:flex;justify-content:center;align-items:center;gap:10px;margin:10px 0 8px}
+.stage-stars-svg{display:inline-flex;align-items:center;gap:3px}
 
 .tips-grid{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:720px){.tips-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -220,9 +304,29 @@ input,select{font:inherit;font-size:16px}
 .tip-steps li{margin:4px 0}
 .tip-ex{background:rgba(0,0,0,.28);border-left:4px solid var(--cyan);border-radius:0 12px 12px 0;padding:10px 12px;font-family:var(--head);font-size:15px;color:#fff}
 
-.diag-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:12px}
+.diag-kpi-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:14px}
+.diag-kpi{
+  background:rgba(0,0,0,.32);border:1.5px solid rgba(255,255,255,.14);border-radius:18px;
+  padding:16px;display:flex;flex-direction:column;gap:4px;text-align:left;
+}
+.diag-kpi .k-lbl{font-size:12.5px;font-weight:700;color:#94a3b8;letter-spacing:.3px}
+.diag-kpi .k-val{font-family:var(--head);font-size:32px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.diag-kpi .k-sub{font-size:13px;color:#cbd5e1;font-variant-numeric:tabular-nums;line-height:1.35}
+.diag-history{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:10px}
+.diag-run-item{
+  background:rgba(0,0,0,.28);border:1.5px solid rgba(255,255,255,.12);border-radius:14px;
+  padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-variant-numeric:tabular-nums;
+}
+.diag-run-item.latest{border-color:var(--cyan);background:rgba(0,212,255,.1)}
+.diag-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-top:12px}
 .diag-card{background:rgba(0,0,0,.28);border:1.5px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.diag-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--head);font-weight:700}
+.diag-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--head);font-weight:700;font-variant-numeric:tabular-nums}
+.diag-meta-line{font-size:12px;color:#cbd5e1;line-height:1.4;font-variant-numeric:tabular-nums}
+.diag-result-topics{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));margin:14px 0;text-align:left}
+.diag-result-topic{
+  background:rgba(0,0,0,.28);border:1.5px solid rgba(255,255,255,.12);border-radius:14px;
+  padding:10px 12px;display:flex;flex-direction:column;gap:5px;font-variant-numeric:tabular-nums;
+}
 
 .login-shell{
   max-width:440px;margin:28px auto;background:var(--card);
@@ -246,6 +350,40 @@ input,select{font:inherit;font-size:16px}
 .stage .title{font-family:var(--head);font-size:20px;font-weight:700;line-height:1.15}
 .stage .desc{font-size:14px;color:#cbd5e1;flex:1}
 .stage .stars-row{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.stage.is-next{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(0,212,255,.25),0 6px 0 rgba(0,0,0,.28)}
+.stage.ceo-stage{border-color:rgba(251,191,36,.26);background:linear-gradient(160deg,rgba(45,35,68,.95),rgba(30,27,58,.96))}
+.stage.ceo-stage .lvl{color:#fbbf24}
+.stage.ceo-stage.is-next{border-color:#fbbf24;box-shadow:0 0 0 2px rgba(251,191,36,.3),0 6px 0 rgba(0,0,0,.28)}
+.inf-bar{
+  background:var(--card);border:2px solid rgba(255,255,255,.14);border-radius:20px;
+  padding:16px;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:space-between;gap:12px;box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+.inf-bar.ceo-bar{border-color:rgba(251,191,36,.32);background:linear-gradient(135deg,rgba(180,83,9,.22),rgba(37,44,92,.95))}
+.inf-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.inf-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  background:rgba(0,212,255,.16);border:1.5px solid rgba(0,212,255,.35);
+  color:#7dd3fc;font-family:var(--head);font-size:13px;font-weight:700;
+}
+.inf-badge.ceo-b{background:rgba(251,191,36,.16);border-color:rgba(251,191,36,.42);color:#fde68a}
+.inf-stat{font-size:13.5px;font-weight:700;color:#cbd5e1;padding:4px 8px}
+.inf-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex:1;justify-content:flex-end}
+.inf-jump{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.28);padding:5px 8px 5px 12px;border-radius:14px;border:1.5px solid rgba(255,255,255,.15)}
+.inf-jump label{font-size:13px;font-weight:700;color:#cbd5e1;white-space:nowrap}
+.inf-jump input{
+  width:84px;height:34px;border-radius:10px;border:1.5px solid rgba(255,255,255,.22);
+  background:rgba(15,23,42,.75);color:#fff;font-family:var(--head);font-size:15px;font-weight:700;
+  padding:0 8px;text-align:center;outline:none;
+}
+.inf-jump input:focus{border-color:var(--cyan)}
+.inf-pager{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  margin:14px 0;padding:10px 14px;border-radius:16px;
+  background:rgba(0,0,0,.22);border:1.5px solid rgba(255,255,255,.1);
+}
+.inf-pager-lbl{font-family:var(--head);font-size:16px;font-weight:700;color:#e2e8f0}
+.inf-pager .btn-pill:disabled{opacity:.4;cursor:not-allowed}
 .stars-txt{font-size:22px;letter-spacing:2px;color:var(--accent)}
 
 .panel{background:var(--card);border:2px solid rgba(255,255,255,.12);border-radius:22px;padding:18px;margin-bottom:16px}
@@ -660,6 +798,7 @@ input,select{font:inherit;font-size:16px}
   background:var(--card);border:2px solid rgba(255,255,255,.16);border-radius:26px;
   padding:28px 22px;max-width:480px;margin:0 auto;box-shadow:0 16px 40px rgba(0,0,0,.4);
 }
+.result-card.diag-result{max-width:720px}
 .result-card h1{font-family:var(--head);margin:0 0 6px;font-size:32px}
 .big-stars{font-size:44px;color:var(--accent);letter-spacing:6px;margin:8px 0}
 .stat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
@@ -699,6 +838,8 @@ input,select{font:inherit;font-size:16px}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+import { LANGUAGES, I18N, TOPIC_NAMES, CEO_TOPIC_NAMES, CEO_PRODUCTS, SPECIES_NAMES, STORE_CAT_NAMES, ROBOT_CAT_NAMES, ROBOT_SLOT_SHORT, TIPS_I18N, CEO_I18N, createTranslator } from "./i18n.js";
+import { MODE_IMAGES, renderFlagSvg, uiIcon, renderModeBanner, renderSpeciesPortrait, renderShopItemSvg, renderRobotPartSvg, renderResultVisual, renderStageStars } from "./art.js";
 
 const resConfig = await fetch('./firebase-applet-config.json');
 const firebaseConfig = await resConfig.json();
@@ -740,21 +881,21 @@ const todayStr=()=>new Date().toISOString().slice(0,10);
 
 /* ================= EXPANDED GOTCHI STORE & INVENTORY ITEMS ================= */
 const SHOP=[
-  {id:"food_apple",cat:"food",name:"Golden Apple",ico:"🍎",price:10,val:30,stat:"hunger",type:"consumable"},
-  {id:"food_burger",cat:"food",name:"Gourmet Burger",ico:"🍔",price:20,val:50,stat:"hunger",type:"consumable"},
-  {id:"food_pizza",cat:"food",name:"Cheese Pizza",ico:"🍕",price:25,val:60,stat:"hunger",type:"consumable"},
-  {id:"med_potion",cat:"medicine",name:"Health Potion",ico:"🧪",price:25,val:40,stat:"health",type:"consumable"},
-  {id:"med_super",cat:"medicine",name:"Super Vitamin",ico:"💊",price:45,val:80,stat:"health",type:"consumable"},
-  {id:"toy_ball",cat:"toy",name:"Laser Ball",ico:"🎾",price:15,val:30,stat:"happiness",type:"consumable"},
-  {id:"toy_rocket",cat:"toy",name:"Space Rocket",ico:"🚀",price:40,val:60,stat:"happiness",type:"consumable"},
-  {id:"hat_bunny",cat:"hat",name:"Bunny Ears Hat",ico:"🐰",price:50,stat:"hat",type:"wearable"},
-  {id:"hat_cat",cat:"hat",name:"Kitty Cat Hat",ico:"🐱",price:50,stat:"hat",type:"wearable"},
-  {id:"hat_crown",cat:"hat",name:"Royal Crown",ico:"👑",price:90,stat:"hat",type:"wearable"},
-  {id:"hat_rocket",cat:"hat",name:"Space Rocket Hat",ico:"🚀",price:80,stat:"hat",type:"wearable",desc:"25 Qs · 6s each · every 15m"},
-  {id:"acc_phones",cat:"accessory",name:"DJ Headphones",ico:"🎧",price:65,stat:"headphones",type:"wearable"},
-  {id:"cloth_hoodie",cat:"clothes",name:"Cool Hoodie",ico:"🧥",price:70,stat:"clothes",type:"wearable"},
-  {id:"cloth_dress",cat:"clothes",name:"Rainbow Dress",ico:"👗",price:80,stat:"dress",type:"wearable"},
-  {id:"shoes_sneakers",cat:"shoes",name:"Turbo Sneakers",ico:"👟",price:45,stat:"shoes",type:"wearable"}
+  {id:"food_apple",cat:"food",name:"Golden Apple",price:10,val:30,stat:"hunger",type:"consumable"},
+  {id:"food_burger",cat:"food",name:"Gourmet Burger",price:20,val:50,stat:"hunger",type:"consumable"},
+  {id:"food_pizza",cat:"food",name:"Cheese Pizza",price:25,val:60,stat:"hunger",type:"consumable"},
+  {id:"med_potion",cat:"medicine",name:"Health Potion",price:25,val:40,stat:"health",type:"consumable"},
+  {id:"med_super",cat:"medicine",name:"Super Vitamin",price:45,val:80,stat:"health",type:"consumable"},
+  {id:"toy_ball",cat:"toy",name:"Laser Ball",price:15,val:30,stat:"happiness",type:"consumable"},
+  {id:"toy_rocket",cat:"toy",name:"Space Rocket",price:40,val:60,stat:"happiness",type:"consumable"},
+  {id:"hat_bunny",cat:"hat",name:"Bunny Ears Hat",price:50,stat:"hat",type:"wearable"},
+  {id:"hat_cat",cat:"hat",name:"Kitty Cat Hat",price:50,stat:"hat",type:"wearable"},
+  {id:"hat_crown",cat:"hat",name:"Royal Crown",price:90,stat:"hat",type:"wearable"},
+  {id:"hat_rocket",cat:"hat",name:"Space Rocket Hat",price:80,stat:"hat",type:"wearable",desc:"25 Qs · 6s each · every 15m"},
+  {id:"acc_phones",cat:"accessory",name:"DJ Headphones",price:65,stat:"headphones",type:"wearable"},
+  {id:"cloth_hoodie",cat:"clothes",name:"Cool Hoodie",price:70,stat:"clothes",type:"wearable"},
+  {id:"cloth_dress",cat:"clothes",name:"Rainbow Dress",price:80,stat:"dress",type:"wearable"},
+  {id:"shoes_sneakers",cat:"shoes",name:"Turbo Sneakers",price:45,stat:"shoes",type:"wearable"}
 ];
 
 /* ================= SPACE ROCKET HAT CHALLENGE CONFIG ================= */
@@ -772,64 +913,75 @@ function formatCountdownMs(ms){
 /* ================= CHILD'S ROCKBOT ROBOT CHARACTER SHOP (41 PARTS) ================= */
 const ROBOT_CATS=[
   {id:"all",name:"All Parts"},
-  {id:"color",name:"Body Color 🎨"},
-  {id:"hat",name:"Head & Hats 👑"},
-  {id:"eyes",name:"Eyes & Visors 🕶️"},
-  {id:"body",name:"Chest & Armor 🛡️"},
-  {id:"gear",name:"Gear 🎸"},
-  {id:"bg",name:"Stage BG 🌌"},
-  {id:"sidekick",name:"Mini-Bot 🛸"}
+  {id:"color",name:"Body Color"},
+  {id:"hat",name:"Head & Hats"},
+  {id:"eyes",name:"Eyes & Visors"},
+  {id:"body",name:"Chest & Armor"},
+  {id:"gear",name:"Gear"},
+  {id:"bg",name:"Stage BG"},
+  {id:"sidekick",name:"Mini-Bot"}
 ];
 
 const ROBOT_SHOP=[
-  {id:"col_cyan",cat:"color",name:"Cyber Cyan",ico:"🩵",price:0,val:"#00d4ff",shade:"#0284c7"},
-  {id:"col_pink",cat:"color",name:"Hot Pink",ico:"🩷",price:25,val:"#ff3b82",shade:"#be185d"},
-  {id:"col_lime",cat:"color",name:"Acid Lime",ico:"💚",price:40,val:"#22c55e",shade:"#15803d"},
-  {id:"col_purple",cat:"color",name:"Royal Purple",ico:"💜",price:55,val:"#a855f7",shade:"#6d28d9"},
-  {id:"col_gold",cat:"color",name:"Gold Chrome",ico:"💛",price:100,val:"#fbbf24",shade:"#b45309"},
-  {id:"col_orange",cat:"color",name:"Solar Orange",ico:"🧡",price:130,val:"#f97316",shade:"#c2410c"},
+  {id:"col_cyan",cat:"color",name:"Cyber Cyan",price:0,val:"#00d4ff",shade:"#0284c7"},
+  {id:"col_pink",cat:"color",name:"Hot Pink",price:25,val:"#ff3b82",shade:"#be185d"},
+  {id:"col_lime",cat:"color",name:"Acid Lime",price:40,val:"#22c55e",shade:"#15803d"},
+  {id:"col_purple",cat:"color",name:"Royal Purple",price:55,val:"#a855f7",shade:"#6d28d9"},
+  {id:"col_gold",cat:"color",name:"Gold Chrome",price:100,val:"#fbbf24",shade:"#b45309"},
+  {id:"col_orange",cat:"color",name:"Solar Orange",price:130,val:"#f97316",shade:"#c2410c"},
 
-  {id:"hat_none",cat:"hat",name:"Classic Head",ico:"🤖",price:0},
-  {id:"hat_antenna",cat:"hat",name:"Bot Antenna",ico:"📡",price:25},
-  {id:"hat_mohawk",cat:"hat",name:"Punk Mohawk",ico:"🤘",price:50},
-  {id:"hat_phones",cat:"hat",name:"DJ Headphones",ico:"🎧",price:70},
-  {id:"hat_rocket",cat:"hat",name:"Space Rocket Hat",ico:"🚀",price:80,desc:"25 Qs · 6s each · every 15m"},
-  {id:"hat_crown",cat:"hat",name:"Rock Crown",ico:"👑",price:140},
-  {id:"hat_viking",cat:"hat",name:"Viking Horns",ico:"🛡️",price:180},
-  {id:"hat_wizard",cat:"hat",name:"Wizard Hat",ico:"🧙‍♂️",price:220},
+  {id:"hat_none",cat:"hat",name:"Classic Head",price:0},
+  {id:"hat_antenna",cat:"hat",name:"Bot Antenna",price:25},
+  {id:"hat_mohawk",cat:"hat",name:"Punk Mohawk",price:50},
+  {id:"hat_phones",cat:"hat",name:"DJ Headphones",price:70},
+  {id:"hat_rocket",cat:"hat",name:"Space Rocket Hat",price:80,desc:"25 Qs · 6s each · every 15m"},
+  {id:"hat_crown",cat:"hat",name:"Rock Crown",price:140},
+  {id:"hat_viking",cat:"hat",name:"Viking Horns",price:180},
+  {id:"hat_wizard",cat:"hat",name:"Wizard Hat",price:220},
 
-  {id:"eye_none",cat:"eyes",name:"Bright Eyes",ico:"👀",price:0},
-  {id:"eye_shades",cat:"eyes",name:"Cool Shades",ico:"🕶️",price:35},
-  {id:"eye_star",cat:"eyes",name:"Star Glasses",ico:"🤩",price:65},
-  {id:"eye_visor",cat:"eyes",name:"Cyber Visor",ico:"🤖",price:95},
-  {id:"eye_laser",cat:"eyes",name:"Laser Goggles",ico:"💥",price:130},
+  {id:"eye_none",cat:"eyes",name:"Bright Eyes",price:0},
+  {id:"eye_shades",cat:"eyes",name:"Cool Shades",price:35},
+  {id:"eye_star",cat:"eyes",name:"Star Glasses",price:65},
+  {id:"eye_visor",cat:"eyes",name:"Cyber Visor",price:95},
+  {id:"eye_laser",cat:"eyes",name:"Laser Goggles",price:130},
 
-  {id:"body_bolt",cat:"body",name:"Lightning Core",ico:"⚡",price:0},
-  {id:"body_star",cat:"body",name:"Star Reactor",ico:"🌟",price:45},
-  {id:"body_jetpack",cat:"body",name:"Turbo Jetpack",ico:"🚀",price:85},
-  {id:"body_eq",cat:"body",name:"Music Equalizer",ico:"🎛️",price:110},
-  {id:"body_shield",cat:"body",name:"Hero Armor",ico:"🛡️",price:150},
+  {id:"body_bolt",cat:"body",name:"Lightning Core",price:0},
+  {id:"body_star",cat:"body",name:"Star Reactor",price:45},
+  {id:"body_jetpack",cat:"body",name:"Turbo Jetpack",price:85},
+  {id:"body_eq",cat:"body",name:"Music Equalizer",price:110},
+  {id:"body_shield",cat:"body",name:"Hero Armor",price:150},
 
-  {id:"gear_guitar",cat:"gear",name:"Red Guitar",ico:"🎸",price:0},
-  {id:"gear_mic",cat:"gear",name:"Gold Mic",ico:"🎤",price:45},
-  {id:"gear_bolt",cat:"gear",name:"Bolt Wand",ico:"⚡",price:75},
-  {id:"gear_trophy",cat:"gear",name:"Rock Trophy",ico:"🏆",price:130},
-  {id:"gear_keytar",cat:"gear",name:"Laser Keytar",ico:"🎹",price:170},
-  {id:"gear_wand",cat:"gear",name:"Magic Wand",ico:"✨",price:200},
+  {id:"gear_guitar",cat:"gear",name:"Red Guitar",price:0},
+  {id:"gear_mic",cat:"gear",name:"Gold Mic",price:45},
+  {id:"gear_bolt",cat:"gear",name:"Bolt Wand",price:75},
+  {id:"gear_trophy",cat:"gear",name:"Rock Trophy",price:130},
+  {id:"gear_keytar",cat:"gear",name:"Laser Keytar",price:170},
+  {id:"gear_wand",cat:"gear",name:"Magic Wand",price:200},
 
-  {id:"bg_stage",cat:"bg",name:"Stage Lights",ico:"🎆",price:0,val:"#1b2559"},
-  {id:"bg_neon",cat:"bg",name:"Neon Grid",ico:"🌌",price:35,val:"#2e1065"},
-  {id:"bg_lava",cat:"bg",name:"Lava Rock",ico:"🌋",price:60,val:"#7c2d12"},
-  {id:"bg_space",cat:"bg",name:"Deep Space",ico:"🪐",price:90,val:"#090d1f"},
-  {id:"bg_cyber",cat:"bg",name:"Cyber City",ico:"🏙️",price:120,val:"#0f172a"},
-  {id:"bg_forest",cat:"bg",name:"Forest Groove",ico:"🌲",price:150,val:"#064e3b"},
+  {id:"bg_stage",cat:"bg",name:"Stage Lights",price:0,val:"#1b2559"},
+  {id:"bg_neon",cat:"bg",name:"Neon Grid",price:35,val:"#2e1065"},
+  {id:"bg_lava",cat:"bg",name:"Lava Rock",price:60,val:"#7c2d12"},
+  {id:"bg_space",cat:"bg",name:"Deep Space",price:90,val:"#090d1f"},
+  {id:"bg_cyber",cat:"bg",name:"Cyber City",price:120,val:"#0f172a"},
+  {id:"bg_forest",cat:"bg",name:"Forest Groove",price:150,val:"#064e3b"},
 
-  {id:"bot_none",cat:"sidekick",name:"No Mini-Bot",ico:"✖️",price:0},
-  {id:"bot_drone",cat:"sidekick",name:"Mini Drone",ico:"🛸",price:40},
-  {id:"bot_boom",cat:"sidekick",name:"Boombox Bot",ico:"📻",price:70},
-  {id:"bot_orb",cat:"sidekick",name:"Rocket Orb",ico:"🛰️",price:105},
-  {id:"bot_star",cat:"sidekick",name:"Spark Buddy",ico:"✨",price:145}
+  {id:"bot_none",cat:"sidekick",name:"No Mini-Bot",price:0},
+  {id:"bot_drone",cat:"sidekick",name:"Mini Drone",price:40},
+  {id:"bot_boom",cat:"sidekick",name:"Boombox Bot",price:70},
+  {id:"bot_orb",cat:"sidekick",name:"Rocket Orb",price:105},
+  {id:"bot_star",cat:"sidekick",name:"Spark Buddy",price:145}
 ];
+
+const LEGACY_SPECIES_MAP = {
+  "\uD83D\uDC36": "puppy",
+  "\uD83D\uDC31": "kitty",
+  "\uD83E\uDD96": "dino",
+  "\uD83D\uDC30": "bunny",
+  "\uD83D\uDC3C": "panda",
+  "\uD83E\uDD8A": "fox",
+  puppy: "puppy", kitty: "kitty", dino: "dino", bunny: "bunny", panda: "panda", fox: "fox"
+};
+const normalizeSpecies = v => LEGACY_SPECIES_MAP[v] || "puppy";
 
 function defaultRobotLoadout(forUser){
   if(forUser === "lilyser"){
@@ -859,10 +1011,12 @@ const defaultProfiles=[
     id:"p_lilyser", username:"lilyser", pin:"2211", name:"Lily Star", coins:150, xp:240, sound:true,
     bestBlitz:8, totalCorrect:12, totalAttempted:14, dayStreak:3, lastDay:todayStr(),
     stageStars:{1:3,2:3,3:3},
+    ceoStageStars:{},
     topicStats:{"Addition":{correct:12,attempted:14},"Subtraction":{correct:8,attempted:10},"Multiplication":{correct:7,attempted:10}},
+    ceoTopicStats:{},
     inventory:{food_apple:3, food_burger:1, med_potion:2, hat_bunny:1, acc_phones:1},
     equippedPetGear:{hat:"hat_bunny", headphones:"acc_phones", clothes:null, shoes:null},
-    mypet:{name:"Sparky", type:"🐶", hunger:80, health:100, happiness:85},
+    mypet:{name:"Sparky", type:"puppy", hunger:80, health:100, happiness:85},
     ...defaultRobotLoadout("lilyser"),
     maxUnlockedLevel: 100, totalLevelsDisplayed: 100
   },
@@ -870,23 +1024,28 @@ const defaultProfiles=[
     id:"p_leoser", username:"leoser", pin:"2411", name:"Leo Bolt", coins:120, xp:180, sound:true,
     bestBlitz:6, totalCorrect:12, totalAttempted:14, dayStreak:2, lastDay:todayStr(),
     stageStars:{1:3,2:3},
+    ceoStageStars:{},
     topicStats:{"Multiplication":{correct:12,attempted:14},"Addition":{correct:9,attempted:10}},
+    ceoTopicStats:{},
     inventory:{food_apple:2, med_potion:1, hat_crown:1, cloth_hoodie:1},
     equippedPetGear:{hat:null, headphones:null, clothes:"cloth_hoodie", shoes:null},
-    mypet:{name:"Bolt", type:"🐱", hunger:75, health:90, happiness:80},
+    mypet:{name:"Bolt", type:"kitty", hunger:75, health:90, happiness:80},
     ...defaultRobotLoadout("leoser"),
     maxUnlockedLevel: 100, totalLevelsDisplayed: 100
   }
 ];
 
 function normalizeProfile(p){
-  if(!p.mypet) p.mypet = {name:"Sparky", type:"🐶", hunger:80, health:100, happiness:85};
+  if(!p.mypet) p.mypet = {name:"Sparky", type:"puppy", hunger:80, health:100, happiness:85};
+  p.mypet.type = normalizeSpecies(p.mypet.type);
   if(!p.equippedPetGear) p.equippedPetGear = {hat:null, headphones:null, clothes:null, shoes:null};
   // Prevent a cat pet from inheriting a redundant cat hat on top of its cat ears
-  if(p.mypet.type === "🐱" && p.equippedPetGear.hat === "hat_cat") p.equippedPetGear.hat = null;
+  if(p.mypet.type === "kitty" && p.equippedPetGear.hat === "hat_cat") p.equippedPetGear.hat = null;
   if(!p.inventory) p.inventory = {food_apple:2};
   if(!p.stageStars) p.stageStars = {};
+  if(!p.ceoStageStars || typeof p.ceoStageStars !== "object") p.ceoStageStars = {};
   if(!p.topicStats) p.topicStats = {};
+  if(!p.ceoTopicStats || typeof p.ceoTopicStats !== "object") p.ceoTopicStats = {};
   if(!p.maxUnlockedLevel) p.maxUnlockedLevel = 100;
   if(!p.totalLevelsDisplayed) p.totalLevelsDisplayed = 100;
   if(typeof p.bestBlitz !== "number") p.bestBlitz = 0;
@@ -925,6 +1084,28 @@ function normalizeProfile(p){
   });
   if(typeof p.nextRocketAt !== "number") p.nextRocketAt = 0;
   if(!p.sandboxScores || typeof p.sandboxScores !== "object") p.sandboxScores = {};
+  if(!p.diagTopicStats || typeof p.diagTopicStats !== "object") p.diagTopicStats = {};
+  if(!p.diagSummary || typeof p.diagSummary !== "object"){
+    p.diagSummary = { totalRuns: 0, totalCorrect: 0, totalQuestions: 0, bestPct: 0 };
+  }
+  if(typeof p.diagSummary.totalRuns !== "number") p.diagSummary.totalRuns = 0;
+  if(typeof p.diagSummary.totalCorrect !== "number") p.diagSummary.totalCorrect = 0;
+  if(typeof p.diagSummary.totalQuestions !== "number") p.diagSummary.totalQuestions = 0;
+  if(typeof p.diagSummary.bestPct !== "number") p.diagSummary.bestPct = 0;
+  if(!Array.isArray(p.diagRuns)) p.diagRuns = [];
+  if(p.lastDiagnostic === undefined) p.lastDiagnostic = null;
+  if(!p.lang || !I18N[p.lang]) p.lang = null;
+  let sumTopicC = 0, sumTopicA = 0;
+  Object.values(p.topicStats).forEach(st=>{
+    if(st && typeof st.attempted === "number"){
+      sumTopicA += Math.max(0, st.attempted);
+      sumTopicC += Math.max(0, st.correct || 0);
+    }
+  });
+  if(p.totalAttempted < sumTopicA){
+    p.totalAttempted = sumTopicA;
+    p.totalCorrect = Math.max(p.totalCorrect, sumTopicC);
+  }
   return p;
 }
 
@@ -944,12 +1125,17 @@ function loadMem(){
         if(parsed.loggedInId === undefined){
           parsed.loggedInId = parsed.activeId || parsed.profiles[0].id;
         }
+        if(!parsed.lang || !I18N[parsed.lang]){
+          const savedLang = localStorage.getItem("rockbot_lang");
+          parsed.lang = (savedLang && I18N[savedLang]) ? savedLang : "en";
+        }
         try{ localStorage.setItem("rockbot_memory_v13", JSON.stringify(parsed)); }catch(_){}
         return parsed;
       }
     }
   }catch(e){console.warn("Load error:",e);}
-  return {activeId:"p_lilyser", loggedInId:"p_lilyser", profiles:JSON.parse(JSON.stringify(defaultProfiles))};
+  const savedLang = (()=>{ try{ return localStorage.getItem("rockbot_lang"); }catch(_){ return null; } })();
+  return {activeId:"p_lilyser", loggedInId:"p_lilyser", lang:(savedLang && I18N[savedLang]) ? savedLang : "en", profiles:JSON.parse(JSON.stringify(defaultProfiles))};
 }
 
 let MEM=loadMem();
@@ -968,13 +1154,20 @@ async function saveMem(){
           coins:active.coins,
           xp:active.xp,
           sound:active.sound,
+          lang:currentLang(),
           bestBlitz:active.bestBlitz,
           totalCorrect:active.totalCorrect,
           totalAttempted:active.totalAttempted,
           dayStreak:active.dayStreak,
           lastDay:active.lastDay,
           stageStars:active.stageStars,
+          ceoStageStars:active.ceoStageStars || {},
           topicStats:active.topicStats,
+          ceoTopicStats:active.ceoTopicStats || {},
+          diagTopicStats:active.diagTopicStats || {},
+          diagSummary:active.diagSummary || {totalRuns:0,totalCorrect:0,totalQuestions:0,bestPct:0},
+          lastDiagnostic:active.lastDiagnostic || null,
+          diagRuns:Array.isArray(active.diagRuns) ? active.diagRuns.slice(0, 25) : [],
           sandboxScores:active.sandboxScores || {},
           inventory:active.inventory,
           equippedPetGear:active.equippedPetGear,
@@ -993,6 +1186,69 @@ async function saveMem(){
 
 const isLoggedIn=()=>Boolean(MEM.loggedInId && MEM.profiles.some(p=>p.id===MEM.loggedInId));
 const activeChild=()=>MEM.profiles.find(p=>p.id===MEM.loggedInId)||null;
+const currentLang=()=>{
+  const ch = activeChild();
+  if(ch && ch.lang && I18N[ch.lang]) return ch.lang;
+  if(MEM.lang && I18N[MEM.lang]) return MEM.lang;
+  return "en";
+};
+const currentLangObj=()=>LANGUAGES.find(l=>l.code===currentLang()) || LANGUAGES[0];
+const t = createTranslator(currentLang);
+const tTopic = topic => (TOPIC_NAMES[currentLang()]?.[topic]) || topic;
+const tCeoTopic = topic => (CEO_TOPIC_NAMES[currentLang()]?.[topic]) || topic;
+const pickCeoProduct = () => pick(CEO_PRODUCTS[currentLang()] || CEO_PRODUCTS.en);
+const tSpecies = id => {
+  const k = normalizeSpecies(id);
+  return (SPECIES_NAMES[currentLang()]?.[k]) || (SPECIES_NAMES.en[k] || "Pet");
+};
+const tStoreCat = id => (STORE_CAT_NAMES[currentLang()]?.[id]) || (STORE_CAT_NAMES.en[id] || id);
+const tRobotCat = id => (ROBOT_CAT_NAMES[currentLang()]?.[id]) || (ROBOT_CAT_NAMES.en[id] || id);
+const tRobotSlot = id => (ROBOT_SLOT_SHORT[currentLang()]?.[id]) || (ROBOT_SLOT_SHORT.en[id] || id);
+const tTip = tip => {
+  const ov = TIPS_I18N[currentLang()]?.[tip.id];
+  return ov ? { ...tip, title: ov.title, steps: ov.steps } : tip;
+};
+document.documentElement.lang = currentLang();
+
+window.setLanguage = function(code){
+  if(!I18N[code]) return;
+  MEM.lang = code;
+  const ch = activeChild();
+  if(ch) ch.lang = code;
+  try{ localStorage.setItem("rockbot_lang", code); }catch(_){}
+  document.documentElement.lang = code;
+  document.querySelectorAll(".lang-modal-bg").forEach(m=>m.remove());
+  SFX.tap();
+  saveMem();
+  syncPetCornerWidget();
+  const lo = LANGUAGES.find(l=>l.code===code) || LANGUAGES[0];
+  showToast(t("langChanged", { lang: lo.native }), "ok");
+  render();
+};
+
+window.openLanguageModal = function(){
+  document.querySelectorAll(".lang-modal-bg").forEach(m=>m.remove());
+  const cur = currentLang();
+  const modal = document.createElement("div");
+  modal.className = "modal-bg lang-modal-bg";
+  modal.onclick = (e)=>{ if(e.target === modal) modal.remove(); };
+  modal.innerHTML = `
+    <div class="modal-card" style="max-width:440px">
+      <h2 class="ico-inline" style="justify-content:center">${uiIcon("globe", 24)} ${esc(t("language"))}</h2>
+      <div class="lang-grid">
+        ${LANGUAGES.map(l=>`
+          <button type="button" class="lang-choice ${l.code===cur?'active':''}" onclick="window.setLanguage('${l.code}')">
+            <span class="lang-choice-left">${renderFlagSvg(l.code, 22)} <span>${esc(l.native)}</span></span>
+            <span style="font-size:13px;color:${l.code===cur?'var(--cyan)':'#94a3b8'}">${l.code===cur ? uiIcon("check", 16) : l.short}</span>
+          </button>
+        `).join('')}
+      </div>
+      <button type="button" class="btn-pill" style="width:100%;height:40px;justify-content:center;background:transparent" onclick="this.closest('.modal-bg').remove()">${esc(t("close"))}</button>
+    </div>
+  `;
+  document.body.appendChild(modal);
+};
+
 if(activeChild()) SFX.setMuted(!activeChild().sound);
 let currentUser=null;
 let loginTab="signin";
@@ -1015,16 +1271,23 @@ onAuthStateChanged(auth, async (user)=>{
           coins: typeof data.coins === "number" ? data.coins : 120,
           xp: typeof data.xp === "number" ? data.xp : 0,
           sound: data.sound !== false,
+          lang: (data.lang && I18N[data.lang]) ? data.lang : MEM.lang,
           bestBlitz: data.bestBlitz || 0,
           totalCorrect: data.totalCorrect || 0,
           totalAttempted: data.totalAttempted || 0,
           dayStreak: data.dayStreak || 1,
           lastDay: data.lastDay || todayStr(),
           stageStars: data.stageStars || {},
+          ceoStageStars: data.ceoStageStars || {},
           topicStats: data.topicStats || {},
+          ceoTopicStats: data.ceoTopicStats || {},
+          diagTopicStats: data.diagTopicStats || {},
+          diagSummary: data.diagSummary || {totalRuns:0,totalCorrect:0,totalQuestions:0,bestPct:0},
+          lastDiagnostic: data.lastDiagnostic || null,
+          diagRuns: Array.isArray(data.diagRuns) ? data.diagRuns : [],
           inventory: data.inventory || {food_apple:3, med_potion:1},
           equippedPetGear: data.equippedPetGear || {hat:null, headphones:null, clothes:null, shoes:null},
-          mypet: data.mypet || {name:"Sparky", type:"🐶", hunger:85, health:100, happiness:90},
+          mypet: data.mypet || {name:"Sparky", type:"puppy", hunger:85, health:100, happiness:90},
           robotOwned: data.robotOwned || null,
           robotEquipped: data.robotEquipped || null,
           maxUnlockedLevel: data.maxUnlockedLevel || 100,
@@ -1041,11 +1304,30 @@ onAuthStateChanged(auth, async (user)=>{
         if(d.robotName) prof.robotName = d.robotName;
         if(d.robotOwned) prof.robotOwned = d.robotOwned;
         if(d.robotEquipped) prof.robotEquipped = d.robotEquipped;
+        if(d.stageStars && typeof d.stageStars === "object"){
+          if(!prof.stageStars) prof.stageStars = {};
+          Object.keys(d.stageStars).forEach(k => { prof.stageStars[k] = Math.max(prof.stageStars[k] || 0, d.stageStars[k] || 0); });
+        }
+        if(d.ceoStageStars && typeof d.ceoStageStars === "object"){
+          if(!prof.ceoStageStars) prof.ceoStageStars = {};
+          Object.keys(d.ceoStageStars).forEach(k => { prof.ceoStageStars[k] = Math.max(prof.ceoStageStars[k] || 0, d.ceoStageStars[k] || 0); });
+        }
+        if(d.ceoTopicStats && typeof d.ceoTopicStats === "object"){
+          prof.ceoTopicStats = Object.assign({}, prof.ceoTopicStats || {}, d.ceoTopicStats);
+        }
         if(d.sandboxScores) prof.sandboxScores = Object.assign({}, prof.sandboxScores || {}, d.sandboxScores);
+        if(d.diagSummary && (d.diagSummary.totalRuns || 0) >= (prof.diagSummary?.totalRuns || 0)){
+          prof.diagSummary = d.diagSummary;
+          if(d.lastDiagnostic) prof.lastDiagnostic = d.lastDiagnostic;
+          if(Array.isArray(d.diagRuns)) prof.diagRuns = d.diagRuns;
+          if(d.diagTopicStats) prof.diagTopicStats = d.diagTopicStats;
+        }
+        if(d.lang && I18N[d.lang] && !prof.lang) prof.lang = d.lang;
         normalizeProfile(prof);
       }
       MEM.loggedInId = prof.id;
       MEM.activeId = prof.id;
+      document.documentElement.lang = currentLang();
       SFX.setMuted(!prof.sound);
       localStorage.setItem("rockbot_memory_v13", JSON.stringify(MEM));
       syncPetCornerWidget(true);
@@ -1060,42 +1342,279 @@ onAuthStateChanged(auth, async (user)=>{
 /* ================= ADAPTIVE ENGINE ================= */
 const ALL_TOPICS=["Addition","Subtraction","Multiplication","Division","Fractions","Percentages","Algebra","Word Problems"];
 
+function getKnowledgeRating(pct, attempted){
+  if(pct === null || !attempted){
+    return { label:t("ratingNone"), short:t("ratingNoneShort"), color:"#94a3b8", tier:0 };
+  }
+  if(pct >= 90) return { label:t("ratingMastered"), short:t("ratingMastered"), color:"#22c55e", tier:4 };
+  if(pct >= 75) return { label:t("ratingStrong"), short:t("ratingStrong"), color:"#38bdf8", tier:3 };
+  if(pct >= 50) return { label:t("ratingGrowing"), short:t("ratingGrowing"), color:"#facc15", tier:2 };
+  return { label:t("ratingNeeds"), short:t("ratingNeedsShort"), color:"#fb7185", tier:1 };
+}
+
+function getDiagnosticMetrics(ch){
+  const summary = ch.diagSummary || { totalRuns:0, totalCorrect:0, totalQuestions:0, bestPct:0 };
+  const runs = Array.isArray(ch.diagRuns) ? ch.diagRuns : [];
+  const lastRun = ch.lastDiagnostic || (runs[0] ? runs[0] : null);
+  const prevRun = runs.length >= 2 ? runs[1] : null;
+  const delta = (lastRun && prevRun) ? (lastRun.pct - prevRun.pct) : null;
+  const totalRuns = summary.totalRuns || runs.length || 0;
+  const diagTotalCorrect = summary.totalCorrect || 0;
+  const diagTotalQuestions = summary.totalQuestions || 0;
+  const overallDiagPct = diagTotalQuestions > 0 ? Math.round((diagTotalCorrect / diagTotalQuestions) * 100) : null;
+  const bestDiagPct = totalRuns > 0 ? (summary.bestPct || (lastRun ? lastRun.pct : 0)) : null;
+
+  const combinedCorrect = ch.totalCorrect || 0;
+  const combinedAttempted = ch.totalAttempted || 0;
+  const overallCombinedPct = combinedAttempted > 0 ? Math.round((combinedCorrect / combinedAttempted) * 100) : null;
+
+  const trainCorrect = Math.max(0, combinedCorrect - diagTotalCorrect);
+  const trainAttempted = Math.max(0, combinedAttempted - diagTotalQuestions);
+  const trainingPct = trainAttempted > 0 ? Math.round((trainCorrect / trainAttempted) * 100) : null;
+
+  const stats = ch.topicStats || {};
+  const diagStats = ch.diagTopicStats || {};
+  const topicRows = ALL_TOPICS.map(t=>{
+    const st = stats[t] || { correct:0, attempted:0 };
+    const dst = diagStats[t] || { correct:0, attempted:0 };
+    const trC = Math.max(0, st.correct - dst.correct);
+    const trA = Math.max(0, st.attempted - dst.attempted);
+    const pct = st.attempted > 0 ? Math.round((st.correct / st.attempted) * 100) : null;
+    const diagPct = dst.attempted > 0 ? Math.round((dst.correct / dst.attempted) * 100) : null;
+    const trainPct = trA > 0 ? Math.round((trC / trA) * 100) : null;
+    const lastItem = (lastRun && Array.isArray(lastRun.items)) ? lastRun.items.find(it => it.topic === t) : null;
+    const rating = getKnowledgeRating(pct, st.attempted);
+    return {
+      topic: t,
+      correct: st.correct,
+      attempted: st.attempted,
+      pct,
+      diagCorrect: dst.correct,
+      diagAttempted: dst.attempted,
+      diagPct,
+      trainCorrect: trC,
+      trainAttempted: trA,
+      trainPct,
+      lastItem,
+      rating
+    };
+  });
+  const practiced = topicRows.filter(r => r.pct !== null);
+  const weakest = practiced.length ? practiced.slice().sort((a,b) => a.pct - b.pct)[0] : null;
+  const strongest = practiced.length ? practiced.slice().sort((a,b) => b.pct - a.pct)[0] : null;
+  const overallRating = getKnowledgeRating(overallCombinedPct, combinedAttempted);
+  return {
+    lastRun, prevRun, delta, runs, totalRuns,
+    diagTotalCorrect, diagTotalQuestions, overallDiagPct, bestDiagPct,
+    trainCorrect, trainAttempted, trainingPct,
+    combinedCorrect, combinedAttempted, overallCombinedPct, overallRating,
+    topicRows, weakest, strongest
+  };
+}
+
+const CEO_TOPICS=["Revenue","Profit","Savings","Change","Discounts","Business Goals"];
+
+function pickAdaptiveTopic(topics, statsMap){
+  const stats = statsMap || {};
+  const weights = topics.map(tp => {
+    const st = stats[tp];
+    if(!st || !st.attempted) return 2.2;
+    const acc = st.correct / st.attempted;
+    return Math.max(0.7, 3.0 - acc * 2.2);
+  });
+  const totalW = weights.reduce((s,w) => s + w, 0);
+  let r = Math.random() * totalW;
+  for(let i = 0; i < topics.length; i++){
+    r -= weights[i];
+    if(r <= 0) return topics[i];
+  }
+  return topics[topics.length - 1];
+}
+
+function getNextLevel(starsMap){
+  const map = starsMap || {};
+  let lvl = 1;
+  while((map[lvl] || 0) >= 1) lvl++;
+  return lvl;
+}
+
+function getClearedCount(starsMap){
+  const map = starsMap || {};
+  return Object.values(map).filter(v => (v || 0) >= 1).length;
+}
+
 function generateAdaptiveQuestion(ch, questLevel=1, forcedTopic=null){
-  const t = forcedTopic || pick(ALL_TOPICS);
-  const maxN = Math.min(250, questLevel * 10 + 15);
-  if(t==="Addition"){
-    const a=ri(5,maxN), b=ri(5,maxN);
-    return {topic:"Addition", text:`What is ${a} + ${b}?`, ans:a+b, working:[`Break numbers into Tens and Ones (or bridge to the nearest 10).`,`${a} + ${b} = ${a+b}`]};
+  const lvl = Math.max(1, Math.floor(Number(questLevel) || 1));
+  const tp = forcedTopic || pickAdaptiveTopic(ALL_TOPICS, ch?.topicStats);
+  // Smooth infinite scaling across unlimited levels (1 to infinity)
+  const addMax = Math.round(15 + Math.min(lvl, 25) * 8 + Math.max(0, lvl - 25) * 3 + Math.log2(lvl + 1) * 12);
+  const addMin = Math.max(5, Math.floor(addMax * 0.12));
+
+  if(tp==="Addition"){
+    const a=ri(addMin, addMax), b=ri(addMin, addMax);
+    return {topic:"Addition", text:t("qWhatIs",{expr:`${a} + ${b}`}), ans:a+b, working:[t("wAdd1"),`${a} + ${b} = ${a+b}`]};
   }
-  if(t==="Subtraction"){
-    const a=ri(15,Math.round(maxN*1.5)), b=ri(2,a-1);
-    return {topic:"Subtraction", text:`What is ${a} − ${b}?`, ans:a-b, working:[`Count up from ${b} to ${a}, or subtract tens then ones.`,`${a} − ${b} = ${a-b}`]};
+  if(tp==="Subtraction"){
+    const hi = Math.round(addMax * 1.35);
+    const a=ri(Math.max(15, addMin * 2), Math.max(25, hi)), b=ri(Math.max(2, Math.floor(a * 0.15)), a-1);
+    return {topic:"Subtraction", text:t("qWhatIs",{expr:`${a} − ${b}`}), ans:a-b, working:[t("wSub1",{a,b}),`${a} − ${b} = ${a-b}`]};
   }
-  if(t==="Multiplication"){
-    const a=ri(2,12), b=ri(2,12);
-    return {topic:"Multiplication", text:`What is ${a} × ${b}?`, ans:a*b, working:[`Think of ${a} equal groups of ${b}.`,`${a} × ${b} = ${a*b}`]};
+  if(tp==="Multiplication"){
+    const maxA = lvl <= 10 ? 12 : Math.min(99, 12 + Math.floor((lvl - 10) / 3));
+    const maxB = lvl <= 25 ? 12 : Math.min(25, 12 + Math.floor((lvl - 25) / 10));
+    const a=ri(2, maxA), b=ri(2, maxB);
+    return {topic:"Multiplication", text:t("qWhatIs",{expr:`${a} × ${b}`}), ans:a*b, working:[t("wMul1",{a,b}),`${a} × ${b} = ${a*b}`]};
   }
-  if(t==="Division"){
-    const b=ri(2,9), m=ri(2,12), a=b*m;
-    return {topic:"Division", text:`What is ${a} ÷ ${b}?`, ans:m, working:[`Ask: what number × ${b} equals ${a}?`,`${a} ÷ ${b} = ${m}`]};
+  if(tp==="Division"){
+    const bMax = lvl <= 8 ? 9 : Math.min(15, 9 + Math.floor((lvl - 8) / 8));
+    const mMax = lvl <= 12 ? 12 : Math.min(99, 12 + Math.floor((lvl - 12) / 3));
+    const b=ri(2, bMax), m=ri(2, mMax), a=b*m;
+    return {topic:"Division", text:t("qWhatIs",{expr:`${a} ÷ ${b}`}), ans:m, working:[t("wDiv1",{a,b}),`${a} ÷ ${b} = ${m}`]};
   }
-  if(t==="Fractions"){
-    const d=pick([2,3,4,5]), n=pick([1,2].filter(x=>x<d)), total=d*ri(2,6);
+  if(tp==="Fractions"){
+    const denoms = lvl <= 10 ? [2,3,4,5] : [2,3,4,5,6,8,10];
+    const d=pick(denoms);
+    const numPool = Array.from({length: d - 1}, (_, i) => i + 1);
+    const n = lvl <= 5 ? pick(numPool.slice(0, Math.min(2, numPool.length))) : pick(numPool);
+    const multMax = Math.min(60, 6 + Math.floor(lvl / 2));
+    const total=d*ri(2, multMax);
     const ans=(total/d)*n;
-    return {topic:"Fractions", text:`What is ${n}/${d} of ${total}?`, ans, working:[`First find 1/${d} of ${total}: ${total} ÷ ${d} = ${total/d}.`,`Then multiply by ${n}: ${total/d} × ${n} = ${ans}`]};
+    return {topic:"Fractions", text:t("qFracOf",{n,d,total}), ans, working:[t("wFrac1",{d,total,unit:total/d}),t("wFrac2",{n,unit:total/d,ans})]};
   }
-  if(t==="Algebra"){
-    const x=ri(3,20), add=ri(4,25), total=x+add;
-    return {topic:"Algebra", text:`Find x: x + ${add} = ${total}`, ans:x, working:[`Undo "+ ${add}" by subtracting ${add} from ${total}.`,`x = ${total} − ${add} = ${x}`]};
+  if(tp==="Algebra"){
+    const algMax = Math.min(2500, 20 + lvl * 6);
+    const x=ri(3, algMax), add=ri(4, Math.max(12, Math.round(algMax * 1.1))), total=x+add;
+    return {topic:"Algebra", text:t("qFindX",{add,total}), ans:x, working:[t("wAlg1",{add,total}),`x = ${total} − ${add} = ${x}`]};
   }
-  if(t==="Word Problems"){
-    const packs=ri(2,8), each=ri(3,9), extra=ri(2,10);
+  if(tp==="Word Problems"){
+    const packs=ri(2, Math.min(40, 6 + Math.floor(lvl / 2)));
+    const each=ri(3, Math.min(25, 8 + Math.floor(lvl / 5)));
+    const extra=ri(2, Math.min(120, 10 + lvl * 2));
     const ans=packs*each+extra;
-    return {topic:"Word Problems", text:`You buy ${packs} packs of ${each} stickers and get ${extra} bonus stickers. How many stickers in total?`, ans, working:[`Multiply packs × stickers: ${packs} × ${each} = ${packs*each}.`,`Add the bonus stickers: ${packs*each} + ${extra} = ${ans}`]};
+    return {topic:"Word Problems", text:t("qStickers",{packs,each,extra}), ans, working:[t("wWord1",{packs,each,prod:packs*each}),t("wWord2",{prod:packs*each,extra,ans})]};
   }
-  const p=pick([10,20,25,50]), base=pick([40,80,100,200]);
+  const pctPool = lvl <= 10 ? [10,20,25,50] : [5,10,15,20,25,30,40,50,75];
+  const p=pick(pctPool);
+  const stepBase = (p % 10 === 0) ? 10 : 20;
+  const multMax = Math.min(80, 10 + Math.floor(lvl / 2));
+  const base = stepBase * ri(2, multMax);
   const ans=(base*p)/100;
-  return {topic:"Percentages", text:`What is ${p}% of ${base}?`, ans, working:[`Find 10% (${base/10}) or use fractions (50% = half, 25% = quarter).`,`${p}% of ${base} = ${ans}`]};
+  return {topic:"Percentages", text:t("qPctOf",{p,base}), ans, working:[t("wPct1",{ten:base/10}),`${p}% × ${base} = ${ans}`]};
+}
+
+function generateAdaptiveCeoQuestion(ch, ceoLevel=1, forcedCeoTopic=null){
+  const lvl = Math.max(1, Math.floor(Number(ceoLevel) || 1));
+  const ctp = forcedCeoTopic || pickAdaptiveTopic(CEO_TOPICS, ch?.ceoTopicStats);
+  const item = pickCeoProduct();
+
+  if(ctp === "Revenue"){
+    const qty = ri(2, Math.min(60, 6 + Math.floor(lvl * 0.7)));
+    const price = ri(2, Math.min(45, 5 + Math.floor(lvl * 0.5)));
+    const ans = qty * price;
+    return {
+      topic: "Word Problems", ceoTopic: "Revenue", prefix: "$",
+      text: t("qCeoRev", { qty, item, price }), ans,
+      working: [t("wCeoRev1", { qty, price, ans })]
+    };
+  }
+  if(ctp === "Profit"){
+    if(lvl <= 3 || Math.random() < 0.45){
+      const cost = ri(4, Math.min(400, 10 + lvl * 6));
+      const profit = ri(3, Math.min(500, 12 + lvl * 7));
+      const rev = cost + profit;
+      return {
+        topic: "Word Problems", ceoTopic: "Profit", prefix: "$",
+        text: t("qCeoProfitSimple", { rev, cost }), ans: profit,
+        working: [t("wCeoProfitSimple1", { rev, cost, ans: profit })]
+      };
+    }
+    const qty = ri(2, Math.min(30, 5 + Math.floor(lvl / 2)));
+    const buy = ri(2, Math.min(40, 4 + Math.floor(lvl / 3)));
+    const unit = ri(2, Math.min(25, 3 + Math.floor(lvl / 4)));
+    const sell = buy + unit;
+    const ans = qty * unit;
+    return {
+      topic: "Word Problems", ceoTopic: "Profit", prefix: "$",
+      text: t("qCeoProfitMulti", { qty, item, buy, sell }), ans,
+      working: [t("wCeoProfitMulti1", { sell, buy, unit }), t("wCeoProfitMulti2", { qty, unit, ans })]
+    };
+  }
+  if(ctp === "Savings"){
+    if(lvl <= 2 || Math.random() < 0.45){
+      const saved = ri(5, Math.min(400, 12 + lvl * 6));
+      const need = ri(4, Math.min(350, 10 + lvl * 5));
+      const goal = saved + need;
+      return {
+        topic: "Word Problems", ceoTopic: "Savings", prefix: "$",
+        text: t("qCeoSaveNeed", { goal, saved }), ans: need,
+        working: [t("wCeoSaveNeed1", { goal, saved, ans: need })]
+      };
+    }
+    const pct = pick(lvl <= 8 ? [10, 20, 25, 50] : [10, 20, 25, 30, 40, 50, 75]);
+    const baseStep = (pct % 10 === 0) ? 10 : 20;
+    const total = baseStep * ri(2, Math.min(60, 8 + Math.floor(lvl / 2)));
+    const ans = (total * pct) / 100;
+    return {
+      topic: "Percentages", ceoTopic: "Savings", prefix: "$",
+      text: t("qCeoSavePct", { total, pct }), ans,
+      working: [t("wCeoSavePct1", { total, pct, ans })]
+    };
+  }
+  if(ctp === "Change"){
+    if(lvl <= 3 || Math.random() < 0.45){
+      const cost = ri(5, Math.min(450, 15 + lvl * 7));
+      const pad = pick([5, 10, 20, 50, 100]);
+      const paid = Math.ceil((cost + 1) / pad) * pad;
+      const ans = paid - cost;
+      return {
+        topic: "Subtraction", ceoTopic: "Change", prefix: "$",
+        text: t("qCeoChange", { paid, cost }), ans,
+        working: [t("wCeoChange1", { paid, cost, ans })]
+      };
+    }
+    const qty = ri(2, Math.min(18, 4 + Math.floor(lvl / 3)));
+    const price = ri(2, Math.min(20, 4 + Math.floor(lvl / 4)));
+    const cost = qty * price;
+    const pad = cost < 40 ? 10 : cost < 150 ? 20 : 50;
+    const paid = Math.ceil((cost + 1) / pad) * pad;
+    const ans = paid - cost;
+    return {
+      topic: "Word Problems", ceoTopic: "Change", prefix: "$",
+      text: t("qCeoChangeMulti", { qty, item, price, paid }), ans,
+      working: [t("wCeoChangeMulti1", { qty, price, cost }), t("wCeoChangeMulti2", { paid, cost, ans })]
+    };
+  }
+  if(ctp === "Discounts"){
+    const pct = pick(lvl <= 8 ? [10, 20, 25, 50] : [10, 20, 25, 30, 40, 50]);
+    const baseStep = (pct % 10 === 0) ? 10 : 20;
+    const price = baseStep * ri(2, Math.min(50, 6 + Math.floor(lvl / 2)));
+    const disc = (price * pct) / 100;
+    const ans = price - disc;
+    return {
+      topic: "Percentages", ceoTopic: "Discounts", prefix: "$",
+      text: t("qCeoDiscount", { price, pct }), ans,
+      working: [t("wCeoDiscount1", { pct, price, disc }), t("wCeoDiscount2", { price, disc, ans })]
+    };
+  }
+  // Business Goals (exact integer division: weeks or break-even items)
+  if(Math.random() < 0.5){
+    const weekly = ri(2, Math.min(40, 5 + Math.floor(lvl / 2)));
+    const ans = ri(2, Math.min(30, 6 + Math.floor(lvl / 3)));
+    const goal = weekly * ans;
+    return {
+      topic: "Division", ceoTopic: "Business Goals", prefix: "",
+      text: t("qCeoGoalWeeks", { goal, weekly }), ans,
+      working: [t("wCeoGoalWeeks1", { goal, weekly, ans })]
+    };
+  }
+  const unit = ri(2, Math.min(35, 5 + Math.floor(lvl / 2)));
+  const ans = ri(2, Math.min(35, 6 + Math.floor(lvl / 3)));
+  const goal = unit * ans;
+  return {
+    topic: "Division", ceoTopic: "Business Goals", prefix: "",
+    text: t("qCeoBreakEven", { unit, goal }), ans,
+    working: [t("wCeoBreakEven1", { goal, unit, ans })]
+  };
 }
 
 const MATH_TIPS = [
@@ -1156,20 +1675,25 @@ const MATH_TIPS = [
 ];
 
 const PET_SPECIES = [
-  {ico:"🐶", lbl:"Puppy"},
-  {ico:"🐱", lbl:"Kitty"},
-  {ico:"🦖", lbl:"Dino"},
-  {ico:"🐰", lbl:"Bunny"},
-  {ico:"🐼", lbl:"Panda"},
-  {ico:"🦊", lbl:"Fox"}
+  {id:"puppy", lbl:"Puppy"},
+  {id:"kitty", lbl:"Kitty"},
+  {id:"dino", lbl:"Dino"},
+  {id:"bunny", lbl:"Bunny"},
+  {id:"panda", lbl:"Panda"},
+  {id:"fox", lbl:"Fox"}
 ];
 const ANIMAL_CHANGE_COST = 100;
 
+const LEVELS_PER_PAGE = 20;
 let screen = isLoggedIn() ? "HOME" : "LOGIN";
 let currentQuestLevel=1;
-let playMode="QUEST"; // "QUEST" | "BLITZ" | "DIAG" | "TOPIC" | "PET"
+let currentCeoLevel=1;
+let questPage=0;
+let ceoPage=0;
+let playMode="QUEST"; // "QUEST" | "CEO" | "BLITZ" | "DIAG" | "TOPIC" | "PET" | "ROCKET"
 let playTopicFilter=null;
 let playQuestions=[], playIdx=0, playCorrect=0, playStreak=0, playTimer=0, playTimerInterval=null, playWorkingOpen=false, currentAns="", lastRewardCoins=0, lastRewardXp=0, lastEarnedStars=3;
+let playDiagItems=[];
 let activeStoreCat="all";
 let activeRobotCat="all";
 let activeTipCat="all";
@@ -1335,7 +1859,7 @@ function renderRobotCharacter(eq={}, size=100){
   } else if(eq.hat === "hat_viking"){
     hat = `<path d="M36 28 Q60 15 84 28 Z" fill="#64748b" stroke="#111" stroke-width="2"/><path d="M36 26 C24 22 20 12 27 8 C28 16 33 19 42 22 Z" fill="#f8fafc" stroke="#111" stroke-width="2"/><path d="M84 26 C96 22 100 12 93 8 C92 16 87 19 78 22 Z" fill="#f8fafc" stroke="#111" stroke-width="2"/>`;
   } else if(eq.hat === "hat_wizard"){
-    hat = `<ellipse cx="60" cy="27" rx="28" ry="5" fill="#6d28d9" stroke="#111" stroke-width="2"/><polygon points="60,3 41,27 79,27" fill="#8b5cf6" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><text x="60" y="21" text-anchor="middle" font-size="10">⭐</text>`;
+    hat = `<ellipse cx="60" cy="27" rx="28" ry="5" fill="#6d28d9" stroke="#111" stroke-width="2"/><polygon points="60,3 41,27 79,27" fill="#8b5cf6" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><polygon points="60,12 61.6,15.6 65.5,16 62.5,18.6 63.4,22.4 60,20.4 56.6,22.4 57.5,18.6 54.5,16 58.4,15.6" fill="#fde047" stroke="#92400e" stroke-width="0.9"/>`;
   } else if(eq.hat === "hat_rocket"){
     hat = `
       <g>
@@ -1412,19 +1936,19 @@ window.renderAvatar = renderRobotCharacter;
 
 /* ================= LIVE ANIMATED MYPET ENGINE ================= */
 function getPetMood(pet){
-  if(pet.health < 40) return { key:"sick", shortLabel:"Sick!", detailText:"Sick! Needs Medicine 🧪", cls:"danger" };
-  if(pet.hunger < 40) return { key:"hungry", shortLabel:"Hungry!", detailText:"Hungry! Needs Food 🍎", cls:"warn" };
-  if(pet.happiness < 40) return { key:"bored", shortLabel:"Bored", detailText:"Bored! Play Math Quizzes 🧠", cls:"warn" };
-  return { key:"happy", shortLabel:"Happy", detailText:"Happy & Playful! 😊", cls:"" };
+  if(pet.health < 40) return { key:"sick", shortLabel:t("petMoodSickShort"), detailText:t("petMoodSickDetail"), cls:"danger" };
+  if(pet.hunger < 40) return { key:"hungry", shortLabel:t("petMoodHungryShort"), detailText:t("petMoodHungryDetail"), cls:"warn" };
+  if(pet.happiness < 40) return { key:"bored", shortLabel:t("petMoodBoredShort"), detailText:t("petMoodBoredDetail"), cls:"warn" };
+  return { key:"happy", shortLabel:t("petMoodHappyShort"), detailText:t("petMoodHappyDetail"), cls:"" };
 }
 
 function renderLivePetSVG(pet, gear={}, moodKey="happy"){
-  const type = pet.type || "🐶";
-  const isCat = type === "🐱";
-  const isDino = type === "🦖";
-  const isBunny = type === "🐰";
-  const isPanda = type === "🐼";
-  const isFox = type === "🦊";
+  const type = normalizeSpecies(pet.type);
+  const isCat = type === "kitty";
+  const isDino = type === "dino";
+  const isBunny = type === "bunny";
+  const isPanda = type === "panda";
+  const isFox = type === "fox";
 
   const bodyFill = isCat ? "#ffa94d" : isDino ? "#4ade80" : isBunny ? "#f8fafc" : isPanda ? "#ffffff" : isFox ? "#f97316" : "#f5b971";
   const bodyShade = isCat ? "#ea7d24" : isDino ? "#16a34a" : isBunny ? "#cbd5e1" : isPanda ? "#1e293b" : isFox ? "#c2410c" : "#d98a42";
@@ -1495,8 +2019,8 @@ function renderLivePetSVG(pet, gear={}, moodKey="happy"){
       <line x1="65" y1="69" x2="76" y2="74.5" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
     `;
     fxSvg = `
-      <text x="90" y="34" font-size="14" class="pet-fx">💧</text>
-      <text x="18" y="36" font-size="13" class="pet-fx2">🌡️</text>
+      <path class="pet-fx" d="M94,20 C97,25 99,28 99,31 A5,5 0 1,1 89,31 C89,28 91,25 94,20 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.2"/>
+      <g class="pet-fx2"><rect x="19" y="23" width="4.5" height="12" rx="2.2" fill="#f8fafc" stroke="#475569" stroke-width="1.1"/><circle cx="21.25" cy="35" r="3.6" fill="#ef4444"/><rect x="20.4" y="27" width="1.7" height="7" fill="#ef4444"/></g>
     `;
   } else if(moodKey === "hungry"){
     eyesSvg = `
@@ -1507,7 +2031,7 @@ function renderLivePetSVG(pet, gear={}, moodKey="happy"){
     `;
     mouthSvg = `<ellipse cx="60" cy="70" rx="5.5" ry="4.5" fill="#fb7185" stroke="#1e293b" stroke-width="2"/>`;
     fxSvg = `
-      <g class="pet-fx"><circle cx="94" cy="24" r="11" fill="rgba(255,255,255,.92)"/><text x="94" y="29" text-anchor="middle" font-size="12">🍎</text></g>
+      <g class="pet-fx"><circle cx="94" cy="24" r="11" fill="rgba(255,255,255,.94)" stroke="#cbd5e1" stroke-width="1.2"/><circle cx="94" cy="25.5" r="5.2" fill="#ef4444"/><path d="M94,20.3 Q95,18 97,17.5" fill="none" stroke="#78350f" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="96.6" cy="19.8" rx="2.2" ry="1.2" transform="rotate(-24 96.6 19.8)" fill="#22c55e"/></g>
     `;
   } else if(moodKey === "bored"){
     eyesSvg = `
@@ -1530,8 +2054,8 @@ function renderLivePetSVG(pet, gear={}, moodKey="happy"){
       <ellipse cx="60" cy="71" rx="3.4" ry="2.6" fill="#ff5c8a"/>
     `;
     fxSvg = `
-      <text x="88" y="34" font-size="13" class="pet-fx">💖</text>
-      <text x="17" y="38" font-size="12" class="pet-fx2">✨</text>
+      <path class="pet-fx" d="M93,34 C93,34 87,29.8 87,26.2 C87,24.2 88.6,22.8 90.4,22.8 C91.6,22.8 92.4,23.5 93,24.4 C93.6,23.5 94.4,22.8 95.6,22.8 C97.4,22.8 99,24.2 99,26.2 C99,29.8 93,34 93,34 Z" fill="#fb7185" stroke="#9f1239" stroke-width="1"/>
+      <polygon class="pet-fx2" points="23,25 24.6,29.6 29.2,31.2 24.6,32.8 23,37.4 21.4,32.8 16.8,31.2 21.4,29.6" fill="#fde047" stroke="#ca8a04" stroke-width="0.9"/>
     `;
   }
 
@@ -1667,7 +2191,7 @@ function syncPetCornerWidget(forceSvg=false){
     return;
   }
   widget.style.display = "flex";
-  const pet = ch.mypet || {name:"Sparky", type:"🐶", hunger:80, health:100, happiness:85};
+  const pet = ch.mypet || {name:"Sparky", type:"puppy", hunger:80, health:100, happiness:85};
   const gear = ch.equippedPetGear || {hat:null, headphones:null, clothes:null, shoes:null};
   const mood = getPetMood(pet);
 
@@ -1686,24 +2210,24 @@ function syncPetCornerWidget(forceSvg=false){
       <span class="pet-corner-mood ${mood.cls}">${mood.shortLabel}</span>
     </div>
     <div class="pet-mini-row" title="Health ${pet.health}%">
-      <span class="pet-mini-ico">💖</span>
+      <span class="pet-mini-ico">${uiIcon("heart", 12)}</span>
       <div class="pet-mini-track"><div class="pet-mini-fill hp ${pet.health<40?'low':''}" style="width:${pet.health}%"></div></div>
       <span class="pet-mini-val">${pet.health}%</span>
     </div>
     <div class="pet-mini-row" title="Hunger ${pet.hunger}%">
-      <span class="pet-mini-ico">🍖</span>
+      <span class="pet-mini-ico">${uiIcon("food", 12)}</span>
       <div class="pet-mini-track"><div class="pet-mini-fill hg ${pet.hunger<40?'low':''}" style="width:${pet.hunger}%"></div></div>
       <span class="pet-mini-val">${pet.hunger}%</span>
     </div>
     <div class="pet-mini-row" title="Happiness ${pet.happiness}%">
-      <span class="pet-mini-ico">⭐</span>
+      <span class="pet-mini-ico">${uiIcon("star", 12)}</span>
       <div class="pet-mini-track"><div class="pet-mini-fill hap ${pet.happiness<40?'low':''}" style="width:${pet.happiness}%"></div></div>
       <span class="pet-mini-val">${pet.happiness}%</span>
     </div>
   `;
 }
 
-function triggerPetCelebrate(label="Yay! 💖"){
+function triggerPetCelebrate(label="Yay!"){
   const widget = document.getElementById("pet-corner-widget");
   const pop = document.getElementById("pet-pop-bubble");
   const showcase = document.getElementById("pet-care-showcase");
@@ -1738,20 +2262,21 @@ window.handleCornerPetClick = function(){
     ch.mypet.happiness = Math.min(100, (ch.mypet.happiness || 0) + 2);
     saveMem();
     syncPetCornerWidget();
-    triggerPetCelebrate("Happy! +2 ⭐");
+    triggerPetCelebrate("Happy! +2");
     render();
   } else {
-    triggerPetCelebrate("Hi! 🐾");
+    triggerPetCelebrate("Hi!");
     window.goTo("MYPET_CARE");
   }
 };
 
-window.setPetSpecies = function(emoji){
+window.setPetSpecies = function(speciesId){
   const ch = activeChild();
   if(!ch) return;
-  if(ch.mypet.type === emoji){
+  const spId = normalizeSpecies(speciesId);
+  if(normalizeSpecies(ch.mypet.type) === spId){
     SFX.petChirp();
-    triggerPetCelebrate("That's me! 🐾");
+    triggerPetCelebrate("That's me!");
     return;
   }
   if(ch.coins < ANIMAL_CHANGE_COST){
@@ -1760,16 +2285,16 @@ window.setPetSpecies = function(emoji){
     return;
   }
   ch.coins -= ANIMAL_CHANGE_COST;
-  ch.mypet.type = emoji;
-  if(emoji === "🐱" && ch.equippedPetGear?.hat === "hat_cat"){
+  ch.mypet.type = spId;
+  if(spId === "kitty" && ch.equippedPetGear?.hat === "hat_cat"){
     ch.equippedPetGear.hat = null;
   }
-  const spName = (PET_SPECIES.find(s=>s.ico===emoji)?.lbl) || "Animal";
+  const spName = tSpecies(spId);
   SFX.buy();
   saveMem();
   syncPetCornerWidget(true);
-  triggerPetCelebrate(`New ${spName}! ✨`);
-  showToast(`🐾 Changed MyPet to ${spName} for ${ANIMAL_CHANGE_COST} coins!`, "ok");
+  triggerPetCelebrate(`New ${spName}!`);
+  showToast(`Changed MyPet to ${spName} for ${ANIMAL_CHANGE_COST} coins!`, "ok");
   render();
 };
 
@@ -1785,59 +2310,69 @@ function render(){
   const topbarMainEl = document.getElementById("topbar-main");
   const rootEl = document.getElementById("screen-root");
   const ch = activeChild();
+  const langObj = currentLangObj();
+  const langBtnHtml = `<button class="btn-pill btn-lang" onclick="window.openLanguageModal()" title="${esc(t('language'))}" aria-label="${esc(t('language'))}">${renderFlagSvg(langObj.code, 18)}<span class="btn-lbl"> ${esc(langObj.native)}</span></button>`;
 
   // Enforce login screen when logged out
   if(!ch){
     topbarMainEl.innerHTML = `
       <div class="brand" onclick="window.goTo('LOGIN')">
-        <span class="bolt">⚡</span> RockBot Maths
+        <span class="bolt">${uiIcon("bolt", 20)}</span> RockBot Maths
       </div>
       <div class="hud-right">
-        <button class="btn-pill btn-parent" onclick="window.openParentModal()" title="Parent Dashboard">🔒<span class="btn-lbl"> Parent</span></button>
+        ${langBtnHtml}
+        <button class="btn-pill btn-parent" onclick="window.openParentModal()" title="${esc(t('parentDashboard'))}">${uiIcon("lock", 15)}<span class="btn-lbl"> ${esc(t('parent'))}</span></button>
       </div>
     `;
     syncPetCornerWidget();
     rootEl.innerHTML = `
       <div class="scroll"><div class="wrap">
         <div class="login-shell">
-          <h1>⚡ Student Sign In</h1>
-          <p class="sub">Sign in to your own private RockBot Maths &amp; MyPet account.</p>
+          <div class="login-hero-art">
+            <img src="${MODE_IMAGES.quest}" alt="RockBot Maths World" referrerPolicy="no-referrer"/>
+          </div>
+          <h1 class="ico-inline" style="justify-content:center">${uiIcon("bolt", 26)} ${esc(t("studentSignIn"))}</h1>
+          <p class="sub">${esc(t("signInSub"))}</p>
+
+          <div class="lang-strip" aria-label="${esc(t('language'))}">
+            ${LANGUAGES.map(l=>`<button type="button" class="lang-mini ${l.code===langObj.code?'active':''}" onclick="window.setLanguage('${l.code}')">${renderFlagSvg(l.code, 16)} ${l.short}</button>`).join('')}
+          </div>
 
           <div class="login-tabs">
-            <button class="opt-btn ${loginTab==='signin'?'active':''}" onclick="window.setLoginTab('signin')">Sign In</button>
-            <button class="opt-btn ${loginTab==='register'?'active':''}" onclick="window.setLoginTab('register')">New Student</button>
+            <button class="opt-btn ${loginTab==='signin'?'active':''}" onclick="window.setLoginTab('signin')">${esc(t("signIn"))}</button>
+            <button class="opt-btn ${loginTab==='register'?'active':''}" onclick="window.setLoginTab('register')">${esc(t("newStudent"))}</button>
           </div>
 
           ${loginTab==='signin' ? `
             <div class="login-field">
-              <label for="login-user">Student Username</label>
-              <input id="login-user" type="text" placeholder="e.g. lilyser or leoser" autocomplete="username" onkeydown="if(event.key==='Enter')window.submitStudentLogin()"/>
+              <label for="login-user">${esc(t("studentUsername"))}</label>
+              <input id="login-user" type="text" placeholder="${esc(t('usernamePh'))}" autocomplete="username" onkeydown="if(event.key==='Enter')window.submitStudentLogin()"/>
             </div>
             <div class="login-field">
-              <label for="login-pin">4-Digit PIN / Password</label>
-              <input id="login-pin" type="password" inputmode="numeric" maxlength="12" placeholder="Enter your PIN" onkeydown="if(event.key==='Enter')window.submitStudentLogin()"/>
+              <label for="login-pin">${esc(t("pinLabel"))}</label>
+              <input id="login-pin" type="password" inputmode="numeric" maxlength="12" placeholder="${esc(t('pinPh'))}" onkeydown="if(event.key==='Enter')window.submitStudentLogin()"/>
             </div>
             <div id="login-err" class="pin-err"></div>
-            <button class="big-go" onclick="window.submitStudentLogin()">Sign In →</button>
+            <button class="big-go" onclick="window.submitStudentLogin()">${esc(t("signInBtn"))}</button>
           ` : `
             <div class="login-field">
-              <label for="reg-name">Student Display Name</label>
+              <label for="reg-name">${esc(t("displayName"))}</label>
               <input id="reg-name" type="text" maxlength="16" placeholder="e.g. Sam"/>
             </div>
             <div class="login-field">
-              <label for="reg-user">Choose Username</label>
+              <label for="reg-user">${esc(t("chooseUsername"))}</label>
               <input id="reg-user" type="text" maxlength="18" placeholder="e.g. samstar"/>
             </div>
             <div class="login-field">
-              <label for="reg-pin">Choose 4-Digit PIN</label>
-              <input id="reg-pin" type="password" inputmode="numeric" maxlength="6" placeholder="4-digit PIN"/>
+              <label for="reg-pin">${esc(t("choosePin"))}</label>
+              <input id="reg-pin" type="password" inputmode="numeric" maxlength="6" placeholder="${esc(t('pinPh'))}"/>
             </div>
             <div id="login-err" class="pin-err"></div>
-            <button class="big-go" onclick="window.submitStudentRegister()">Create Account →</button>
+            <button class="big-go" onclick="window.submitStudentRegister()">${esc(t("createAccountBtn"))}</button>
           `}
 
           <div style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)">
-            <button class="btn-pill btn-auth" style="width:100%;justify-content:center;height:44px" onclick="window.signInWithGoogle()">🌐 Sign in with Google</button>
+            <button class="btn-pill btn-auth" style="width:100%;justify-content:center;height:44px" onclick="window.signInWithGoogle()">${uiIcon("cloud", 17)} ${esc(t("signInGoogle"))}</button>
           </div>
         </div>
       </div></div>
@@ -1853,13 +2388,14 @@ function render(){
 
   topbarMainEl.innerHTML = `
     <div class="brand" onclick="window.goTo('HOME')">
-      <span class="bolt">⚡</span> RockBot Maths
+      <span class="bolt">${uiIcon("bolt", 20)}</span> RockBot Maths
     </div>
     <div class="hud-right">
-      <div class="coin-pill">🪙 ${fmt(ch.coins)}</div>
-      <button class="btn-pill btn-auth" onclick="window.openAccountModal()" title="My Account">👤<span class="btn-lbl"> ${esc(ch.name)}</span></button>
-      <button class="btn-pill" onclick="window.toggleSound()" title="Toggle Sound">${ch.sound?'🔊':'🔇'}</button>
-      <button class="btn-pill btn-parent" onclick="window.openParentModal()" title="Parent Dashboard">🔒<span class="btn-lbl"> Parent</span></button>
+      <div class="coin-pill">${uiIcon("coin", 16)} ${fmt(ch.coins)}</div>
+      ${langBtnHtml}
+      <button class="btn-pill btn-auth" onclick="window.openAccountModal()" title="${esc(t('myAccount'))}">${uiIcon("user", 15)}<span class="btn-lbl"> ${esc(ch.name)}</span></button>
+      <button class="btn-pill" onclick="window.toggleSound()" title="${esc(t('soundToggle'))}">${uiIcon(ch.sound ? "soundOn" : "soundOff", 16)}</button>
+      <button class="btn-pill btn-parent" onclick="window.openParentModal()" title="${esc(t('parentDashboard'))}">${uiIcon("lock", 15)}<span class="btn-lbl"> ${esc(t('parent'))}</span></button>
     </div>
   `;
 
@@ -1870,121 +2406,140 @@ function render(){
   if(screen==="HOME"){
     const xpProgress = ch.xp % 100 || (ch.xp > 0 ? 100 : 0);
     const rankNum = Math.floor(ch.xp / 100) + 1;
+    const overallHomePct = ch.totalAttempted > 0 ? Math.round((ch.totalCorrect / ch.totalAttempted) * 100) + '%' : '—';
     html+=`
       <div class="scroll"><div class="wrap">
         <div style="background:linear-gradient(135deg,#1e293b,#0f172a);border:2px solid rgba(255,255,255,.15);border-radius:20px;padding:14px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.3)">
-          <div class="pet-home-stage" onclick="window.goTo('MYPET_CARE')" title="Visit MyPet Care">
+          <div class="pet-home-stage" onclick="window.goTo('MYPET_CARE')" title="${esc(t('petTitle'))}">
             ${livePetMarkup}
           </div>
           <div style="flex:1;min-width:200px">
             <h3 style="font-family:var(--head);margin:0 0 4px;font-size:20px;color:var(--accent)">MyPet: ${esc(pet.name)}</h3>
-            <p style="margin:0 0 8px;font-size:14px;color:#cbd5e1">Status: <b>${mood.detailText}</b></p>
+            <p style="margin:0 0 8px;font-size:14px;color:#cbd5e1">${esc(t("status"))}: <b>${esc(mood.detailText)}</b></p>
             <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:13px">
-              <span>💖 Health: ${pet.health}%</span>
-              <span>🍖 Hunger: ${pet.hunger}%</span>
-              <span>⭐ Happiness: ${pet.happiness}%</span>
+              <span class="ico-inline">${uiIcon("heart", 14)} ${esc(t("health"))}: ${pet.health}%</span>
+              <span class="ico-inline">${uiIcon("food", 14)} ${esc(t("hunger"))}: ${pet.hunger}%</span>
+              <span class="ico-inline">${uiIcon("star", 14)} ${esc(t("happiness"))}: ${pet.happiness}%</span>
             </div>
           </div>
-          <button class="btn-pill" style="background:var(--cyan);color:#09203f" onclick="window.goTo('MYPET_CARE')">Care &amp; Inventory →</button>
+          <button class="btn-pill" style="background:var(--cyan);color:#09203f" onclick="window.goTo('MYPET_CARE')">${esc(t("careAndInv"))}</button>
         </div>
 
         <div class="hero-banner">
-          <div class="robot-home-stage" onclick="window.goTo('ROBOT_SHOP')" title="Customize My Robot Character">
+          <div class="robot-home-stage" onclick="window.goTo('ROBOT_SHOP')" title="${esc(t('robotCta'))}">
             ${renderRobotCharacter(ch.robotEquipped, 96)}
           </div>
           <div class="hero-info">
             <div class="name-row">
-              <input class="name-input" value="${esc(ch.name)}" onchange="window.updateName(this.value)" maxlength="16" aria-label="Student Name"/>
-              <span class="age-chip" style="background:rgba(0,0,0,.35);color:var(--cyan)">🔒 @${esc(ch.username)}</span>
-              <span class="age-chip" style="background:rgba(255,190,11,.18);color:var(--accent)">🤖 ${esc(ch.robotName || 'RockBot')}</span>
-              <span class="age-chip" style="background:rgba(139,92,246,.22);color:#ddd6fe">🏆 Rank ${rankNum}</span>
+              <input class="name-input" value="${esc(ch.name)}" onchange="window.updateName(this.value)" maxlength="16" aria-label="${esc(t('displayName'))}"/>
+              <span class="age-chip ico-inline" style="background:rgba(0,0,0,.35);color:var(--cyan)">${uiIcon("lock", 13)} @${esc(ch.username)}</span>
+              <span class="age-chip ico-inline" style="background:rgba(255,190,11,.18);color:var(--accent)">${uiIcon("robot", 14)} ${esc(ch.robotName || 'RockBot')}</span>
+              <span class="age-chip ico-inline" style="background:rgba(139,92,246,.22);color:#ddd6fe">${uiIcon("trophy", 14)} ${esc(t("rank"))} ${rankNum}</span>
             </div>
             <div class="rank-tag">
-              <span>🪙 Coins: <b>${fmt(ch.coins)}</b></span>
-              <span>• ⚡ XP: <b>${fmt(ch.xp)}</b></span>
-              <span>• 🔥 Best Blitz: <b>${ch.bestBlitz}</b></span>
-              <span>• 📅 Streak: <b>${ch.dayStreak}d</b></span>
+              <span class="ico-inline">${uiIcon("coin", 14)} ${esc(t("coins"))}: <b>${fmt(ch.coins)}</b></span>
+              <span class="ico-inline">• ${uiIcon("bolt", 14)} XP: <b>${fmt(ch.xp)}</b></span>
+              <span class="ico-inline">• ${uiIcon("flame", 14)} ${esc(t("bestBlitz"))}: <b>${ch.bestBlitz}</b></span>
+              <span class="ico-inline">• ${uiIcon("calendar", 14)} ${esc(t("streak"))}: <b>${ch.dayStreak}d</b></span>
             </div>
             <div class="xp-bar"><div class="xp-fill" style="width:${Math.min(100, xpProgress)}%"></div></div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn-pill" style="background:linear-gradient(135deg,#6366f1,#ec4899)" onclick="window.goTo('ROBOT_SHOP')">🤖 Robot Shop →</button>
-            <button class="btn-pill" style="background:rgba(255,255,255,.12)" onclick="window.openAccountModal()">My Account</button>
+            <button class="btn-pill" style="background:linear-gradient(135deg,#6366f1,#ec4899)" onclick="window.goTo('ROBOT_SHOP')">${uiIcon("robot", 15)} ${esc(t("robotShopBtn"))}</button>
+            <button class="btn-pill" style="background:rgba(255,255,255,.12)" onclick="window.openAccountModal()">${uiIcon("user", 15)} ${esc(t("myAccount"))}</button>
           </div>
         </div>
 
         ${hasRocketHatEquipped(ch) ? `
           <div style="background:linear-gradient(135deg,#1d4ed8,#7c3aed);border:2px solid rgba(56,189,248,.5);border-radius:18px;padding:12px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 8px 20px rgba(0,0,0,.3)">
-            <div style="font-size:14.5px;font-weight:700">
-              🚀 Space Rocket Hat Active · Next 25-Question Mission (6s/question) in <b id="rocket-countdown-val" style="color:var(--accent);font-variant-numeric:tabular-nums">${formatCountdownMs((ch.nextRocketAt || Date.now()) - Date.now())}</b>
+            <div class="ico-inline" style="font-size:14.5px;font-weight:700">
+              ${uiIcon("rocket", 18)} <span>${esc(t("rocketBanner"))} <b id="rocket-countdown-val" style="color:var(--accent);font-variant-numeric:tabular-nums">${formatCountdownMs((ch.nextRocketAt || Date.now()) - Date.now())}</b></span>
             </div>
-            <button class="btn-pill" style="background:var(--accent);color:#1f1100;height:36px" onclick="window.startRocketChallenge(false)">🚀 Launch Now</button>
+            <button class="btn-pill" style="background:var(--accent);color:#1f1100;height:36px" onclick="window.startRocketChallenge(false)">${uiIcon("rocket", 15)} ${esc(t("launchNow"))}</button>
           </div>
         ` : ''}
 
         <div class="modes">
           <button class="mode-card m-quest" onclick="window.goTo('QUEST')">
-            <div class="badge">Adaptive Levels (100+)</div>
-            <h2>Maths Quest</h2>
-            <p>Progress through 100+ levels and keep unlocking indefinite higher stages!</p>
-            <div class="cta">Start Quest →</div>
-            <span class="card-ico" aria-hidden="true">⚡</span>
+            ${renderModeBanner("quest", esc(t("questTitle")))}
+            <div class="mode-body">
+              <div class="badge">${esc(t("questBadge"))}</div>
+              <h2>${esc(t("questTitle"))}</h2>
+              <p>${esc(t("questDesc"))}</p>
+              <div class="cta">${esc(t("questCta"))}</div>
+            </div>
           </button>
           <button class="mode-card m-blitz" onclick="window.startBlitz()">
-            <div class="badge">60s Beat-the-Clock</div>
-            <h2>Speed Blitz</h2>
-            <p>Rapid-fire 60-second math rush! Beat your record (${ch.bestBlitz}) for bonus coins.</p>
-            <div class="cta">Play Blitz →</div>
-            <span class="card-ico" aria-hidden="true">🔥</span>
+            ${renderModeBanner("blitz", esc(t("blitzTitle")))}
+            <div class="mode-body">
+              <div class="badge">${esc(t("blitzBadge"))}</div>
+              <h2>${esc(t("blitzTitle"))}</h2>
+              <p>${esc(t("blitzDesc", { best: ch.bestBlitz }))}</p>
+              <div class="cta">${esc(t("blitzCta"))}</div>
+            </div>
           </button>
           <button class="mode-card m-diag" onclick="window.goTo('DIAG')">
-            <div class="badge">Smart Diagnostic</div>
-            <h2>Brain Check &amp; Skills</h2>
-            <p>Check your mastery across all math topics and practice areas to improve!</p>
-            <div class="cta">Open Diagnostic →</div>
-            <span class="card-ico" aria-hidden="true">🧠</span>
+            ${renderModeBanner("diag", esc(t("diagTitle")))}
+            <div class="mode-body">
+              <div class="badge">${esc(ch.lastDiagnostic ? t("diagBadgeLast", { pct: ch.lastDiagnostic.pct }) : t("diagBadge"))}</div>
+              <h2>${esc(t("diagTitle"))}</h2>
+              <p>${esc(ch.lastDiagnostic ? t("diagDescLast", { pct: ch.lastDiagnostic.pct, c: ch.lastDiagnostic.correct, t: ch.lastDiagnostic.total, overall: overallHomePct }) : t("diagDescDefault"))}</p>
+              <div class="cta">${esc(t("diagCta"))}</div>
+            </div>
           </button>
           <button class="mode-card m-lab" onclick="window.goTo('TIPS')">
-            <div class="badge">Shortcuts Lab</div>
-            <h2>Maths Tips &amp; Tricks</h2>
-            <p>Learn fast mental math shortcuts, worked examples, and try each trick!</p>
-            <div class="cta">Open Tips Lab →</div>
-            <span class="card-ico" aria-hidden="true">💡</span>
+            ${renderModeBanner("tips", esc(t("tipsTitle")))}
+            <div class="mode-body">
+              <div class="badge">${esc(t("tipsBadge"))}</div>
+              <h2>${esc(t("tipsTitle"))}</h2>
+              <p>${esc(t("tipsDesc"))}</p>
+              <div class="cta">${esc(t("tipsCta"))}</div>
+            </div>
           </button>
           <button class="mode-card m-ceo" onclick="window.openCeoHub()">
-            <div class="badge">Ages 6–11</div>
-            <h2>Mini-CEO Money Quiz</h2>
-            <p>Interactive money, profit, savings, and business quizzes with coin rewards!</p>
-            <div class="cta">Start CEO Quiz →</div>
-            <span class="card-ico" aria-hidden="true">💼</span>
+            ${renderModeBanner("ceo", esc(t("ceoTitle")))}
+            <div class="mode-body">
+              <div class="badge">${esc(t("ceoBadge"))}</div>
+              <h2>${esc(t("ceoTitle"))}</h2>
+              <p>${esc(t("ceoDesc"))}</p>
+              <div class="cta">${esc(t("ceoCta"))}</div>
+            </div>
           </button>
           <button class="mode-card m-sandbox" onclick="window.openSandbox()">
-            <div class="badge">1–12 Tables · One-by-One &amp; Paper</div>
-            <h2>Sandbox Maths &amp; 12×12 Tables</h2>
-            <p>Practice one random question at a time for any table 1–12 (× &amp; ÷), explore 12×12 Multiplication Tables, or score a paper!</p>
-            <div class="cta">Open Sandbox →</div>
-            <span class="card-ico" aria-hidden="true">📝</span>
+            ${renderModeBanner("sandbox", esc(t("sbTitle")))}
+            <div class="mode-body">
+              <div class="badge">${esc(t("sbBadge"))}</div>
+              <h2>${esc(t("sbTitle"))}</h2>
+              <p>${esc(t("sbDesc"))}</p>
+              <div class="cta">${esc(t("sbCta"))}</div>
+            </div>
           </button>
           <button class="mode-card m-robot" onclick="window.goTo('ROBOT_SHOP')">
-            <div class="badge">My Character • ${ROBOT_SHOP.length} Parts</div>
-            <h2>My Robot &amp; Rock Shop</h2>
-            <p>Build &amp; upgrade ${esc(ch.robotName || 'RockBot')} with colors, hats, Space Rocket Hat, jetpacks &amp; gear!</p>
-            <div class="cta">Customize Robot →</div>
-            <span class="card-ico" aria-hidden="true">🤖</span>
+            ${renderModeBanner("robot", esc(t("robotTitle")))}
+            <div class="mode-body">
+              <div class="badge">${esc(t("robotBadge", { n: ROBOT_SHOP.length }))}</div>
+              <h2>${esc(t("robotTitle"))}</h2>
+              <p>${esc(t("robotDesc", { name: ch.robotName || 'RockBot' }))}</p>
+              <div class="cta">${esc(t("robotCta"))}</div>
+            </div>
           </button>
           <button class="mode-card m-pet" onclick="window.goTo('MYPET_CARE')">
-            <div class="badge">Virtual Pet Care</div>
-            <h2>MyPet Care &amp; Inventory</h2>
-            <p>Feed, heal, pet, dress up, and care for ${esc(pet.name)} using your items!</p>
-            <div class="cta">Open MyPet Care →</div>
-            <span class="card-ico" aria-hidden="true">🐾</span>
+            ${renderModeBanner("pet", esc(t("petTitle")))}
+            <div class="mode-body">
+              <div class="badge">${esc(t("petBadge"))}</div>
+              <h2>${esc(t("petTitle"))}</h2>
+              <p>${esc(t("petDesc", { name: pet.name }))}</p>
+              <div class="cta">${esc(t("petCta"))}</div>
+            </div>
           </button>
           <button class="mode-card m-shop" onclick="window.goTo('SHOP')">
-            <div class="badge">Pet Store</div>
-            <h2>MyPet Store</h2>
-            <p>Buy food, medicine, toys, animal hats, headphones, dresses &amp; sneakers!</p>
-            <div class="cta">Visit Pet Store →</div>
-            <span class="card-ico" aria-hidden="true">🛒</span>
+            ${renderModeBanner("shop", esc(t("shopTitle")))}
+            <div class="mode-body">
+              <div class="badge">${esc(t("shopBadge"))}</div>
+              <h2>${esc(t("shopTitle"))}</h2>
+              <p>${esc(t("shopDesc"))}</p>
+              <div class="cta">${esc(t("shopCta"))}</div>
+            </div>
           </button>
         </div>
       </div></div>
@@ -1994,10 +2549,10 @@ function render(){
     const isMul = sandboxOp === "mul";
     const tblLabel = sandboxTable === "mix"
       ? (isMul ? "Mix 1–12×" : "Mix ÷1–12")
-      : (isMul ? `${sandboxTable}× Table` : `÷${sandboxTable} Table`);
+      : (isMul ? `${sandboxTable}× ${t("sbTableWord")}` : `÷${sandboxTable} ${t("sbTableWord")}`);
     const tblTitle = sandboxTable === "mix"
-      ? (isMul ? "Mixed 1–12 Multiplication (Up to 12×12)" : "Mixed 1–12 Division (Up to 144÷12)")
-      : (isMul ? `${sandboxTable}× Times Table (${sandboxTable}×1 to ${sandboxTable}×12)` : `÷${sandboxTable} Division Table (${sandboxTable}÷${sandboxTable} to ${sandboxTable*12}÷${sandboxTable})`);
+      ? (isMul ? `${tTopic("Multiplication")} 1–12 (12×12)` : `${tTopic("Division")} 1–12 (144÷12)`)
+      : (isMul ? `${sandboxTable}× ${t("sbTableWord")} (${sandboxTable}×1 – ${sandboxTable}×12)` : `÷${sandboxTable} ${t("sbTableWord")} (${sandboxTable}÷${sandboxTable} – ${sandboxTable*12}÷${sandboxTable})`);
     const scoreKey = `${sandboxOp}_${sandboxTable}`;
     const bestScore = ch.sandboxScores?.[scoreKey];
     const stampCls = sandboxGraded ? (sandboxGraded.pct >= 75 ? "graded-pass" : "graded-try") : "";
@@ -2007,44 +2562,44 @@ function render(){
       <div class="scroll"><div class="wrap">
         <div class="section-head no-print">
           <div>
-            <h1>📝 Sandbox Maths &amp; 12×12 Tables</h1>
-            <p class="sub">Practice one random question at a time, explore the full 12×12 Multiplication Tables, or score a paper sheet!</p>
+            <h1>${esc(t("sbHeaderTitle"))}</h1>
+            <p class="sub">${esc(t("sbHeaderSub"))}</p>
           </div>
-          <button class="btn-pill" onclick="window.goTo('HOME')">← Home</button>
+          <button class="btn-pill" onclick="window.goTo('HOME')">${esc(t("backHome"))}</button>
         </div>
 
         <div class="profile-strip no-print" style="margin-bottom:14px">
-          <button class="prof-chip ${sandboxView==='onebyone'?'active':''}" onclick="window.setSandboxView('onebyone')">⚡ One-by-One Practice</button>
-          <button class="prof-chip ${sandboxView==='tables'?'active':''}" onclick="window.setSandboxView('tables')">🌈 12×12 Multiplication Tables</button>
-          <button class="prof-chip ${sandboxView==='paper'?'active':''}" onclick="window.setSandboxView('paper')">📝 12×12 Scoring Paper</button>
+          <button class="prof-chip ${sandboxView==='onebyone'?'active':''}" onclick="window.setSandboxView('onebyone')">${esc(t("sbTabOne"))}</button>
+          <button class="prof-chip ${sandboxView==='tables'?'active':''}" onclick="window.setSandboxView('tables')">${esc(t("sbTabTables"))}</button>
+          <button class="prof-chip ${sandboxView==='paper'?'active':''}" onclick="window.setSandboxView('paper')">${esc(t("sbTabPaper"))}</button>
         </div>
 
         ${sandboxView !== "tables" ? `
           <div class="panel no-print">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
               <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button class="opt-btn ${isMul?'active':''}" onclick="window.setSandboxOp('mul')">✖️ Multiplication (1–12)</button>
-                <button class="opt-btn ${!isMul?'active':''}" onclick="window.setSandboxOp('div')">➗ Division (1–12)</button>
+                <button class="opt-btn ${isMul?'active':''}" onclick="window.setSandboxOp('mul')">${esc(t("sbMulBtn"))}</button>
+                <button class="opt-btn ${!isMul?'active':''}" onclick="window.setSandboxOp('div')">${esc(t("sbDivBtn"))}</button>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button class="prof-chip ${sandboxOrder==='shuffled'?'active':''}" onclick="window.setSandboxOrder('shuffled')">🔀 Random Order</button>
-                <button class="prof-chip ${sandboxOrder==='ordered'?'active':''}" onclick="window.setSandboxOrder('ordered')">1→12 Order</button>
+                <button class="prof-chip ${sandboxOrder==='shuffled'?'active':''}" onclick="window.setSandboxOrder('shuffled')">${esc(t("sbRandBtn"))}</button>
+                <button class="prof-chip ${sandboxOrder==='ordered'?'active':''}" onclick="window.setSandboxOrder('ordered')">${esc(t("sbOrdBtn"))}</button>
               </div>
             </div>
 
-            <div style="font-size:13.5px;color:#cbd5e1;font-weight:700">Pick a table (1 to 12) — e.g. tap 6× to practice 6×9, 6×1, 6×12 randomly!</div>
+            <div style="font-size:13.5px;color:#cbd5e1;font-weight:700">${esc(t("sbPickHint"))}</div>
             <div class="sb-table-grid">
               ${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{
                 const b = ch.sandboxScores?.[`${sandboxOp}_${n}`];
                 return `
                   <button class="sb-tbl-btn ${sandboxTable===n?'active':''}" onclick="window.setSandboxTable(${n})">
                     <span>${isMul ? `${n}×` : `÷${n}`}</span>
-                    <span class="sb-best">${typeof b === "number" ? `${b}/12${b===12?' ★':''}` : '1–12'}</span>
+                    <span class="sb-best ico-inline" style="justify-content:center">${typeof b === "number" ? `${b}/12${b===12 ? ' ' + uiIcon("star", 11) : ''}` : '1–12'}</span>
                   </button>
                 `;
               }).join('')}
               <button class="sb-tbl-btn ${sandboxTable==='mix'?'active':''}" onclick="window.setSandboxTable('mix')">
-                <span>🎲 Mix</span>
+                <span class="ico-inline" style="justify-content:center">${uiIcon("dice", 17)} Mix</span>
                 <span class="sb-best">${typeof ch.sandboxScores?.[`${sandboxOp}_mix`] === "number" ? `${ch.sandboxScores[`${sandboxOp}_mix`]}/12` : '12×12'}</span>
               </button>
             </div>
@@ -2056,38 +2611,38 @@ function render(){
             <div class="paper-sheet" style="text-align:center;padding:28px 24px 28px 66px">
               <div class="paper-stamp ${sandboxOneDone.pct >= 75 ? 'graded-pass' : 'graded-try'}" style="display:inline-block;margin-bottom:12px">
                 <div style="font-size:28px;line-height:1.1">${sandboxOneDone.score} / ${sandboxOneDone.total}</div>
-                <div style="font-size:14px">${sandboxOneDone.pct}% ${sandboxOneDone.perfect ? '★ PERFECT!' : 'COMPLETE'}</div>
+                <div style="font-size:14px">${sandboxOneDone.pct}% ${esc(sandboxOneDone.perfect ? t("sbPerfect") : t("sbComplete"))}</div>
               </div>
-              <h2 style="font-family:var(--head);font-size:28px;margin:4px 0 6px;color:var(--ink)">${sandboxOneDone.perfect ? `🏆 ${esc(tblLabel)} Mastered!` : `🎉 ${esc(tblLabel)} Round Complete!`}</h2>
-              <p style="font-size:16px;color:#475569;margin:0 0 14px;font-weight:700">Earned +${sandboxOneDone.coinsEarned} 🪙 Coins &amp; +${sandboxOneDone.xpEarned} XP</p>
+              <h2 style="font-family:var(--head);font-size:28px;margin:4px 0 6px;color:var(--ink)">${esc(sandboxOneDone.perfect ? t("sbMastered", { tbl: tblLabel }) : t("sbRoundDone", { tbl: tblLabel }))}</h2>
+              <p style="font-size:16px;color:#475569;margin:0 0 14px;font-weight:700">${esc(t("sbEarned", { coins: sandboxOneDone.coinsEarned, xp: sandboxOneDone.xpEarned }))}</p>
               <div class="sb-dots" style="justify-content:center;margin-bottom:18px">
                 ${sandboxPaper.map((row,i)=>`<span class="sb-dot ${row.status||''}" title="${esc(row.text)} ${row.ans}">${i+1}</span>`).join('')}
               </div>
               <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-                <button class="big-go" style="max-width:300px;margin:0" onclick="window.resetSandboxPaper()">🔀 Practice ${esc(tblLabel)} Again</button>
-                <button class="btn-pill" style="height:50px;padding:0 18px;background:#0f172a;color:#fff" onclick="window.setSandboxView('tables')">🌈 View 12×12 Tables</button>
+                <button class="big-go" style="max-width:300px;margin:0" onclick="window.resetSandboxPaper()">${esc(t("sbPracticeAgain", { tbl: tblLabel }))}</button>
+                <button class="btn-pill" style="height:50px;padding:0 18px;background:#0f172a;color:#fff" onclick="window.setSandboxView('tables')">${esc(t("sbViewTables"))}</button>
               </div>
             </div>
           ` : `
             <div class="sb-one-layout">
               <div class="sb-one-card">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-                  <span style="font-family:var(--head);font-size:15px;font-weight:700;color:#7c3aed;text-transform:uppercase">${esc(tblLabel)} · Question ${sandboxOneIdx + 1} of ${sandboxPaper.length}</span>
-                  ${typeof bestScore === "number" ? `<span style="font-size:13px;font-weight:700;color:#0f766e">Best: ${bestScore}/12</span>` : ''}
+                  <span style="font-family:var(--head);font-size:15px;font-weight:700;color:#7c3aed;text-transform:uppercase">${esc(tblLabel)} · ${esc(t("sbQuestionOf", { cur: sandboxOneIdx + 1, total: sandboxPaper.length }))}</span>
+                  ${typeof bestScore === "number" ? `<span style="font-size:13px;font-weight:700;color:#0f766e">${esc(t("bestWord"))}: ${bestScore}/12</span>` : ''}
                 </div>
                 <div class="sb-dots">
                   ${sandboxPaper.map((row,i)=>`<span class="sb-dot ${i===sandboxOneIdx?'now':(row.status||'')}">${i+1}</span>`).join('')}
                 </div>
                 <div class="sb-one-expr">${esc(curQ.text.replace(' =', ''))} = ?</div>
                 <div class="ans-row">
-                  <span class="prefix">Answer =</span>
+                  <span class="prefix">${esc(t("sbAnswerEq"))}</span>
                   <div class="disp ${sandboxOneFeedback ? (sandboxOneFeedback.ok ? 'right' : 'wrong') : ''}" id="sb-one-disp">
                     ${sandboxOneAns ? `${esc(sandboxOneAns)}<span class="caret"></span>` : '<span class="ph">?</span>'}
                   </div>
-                  <button class="how-btn" onclick="window.resetSandboxPaper()" title="New Random Question">🔀 Shuffle</button>
+                  <button class="how-btn" onclick="window.resetSandboxPaper()">${esc(t("sbShuffle"))}</button>
                 </div>
                 <div style="min-height:32px;margin-top:8px">
-                  ${sandboxOneFeedback ? `<span class="feedback ${sandboxOneFeedback.ok ? 'ok' : 'bad'}">${esc(sandboxOneFeedback.msg)}</span>` : `<span style="font-size:14px;color:#64748b;font-weight:700">Type on your keyboard or tap the keypad →</span>`}
+                  ${sandboxOneFeedback ? `<span class="feedback ${sandboxOneFeedback.ok ? 'ok' : 'bad'}">${esc(sandboxOneFeedback.msg)}</span>` : `<span style="font-size:14px;color:#64748b;font-weight:700">${esc(t("sbTypeHint"))}</span>`}
                 </div>
               </div>
 
@@ -2097,7 +2652,7 @@ function render(){
                   <button class="key fn" style="font-size:16px" onclick="window.sandboxClear()">CLR</button>
                   <button class="key" onclick="window.sandboxKey('0')">0</button>
                   <button class="key fn" onclick="window.sandboxBackspace()" aria-label="Backspace">⌫</button>
-                  <button class="key go" style="grid-column:1/-1" onclick="window.sandboxSubmitOne()">CHECK ANSWER ↵</button>
+                  <button class="key go" style="grid-column:1/-1" onclick="window.sandboxSubmitOne()">${esc(t("sbCheckBtn"))}</button>
                 </div>
               </div>
             </div>
@@ -2105,28 +2660,28 @@ function render(){
         ) : sandboxView === "tables" ? `
           <div class="no-print" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px">
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="opt-btn ${isMul?'active':''}" onclick="window.setSandboxOp('mul')">✖️ Multiplication Tables (1× to 12×)</button>
-              <button class="opt-btn ${!isMul?'active':''}" onclick="window.setSandboxOp('div')">➗ Division Tables (÷1 to ÷12)</button>
+              <button class="opt-btn ${isMul?'active':''}" onclick="window.setSandboxOp('mul')">${esc(t("sbMulTablesBtn"))}</button>
+              <button class="opt-btn ${!isMul?'active':''}" onclick="window.setSandboxOp('div')">${esc(t("sbDivTablesBtn"))}</button>
             </div>
-            <button class="btn-pill" style="background:rgba(255,255,255,.14)" onclick="window.printSandboxPaper()">🖨️ Print 12×12 Tables</button>
+            <button class="btn-pill" style="background:rgba(255,255,255,.14)" onclick="window.printSandboxPaper()">${esc(t("sbPrintTables"))}</button>
           </div>
 
           <div class="rainbow-square-wrap">
-            <h2>🌈 12 × 12 Multiplication Square</h2>
-            <p class="rs-sub">Tap any number 1 to 12 along the top or side to highlight its row &amp; column — bold diagonal numbers are squares (1² to 12² = 144)!</p>
+            <h2>${esc(t("sbSquareTitle"))}</h2>
+            <p class="rs-sub">${esc(t("sbSquareSub"))}</p>
             <table class="rainbow-square">
               <thead>
                 <tr>
                   <th class="rs-corner">×</th>
                   ${[1,2,3,4,5,6,7,8,9,10,11,12].map(c=>`
-                    <th class="${sandboxTable===c?'rs-active':''}" style="background:${TABLE12_COLORS[c].head}" onclick="window.highlightTableOnly(${c})" title="Highlight ${c}× table">${c}</th>
+                    <th class="${sandboxTable===c?'rs-active':''}" style="background:${TABLE12_COLORS[c].head}" onclick="window.highlightTableOnly(${c})">${c}</th>
                   `).join('')}
                 </tr>
               </thead>
               <tbody>
                 ${[1,2,3,4,5,6,7,8,9,10,11,12].map(r=>`
                   <tr>
-                    <th class="${sandboxTable===r?'rs-active':''}" style="background:${TABLE12_COLORS[r].head}" onclick="window.highlightTableOnly(${r})" title="Highlight ${r}× table">${r}</th>
+                    <th class="${sandboxTable===r?'rs-active':''}" style="background:${TABLE12_COLORS[r].head}" onclick="window.highlightTableOnly(${r})">${r}</th>
                     ${[1,2,3,4,5,6,7,8,9,10,11,12].map(c=>{
                       const isDiag = r === c;
                       const isHl = sandboxTable === r || sandboxTable === c;
@@ -2140,8 +2695,8 @@ function render(){
           </div>
 
           <div class="tables12-wall">
-            <h2>${isMul ? 'Multiplication Tables 1 to 12' : 'Division Tables ÷1 to ÷12'}</h2>
-            <p class="tw-sub">Every table goes all the way up to 12! Tap “Practice” on any card to start random one-by-one questions.</p>
+            <h2>${esc(isMul ? t("sbWallMulTitle") : t("sbWallDivTitle"))}</h2>
+            <p class="tw-sub">${esc(t("sbWallSub"))}</p>
             <div class="tables12-grid">
               ${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{
                 const pal = TABLE12_COLORS[n];
@@ -2156,7 +2711,7 @@ function render(){
                       ).join('')}
                     </div>
                     <div class="t12-foot no-print">
-                      <button onclick="window.practiceTableFromChart(${n})">Practice ${isMul ? `${n}×` : `÷${n}`} →</button>
+                      <button onclick="window.practiceTableFromChart(${n})">${esc(t("practiceTopic", { topic: isMul ? `${n}×` : `÷${n}` }))}</button>
                     </div>
                   </div>
                 `;
@@ -2169,14 +2724,14 @@ function render(){
               <div>
                 <h2>${esc(tblTitle)}</h2>
                 <div class="paper-meta">
-                  Student: ${esc(ch.name)} · Date: ${todayStr()}
-                  ${typeof bestScore === "number" ? ` · Best Score: ${bestScore}/12` : ''}
+                  ${esc(t("sbStudentDate", { name: ch.name, date: todayStr() }))}
+                  ${typeof bestScore === "number" ? ` · ${esc(t("bestWord"))}: ${bestScore}/12` : ''}
                 </div>
               </div>
               <div class="paper-stamp ${stampCls}">
                 ${sandboxGraded
-                  ? `<div style="font-size:22px;line-height:1.1">${sandboxGraded.score} / ${sandboxGraded.total}</div><div style="font-size:13px">${sandboxGraded.pct}% ${sandboxGraded.perfect ? '★ PERFECT!' : 'SCORED'}</div>`
-                  : `<div style="font-size:18px;line-height:1.1">___ / 12</div><div style="font-size:12px">SCORE</div>`
+                  ? `<div style="font-size:22px;line-height:1.1">${sandboxGraded.score} / ${sandboxGraded.total}</div><div style="font-size:13px">${sandboxGraded.pct}% ${esc(sandboxGraded.perfect ? t("sbPerfect") : t("sbScoredLabel"))}</div>`
+                  : `<div style="font-size:18px;line-height:1.1">___ / 12</div><div style="font-size:12px">${esc(t("sbScoreLabel"))}</div>`
                 }
               </div>
             </div>
@@ -2198,12 +2753,12 @@ function render(){
                     ${sandboxGraded ? 'readonly' : ''}
                     oninput="window.updateSandboxInput(${idx}, this.value)"
                     onkeydown="if(event.key==='Enter'){event.preventDefault();window.focusNextSandboxInput(${idx});}"
-                    aria-label="Question ${idx+1}: ${esc(row.text)}"
+                    aria-label="Q${idx+1}: ${esc(row.text)}"
                   />
                   ${row.status === "ok"
-                    ? `<span class="paper-mark ok">✓ Correct</span>`
+                    ? `<span class="paper-mark ok">${uiIcon("check", 16)}</span>`
                     : row.status === "bad"
-                      ? `<span class="paper-mark bad">✗ Ans: ${row.ans}</span>`
+                      ? `<span class="paper-mark bad ico-inline">${uiIcon("cross", 14)} ${row.ans}</span>`
                       : `<span class="paper-mark"></span>`
                   }
                 </div>
@@ -2212,106 +2767,170 @@ function render(){
 
             ${sandboxGraded ? `
               <div style="margin-top:16px;padding:12px 14px;border-radius:12px;background:${sandboxGraded.perfect?'#dcfce7':'#eff6ff'};border:2px solid ${sandboxGraded.perfect?'#22c55e':'#38bdf8'};color:#0f172a;font-family:var(--head);font-size:17px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-                <span>${sandboxGraded.perfect ? '🏆 Perfect 12/12 Paper! Amazing job!' : `📝 Paper Scored: ${sandboxGraded.score} out of 12 correct!`}</span>
-                <span style="color:#b45309">+${sandboxGraded.coinsEarned} 🪙 · +${sandboxGraded.xpEarned} XP</span>
+                <span class="ico-inline">${sandboxGraded.perfect ? `${uiIcon("trophy", 18)} 12/12 ${esc(t("sbPerfect"))}` : `${uiIcon("paper", 18)} ${sandboxGraded.score} / 12 ${esc(t("correctWord"))}`}</span>
+                <span class="ico-inline" style="color:#b45309">+${sandboxGraded.coinsEarned} ${uiIcon("coin", 16)} · +${sandboxGraded.xpEarned} XP</span>
               </div>
             ` : ''}
           </div>
 
           <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
             ${!sandboxGraded
-              ? `<button class="big-go" style="flex:1;min-width:200px;margin:0" onclick="window.gradeSandboxPaper()">✅ Score My Paper</button>`
-              : `<button class="big-go" style="flex:1;min-width:200px;margin:0;background:linear-gradient(135deg,#0ea5e9,#2563eb)" onclick="window.resetSandboxPaper()">🔄 Try New Paper Sheet</button>`
+              ? `<button class="big-go" style="flex:1;min-width:200px;margin:0" onclick="window.gradeSandboxPaper()">${esc(t("sbScorePaper"))}</button>`
+              : `<button class="big-go" style="flex:1;min-width:200px;margin:0;background:linear-gradient(135deg,#0ea5e9,#2563eb)" onclick="window.resetSandboxPaper()">${esc(t("sbTryNewPaper"))}</button>`
             }
-            ${!sandboxGraded ? `<button class="btn-pill" style="height:50px;padding:0 16px;background:rgba(255,255,255,.12)" onclick="window.resetSandboxPaper()">🔄 Shuffle / Clear</button>` : ''}
-            <button class="btn-pill" style="height:50px;padding:0 16px;background:rgba(255,255,255,.12)" onclick="window.printSandboxPaper()">🖨️ Print Paper</button>
+            ${!sandboxGraded ? `<button class="btn-pill" style="height:50px;padding:0 16px;background:rgba(255,255,255,.12)" onclick="window.resetSandboxPaper()">${esc(t("sbShuffleClear"))}</button>` : ''}
+            <button class="btn-pill" style="height:50px;padding:0 16px;background:rgba(255,255,255,.12)" onclick="window.printSandboxPaper()">${esc(t("sbPrintPaper"))}</button>
           </div>
         `}
       </div></div>
     `;
   } else if(screen==="TIPS"){
     const tipCats = ["all","Addition","Subtraction","Multiplication","Division","Fractions","Percentages","Algebra","Word Problems"];
-    const shownTips = activeTipCat === "all" ? MATH_TIPS : MATH_TIPS.filter(t=>t.cat===activeTipCat);
+    const shownTips = activeTipCat === "all" ? MATH_TIPS : MATH_TIPS.filter(tp=>tp.cat===activeTipCat);
     html+=`
       <div class="scroll"><div class="wrap">
         <div class="section-head">
           <div>
-            <h1>💡 Maths Tips &amp; Shortcuts Lab</h1>
-            <p class="sub">Super-speed mental math tricks to solve tricky questions in seconds!</p>
+            <h1>${esc(t("tipsHeaderTitle"))}</h1>
+            <p class="sub">${esc(t("tipsHeaderSub"))}</p>
           </div>
-          <button class="btn-pill" onclick="window.goTo('HOME')">← Home</button>
+          <button class="btn-pill" onclick="window.goTo('HOME')">${esc(t("backHome"))}</button>
         </div>
 
         <div class="profile-strip" style="margin-bottom:14px">
-          ${tipCats.map(c=>`<button class="prof-chip ${activeTipCat===c?'active':''}" onclick="window.setTipCat('${c}')">${c==='all'?'All Tips':c}</button>`).join('')}
+          ${tipCats.map(c=>`<button class="prof-chip ${activeTipCat===c?'active':''}" onclick="window.setTipCat('${c}')">${esc(c==='all'?t('allTips'):tTopic(c))}</button>`).join('')}
         </div>
 
         <div class="tips-grid">
-          ${shownTips.map(tip=>`
+          ${shownTips.map(rawTip=>{
+            const tip = tTip(rawTip);
+            return `
             <div class="tip-card">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-                <span class="age-chip" style="color:var(--cyan)">${tip.cat}</span>
+                <span class="age-chip" style="color:var(--cyan)">${esc(tTopic(tip.cat))}</span>
               </div>
               <h3>${esc(tip.title)}</h3>
               <ol class="tip-steps">
                 ${tip.steps.map(s=>`<li>${esc(s)}</li>`).join('')}
               </ol>
-              <div class="tip-ex">✨ Example: ${esc(tip.example)}</div>
-              <button class="btn-pill" style="align-self:flex-start;margin-top:auto;background:var(--cyan);color:#09203f" onclick="window.startTopicPractice('${tip.practiceTopic}')">Try This Trick! →</button>
+              <div class="tip-ex">${esc(t("exampleLabel"))} ${esc(tip.example)}</div>
+              <button class="btn-pill" style="align-self:flex-start;margin-top:auto;background:var(--cyan);color:#09203f" onclick="window.startTopicPractice('${tip.practiceTopic}')">${esc(t("tryThisTrick"))}</button>
             </div>
-          `).join('')}
+          `;
+          }).join('')}
         </div>
       </div></div>
     `;
   } else if(screen==="DIAG"){
-    const stats = ch.topicStats || {};
-    const topicRows = ALL_TOPICS.map(t=>{
-      const st = stats[t] || {correct:0, attempted:0};
-      const pct = st.attempted > 0 ? Math.round((st.correct / st.attempted) * 100) : null;
-      return { topic:t, correct:st.correct, attempted:st.attempted, pct };
-    });
-    const practiced = topicRows.filter(r=>r.pct !== null);
-    const weakest = practiced.length ? practiced.slice().sort((a,b)=>a.pct - b.pct)[0] : null;
-    const strongest = practiced.length ? practiced.slice().sort((a,b)=>b.pct - a.pct)[0] : null;
+    const dm = getDiagnosticMetrics(ch);
+    const deltaText = dm.delta === null
+      ? ''
+      : (dm.delta > 0 ? ` · +${dm.delta}% ${t("vsPrevious")}` : dm.delta < 0 ? ` · ${dm.delta}% ${t("vsPrevious")}` : ` · ${t("sameAsPrevious")}`);
 
     html+=`
       <div class="scroll"><div class="wrap">
         <div class="section-head">
           <div>
-            <h1>🧠 Smart Diagnostic &amp; Skills</h1>
-            <p class="sub">See how strong each math skill is and run a quick multi-topic Brain Check!</p>
+            <h1>${esc(t("diagHeaderTitle"))}</h1>
+            <p class="sub">${esc(t("diagHeaderSub", { name: ch.name }))}</p>
           </div>
-          <button class="btn-pill" onclick="window.goTo('HOME')">← Home</button>
+          <button class="btn-pill" onclick="window.goTo('HOME')">${esc(t("backHome"))}</button>
         </div>
 
         <div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
           <div>
-            <h3 style="color:var(--accent);margin-bottom:4px">Adaptive Brain Check</h3>
+            <h3 style="color:var(--accent);margin-bottom:4px">${esc(t("adaptiveBrainCheck", { n: ALL_TOPICS.length }))}</h3>
             <p class="sub" style="margin:0">
-              ${weakest ? `Focus recommendation: <b style="color:var(--cyan)">${weakest.topic}</b> (${weakest.pct}%)${strongest && strongest.topic !== weakest.topic ? ` • Superpower: <b style="color:var(--green)">${strongest.topic}</b> (${strongest.pct}%)` : ''}` : 'Take a 6-question multi-topic check to map your math superpowers!'}
+              ${dm.weakest ? `${esc(t("focusNext"))} <b style="color:var(--cyan)">${esc(tTopic(dm.weakest.topic))}</b> (${dm.weakest.pct}% · ${esc(dm.weakest.rating.label)})${dm.strongest && dm.strongest.topic !== dm.weakest.topic ? ` · ${esc(t("superpower"))} <b style="color:var(--green)">${esc(tTopic(dm.strongest.topic))}</b> (${dm.strongest.pct}%)` : ''}` : esc(t("diagPromptFirst", { n: ALL_TOPICS.length, name: ch.name }))}
             </p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn-pill" style="background:linear-gradient(135deg,#22c55e,#0d9488)" onclick="window.startDiagnostic()">🚀 Start Brain Check</button>
-            ${weakest ? `<button class="btn-pill btn-auth" onclick="window.startTopicPractice('${weakest.topic}')">Practice ${weakest.topic} →</button>` : ''}
+            <button class="btn-pill" style="background:linear-gradient(135deg,#22c55e,#0d9488)" onclick="window.startDiagnostic()">${esc(t("startBrainCheck"))}</button>
+            ${dm.weakest ? `<button class="btn-pill btn-auth" onclick="window.startTopicPractice('${dm.weakest.topic}')">${esc(t("practiceTopic", { topic: tTopic(dm.weakest.topic) }))}</button>` : ''}
           </div>
         </div>
 
+        <div class="diag-kpi-grid">
+          <div class="diag-kpi">
+            <div class="k-lbl">${esc(t("lastDiagRun"))}</div>
+            <div class="k-val" style="color:${dm.lastRun ? getKnowledgeRating(dm.lastRun.pct, dm.lastRun.total).color : '#94a3b8'}">${dm.lastRun ? `${dm.lastRun.pct}%` : '—'}</div>
+            <div class="k-sub">
+              ${dm.lastRun
+                ? `${dm.lastRun.correct}/${dm.lastRun.total} ${esc(t("correctWord"))} · ${esc(t("runHash", { n: dm.lastRun.runNumber || dm.totalRuns }))} · ${esc(dm.lastRun.date || todayStr())}${esc(deltaText)}`
+                : esc(t("noDiagYet"))}
+            </div>
+          </div>
+          <div class="diag-kpi">
+            <div class="k-lbl">${esc(t("allDiagOverall"))}</div>
+            <div class="k-val" style="color:${dm.overallDiagPct !== null ? getKnowledgeRating(dm.overallDiagPct, dm.diagTotalQuestions).color : '#94a3b8'}">${dm.overallDiagPct !== null ? `${dm.overallDiagPct}%` : '—'}</div>
+            <div class="k-sub">
+              ${dm.totalRuns > 0
+                ? `${dm.totalRuns} ${esc(dm.totalRuns === 1 ? t("runWord") : t("runsWord"))} · ${dm.diagTotalCorrect}/${dm.diagTotalQuestions} ${esc(t("correctWord"))} · ${esc(t("bestWord"))}: ${dm.bestDiagPct}%`
+                : esc(t("diagAvgPlaceholder"))}
+            </div>
+          </div>
+          <div class="diag-kpi">
+            <div class="k-lbl">${esc(t("overallKnowledge"))}</div>
+            <div class="k-val" style="color:${dm.overallRating.color}">${dm.overallCombinedPct !== null ? `${dm.overallCombinedPct}%` : '—'}</div>
+            <div class="k-sub">
+              <b style="color:${dm.overallRating.color}">${esc(dm.overallRating.label)}</b> · ${dm.combinedCorrect}/${dm.combinedAttempted} ${esc(t("totalWord"))}
+              ${dm.trainingPct !== null ? ` · ${esc(t("trainingWord"))}: ${dm.trainingPct}% (${dm.trainCorrect}/${dm.trainAttempted})` : ''}
+            </div>
+          </div>
+        </div>
+
+        ${dm.runs.length > 0 ? `
+          <div class="panel">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+              <h3 style="margin:0">${esc(t("diagHistoryTitle"))}</h3>
+              <span style="font-size:13px;color:#94a3b8;font-weight:700">${esc(t("totalRunsAvg", { n: dm.totalRuns, runs: dm.totalRuns === 1 ? t("runWord") : t("runsWord"), pct: dm.overallDiagPct }))}</span>
+            </div>
+            <div class="diag-history">
+              ${dm.runs.slice(0, 8).map((r, idx)=>{
+                const rt = getKnowledgeRating(r.pct, r.total);
+                return `
+                  <div class="diag-run-item ${idx===0?'latest':''}">
+                    <div class="diag-row" style="font-size:14px">
+                      <span>${idx===0 ? esc(t("latestPrefix")) : ''}${esc(t("runHash", { n: r.runNumber || (dm.totalRuns - idx) }))}</span>
+                      <span style="color:${rt.color}">${r.pct}%</span>
+                    </div>
+                    <div class="xp-bar" style="margin:2px 0;height:8px;max-width:none">
+                      <div class="xp-fill" style="width:${r.pct}%;background:${rt.color}"></div>
+                    </div>
+                    <div style="font-size:12px;color:#cbd5e1">${r.correct}/${r.total} · ${esc(rt.short)} · ${esc(r.date || '')}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+
         <div class="panel">
-          <h3>📊 Topic Mastery Breakdown</h3>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <h3 style="margin:0">${esc(t("howWellKnows", { name: ch.name }))}</h3>
+            <span style="font-size:12.5px;color:#94a3b8;font-weight:700">${esc(t("ratingLegend"))}</span>
+          </div>
           <div class="diag-grid">
-            ${topicRows.map(r=>`
+            ${dm.topicRows.map(r=>`
               <div class="diag-card">
                 <div class="diag-row">
-                  <span>${r.topic}</span>
-                  <span style="color:${r.pct===null?'#94a3b8':r.pct>=80?'var(--green)':r.pct>=50?'var(--accent)':'#fb7185'}">${r.pct===null?'Not tested yet':r.pct+'%'}</span>
+                  <span>${esc(tTopic(r.topic))}</span>
+                  <span style="color:${r.rating.color}">${r.pct === null ? '—' : `${r.pct}%`}</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700">
+                  <span style="color:${r.rating.color}">${esc(r.rating.label)}</span>
+                  ${r.lastItem ? `<span style="color:${r.lastItem.correct ? 'var(--green)' : '#fb7185'}">${esc(r.lastItem.correct ? t("lastCheckOk") : t("lastCheckBad"))}</span>` : ''}
                 </div>
                 <div class="xp-bar" style="margin:0;max-width:none">
-                  <div class="xp-fill" style="width:${r.pct||0}%;background:${r.pct>=80?'var(--green)':r.pct>=50?'var(--accent)':'var(--pink)'}"></div>
+                  <div class="xp-fill" style="width:${r.pct||0}%;background:${r.rating.color}"></div>
                 </div>
-                <div style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:#cbd5e1;margin-top:2px">
-                  <span>${r.correct}/${r.attempted} correct</span>
-                  <button class="btn-pill" style="height:30px;padding:0 10px;font-size:12.5px;background:rgba(255,255,255,.14)" onclick="window.startTopicPractice('${r.topic}')">Practice →</button>
+                <div class="diag-meta-line">
+                  ${esc(t("overallWord"))}: ${r.correct}/${r.attempted}
+                  ${r.diagAttempted > 0 ? ` · ${esc(t("diagShort"))}: ${r.diagPct}% (${r.diagCorrect}/${r.diagAttempted})` : ''}
+                  ${r.trainAttempted > 0 ? ` · ${esc(t("trainingWord"))}: ${r.trainPct}% (${r.trainCorrect}/${r.trainAttempted})` : ''}
+                </div>
+                <div style="display:flex;align-items:center;justify-content:flex-end;margin-top:2px">
+                  <button class="btn-pill" style="height:30px;padding:0 12px;font-size:12.5px;background:rgba(255,255,255,.14)" onclick="window.startTopicPractice('${r.topic}')">${esc(t("practiceShort"))}</button>
                 </div>
               </div>
             `).join('')}
@@ -2320,14 +2939,18 @@ function render(){
       </div></div>
     `;
   } else if(screen==="MYPET_CARE"){
+    const curSpeciesId = normalizeSpecies(pet.type);
     html+=`
       <div class="scroll"><div class="wrap">
-        <div class="section-head">
-          <div>
-            <h1>🐾 MyPet Care &amp; Inventory</h1>
-            <p class="sub">Keep MyPet alive and happy by feeding food, giving medicine, dressing up, and playing math quizzes!</p>
+        <div class="screen-hero-art">
+          <img src="${MODE_IMAGES.pet}" alt="${esc(t("petCareTitle"))}" referrerPolicy="no-referrer"/>
+          <div class="hero-scrim">
+            <div>
+              <h1 style="font-family:var(--head);font-size:clamp(22px,4.5vw,32px);margin:0">${esc(t("petCareTitle"))}</h1>
+              <p class="sub" style="margin:2px 0 0;color:#e2e8f0">${esc(t("petCareSub"))}</p>
+            </div>
+            <button class="btn-pill" onclick="window.goTo('HOME')">${esc(t("backHome"))}</button>
           </div>
-          <button class="btn-pill" onclick="window.goTo('HOME')">← Home</button>
         </div>
 
         <div class="panel" style="text-align:center;padding:22px;background:linear-gradient(135deg,#1e244d,#141834)">
@@ -2337,46 +2960,46 @@ function render(){
           <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
             <input class="name-input" style="text-align:center;width:180px" value="${esc(pet.name)}" onchange="window.updatePetName(this.value)" maxlength="14" aria-label="MyPet Name"/>
           </div>
-          <p class="sub" style="margin-top:4px">Status: <b>${mood.detailText}</b></p>
+          <p class="sub" style="margin-top:4px">${esc(t("status"))}: <b>${esc(mood.detailText)}</b></p>
 
           <div style="margin-top:12px">
-            <div style="font-size:13px;font-weight:700;color:#cbd5e1;margin-bottom:8px">Change Animal (<span style="color:var(--accent)">🪙 ${ANIMAL_CHANGE_COST} coins</span>)</div>
+            <div style="font-size:13px;font-weight:700;color:#cbd5e1;margin-bottom:8px">${esc(t("changeAnimal"))} (<span class="ico-inline" style="color:var(--accent)">${uiIcon("coin", 14)} ${ANIMAL_CHANGE_COST} ${esc(t("coins").toLowerCase())}</span>)</div>
             <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
               ${PET_SPECIES.map(sp=>{
-                const isCur = pet.type === sp.ico;
-                return `<button class="prof-chip ${isCur?'active':''}" onclick="window.setPetSpecies('${sp.ico}')">${sp.ico} ${sp.lbl}${isCur ? ' ✓' : ` • 🪙${ANIMAL_CHANGE_COST}`}</button>`;
+                const isCur = curSpeciesId === sp.id;
+                return `<button class="species-chip ${isCur?'active':''}" onclick="window.setPetSpecies('${sp.id}')">${renderSpeciesPortrait(sp.id, 28)}<span>${esc(tSpecies(sp.id))}</span>${isCur ? uiIcon("check", 14) : `<span class="ico-inline" style="font-size:12.5px;opacity:.9">${uiIcon("coin", 12)} ${ANIMAL_CHANGE_COST}</span>`}</button>`;
               }).join('')}
             </div>
           </div>
 
           <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:18px 0">
             <div style="background:rgba(0,0,0,.3);padding:14px;border-radius:14px">
-              <div style="font-weight:700">💖 Health: ${pet.health}%</div>
+              <div class="ico-inline" style="font-weight:700;justify-content:center">${uiIcon("heart", 16)} ${esc(t("health"))}: ${pet.health}%</div>
               <div class="xp-bar" style="margin:6px auto 0"><div class="xp-fill" style="width:${pet.health}%;background:var(--pink)"></div></div>
             </div>
             <div style="background:rgba(0,0,0,.3);padding:14px;border-radius:14px">
-              <div style="font-weight:700">🍖 Hunger: ${pet.hunger}%</div>
+              <div class="ico-inline" style="font-weight:700;justify-content:center">${uiIcon("food", 16)} ${esc(t("hunger"))}: ${pet.hunger}%</div>
               <div class="xp-bar" style="margin:6px auto 0"><div class="xp-fill" style="width:${pet.hunger}%;background:var(--green)"></div></div>
             </div>
             <div style="background:rgba(0,0,0,.3);padding:14px;border-radius:14px">
-              <div style="font-weight:700">⭐ Happiness: ${pet.happiness}%</div>
+              <div class="ico-inline" style="font-weight:700;justify-content:center">${uiIcon("star", 16)} ${esc(t("happiness"))}: ${pet.happiness}%</div>
               <div class="xp-bar" style="margin:6px auto 0"><div class="xp-fill" style="width:${pet.happiness}%;background:var(--cyan)"></div></div>
             </div>
           </div>
 
           <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px">
-            <button class="btn-pill" style="background:var(--pink)" onclick="window.handleCornerPetClick()">🤗 Pet ${esc(pet.name)} (+2 ⭐)</button>
-            <button class="btn-pill btn-auth" onclick="window.startPetQuiz()">🧠 Play Math Quiz (+Happiness)</button>
-            <button class="btn-pill" style="background:var(--purple)" onclick="window.goTo('SHOP')">🛒 MyPet Store</button>
+            <button class="btn-pill" style="background:var(--pink)" onclick="window.handleCornerPetClick()">${uiIcon("pet", 16)} ${esc(t("petActionBtn",{name:pet.name}))}</button>
+            <button class="btn-pill btn-auth" onclick="window.startPetQuiz()">${uiIcon("bolt", 16)} ${esc(t("playMathQuizBtn"))}</button>
+            <button class="btn-pill" style="background:var(--purple)" onclick="window.goTo('SHOP')">${uiIcon("cart", 16)} ${esc(t("myPetStoreBtn"))}</button>
           </div>
         </div>
 
         <div class="panel">
-          <h3 style="color:var(--cyan)">🎒 Your Inventory (Consumables &amp; Wearables)</h3>
-          <p class="sub">Use food &amp; medicine or equip animal hats, headphones, clothes &amp; sneakers on MyPet!</p>
+          <h3 class="ico-inline" style="color:var(--cyan)">${uiIcon("bag", 20)} ${esc(t("inventoryTitle"))}</h3>
+          <p class="sub">${esc(t("inventorySub"))}</p>
           
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:14px">
-            ${Object.keys(ch.inventory||{}).length===0 ? `<p style="color:#cbd5e1">Your inventory is empty! Visit the MyPet Store to buy items.</p>` :
+            ${Object.keys(ch.inventory||{}).length===0 ? `<p style="color:#cbd5e1">${esc(t("inventoryEmpty"))}</p>` :
               Object.entries(ch.inventory).map(([itemId, qty])=>{
                 const shopItem = SHOP.find(s=>s.id===itemId);
                 if(!shopItem || qty<=0) return '';
@@ -2384,14 +3007,14 @@ function render(){
                 const slotKey = shopItem.stat === "dress" ? "clothes" : shopItem.stat;
                 const isEquipped = isWearable && (gear[slotKey] === itemId || gear[shopItem.stat] === itemId);
                 return `
-                  <div style="background:rgba(0,0,0,.3);border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:6px">
-                    <div style="font-size:32px">${shopItem.ico}</div>
+                  <div style="background:rgba(0,0,0,.3);border-radius:16px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:6px;border:1.5px solid rgba(255,255,255,.1)">
+                    <div class="item-art-box">${renderShopItemSvg(shopItem.id, 54)}</div>
                     <div style="font-family:var(--head);font-size:14px;font-weight:700">${esc(shopItem.name)}</div>
-                    <div style="font-size:13px;color:var(--accent)">Qty: ${qty}</div>
+                    <div style="font-size:13px;color:var(--accent)">${esc(t("qtyLabel"))}: ${qty}</div>
                     ${isWearable ? `
-                      <button class="btn-pill" style="width:100%;justify-content:center;background:${isEquipped?'var(--pink)':'var(--cyan)'};color:${isEquipped?'#fff':'#09203f'};margin-top:auto" onclick="window.equipWearableItem('${itemId}','${slotKey}')">${isEquipped?'Unequip':'Equip'}</button>
+                      <button class="btn-pill" style="width:100%;justify-content:center;background:${isEquipped?'var(--pink)':'var(--cyan)'};color:${isEquipped?'#fff':'#09203f'};margin-top:auto" onclick="window.equipWearableItem('${itemId}','${slotKey}')">${esc(isEquipped?t("unequipBtn"):t("equipBtn"))}</button>
                     ` : `
-                      <button class="btn-pill" style="width:100%;justify-content:center;background:var(--green);color:#042a12;margin-top:auto" onclick="window.useInventoryItem('${itemId}')">Feed / Use</button>
+                      <button class="btn-pill" style="width:100%;justify-content:center;background:var(--green);color:#042a12;margin-top:auto" onclick="window.useInventoryItem('${itemId}')">${esc(t("feedUseBtn"))}</button>
                     `}
                   </div>
                 `;
@@ -2401,15 +3024,7 @@ function render(){
       </div></div>
     `;
   } else if(screen==="SHOP"){
-    const cats=[
-      {id:'all',name:'All Items'},
-      {id:'food',name:'Food 🍎'},
-      {id:'medicine',name:'Medicine 🧪'},
-      {id:'toy',name:'Toys 🎾'},
-      {id:'hat',name:'Animal Hats 🐰'},
-      {id:'accessory',name:'Headphones 🎧'},
-      {id:'clothes',name:'Clothes & Shoes 👗'}
-    ];
+    const catIds=['all','food','medicine','toy','hat','accessory','clothes'];
     const filteredShop = activeStoreCat==='all' ? SHOP :
       activeStoreCat==='food'? SHOP.filter(s=>s.cat==='food') :
       activeStoreCat==='medicine'? SHOP.filter(s=>s.cat==='medicine') :
@@ -2422,27 +3037,27 @@ function render(){
       <div class="scroll"><div class="wrap">
         <div class="section-head">
           <div>
-            <h1>🛒 MyPet Store</h1>
-            <p class="sub">Buy food, medicine, animal hats, headphones, dresses &amp; sneakers for MyPet!</p>
+            <h1 class="ico-inline">${uiIcon("cart", 28)} ${esc(t("myPetStoreBtn"))}</h1>
+            <p class="sub">${esc(t("petStoreSub"))}</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn-pill" style="background:linear-gradient(135deg,#6366f1,#ec4899)" onclick="window.goTo('ROBOT_SHOP')">🤖 My Robot Shop</button>
-            <button class="btn-pill" onclick="window.goTo('HOME')">← Home</button>
+            <button class="btn-pill" style="background:linear-gradient(135deg,#6366f1,#ec4899)" onclick="window.goTo('ROBOT_SHOP')">${uiIcon("robot", 15)} ${esc(t("myRobotShopBtn"))}</button>
+            <button class="btn-pill" onclick="window.goTo('HOME')">${esc(t("backHome"))}</button>
           </div>
         </div>
 
         <div class="profile-strip" style="margin-bottom:14px;overflow-x:auto">
-          ${cats.map(c=>`<button class="prof-chip ${activeStoreCat===c.id?'active':''}" onclick="window.setStoreCat('${c.id}')">${c.name}</button>`).join('')}
+          ${catIds.map(id=>`<button class="prof-chip ${activeStoreCat===id?'active':''}" onclick="window.setStoreCat('${id}')">${esc(tStoreCat(id))}</button>`).join('')}
         </div>
 
         <div class="shop-grid">
           ${filteredShop.map(item=>`
             <div class="shop-item">
-              <div class="ico">${item.ico}</div>
+              <div class="item-art-box">${renderShopItemSvg(item.id, 56)}</div>
               <div class="nm">${esc(item.name)}</div>
               ${item.desc ? `<div style="font-size:11.5px;color:#38bdf8;font-weight:700">${esc(item.desc)}</div>` : ''}
-              <div style="font-size:13px;color:var(--accent)">🪙 ${item.price} coins</div>
-              <button class="act" onclick="window.buyStoreItem('${item.id}', ${item.price})">Buy Item</button>
+              <div class="ico-inline" style="font-size:13px;color:var(--accent)">${uiIcon("coin", 14)} ${item.price} ${esc(t("coins").toLowerCase())}</div>
+              <button class="act" onclick="window.buyStoreItem('${item.id}', ${item.price})">${esc(t("buyItemBtn"))}</button>
             </div>
           `).join('')}
         </div>
@@ -2453,19 +3068,21 @@ function render(){
     const owned = ch.robotOwned;
     const filteredParts = activeRobotCat === "all" ? ROBOT_SHOP : ROBOT_SHOP.filter(x => x.cat === activeRobotCat);
     const partLabel = id => (ROBOT_SHOP.find(x=>x.id===id)?.name) || "Default";
-    const catNames = {color:"Body Color",hat:"Head & Hat",eyes:"Eyes & Visor",body:"Chest & Armor",gear:"Gear",bg:"Stage BG",sidekick:"Mini-Bot"};
     const ownedCount = Object.values(owned).reduce((acc, arr)=> acc + (Array.isArray(arr) ? arr.length : 0), 0);
 
     html+=`
       <div class="scroll"><div class="wrap">
-        <div class="section-head">
-          <div>
-            <h1>🤖 My Robot &amp; Rock Shop</h1>
-            <p class="sub">Customize your own RockBot character with ${ROBOT_SHOP.length} mix-and-match robot parts! (${ownedCount}/${ROBOT_SHOP.length} owned)</p>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn-pill" style="background:rgba(255,255,255,.12)" onclick="window.goTo('SHOP')">🛒 MyPet Store</button>
-            <button class="btn-pill" onclick="window.goTo('HOME')">← Home</button>
+        <div class="screen-hero-art">
+          <img src="${MODE_IMAGES.robot}" alt="${esc(t("robotShopTitle"))}" referrerPolicy="no-referrer"/>
+          <div class="hero-scrim">
+            <div>
+              <h1 style="font-family:var(--head);font-size:clamp(22px,4.5vw,32px);margin:0">${esc(t("robotShopTitle"))}</h1>
+              <p class="sub" style="margin:2px 0 0;color:#e2e8f0">${esc(t("robotShopSub",{total:ROBOT_SHOP.length,owned:ownedCount}))}</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn-pill" style="background:rgba(15,23,42,.78)" onclick="window.goTo('SHOP')">${uiIcon("cart", 15)} ${esc(t("myPetStoreBtn"))}</button>
+              <button class="btn-pill" onclick="window.goTo('HOME')">${esc(t("backHome"))}</button>
+            </div>
           </div>
         </div>
 
@@ -2475,46 +3092,43 @@ function render(){
           </div>
           <div style="flex:1;min-width:230px">
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-              <label for="robot-name-inp" style="font-size:13px;font-weight:700;color:var(--cyan)">Robot Name:</label>
+              <label for="robot-name-inp" style="font-size:13px;font-weight:700;color:var(--cyan)">${esc(t("robotNameLabel"))}</label>
               <input id="robot-name-inp" class="name-input" value="${esc(ch.robotName || 'RockBot')}" onchange="window.updateRobotName(this.value)" maxlength="16" style="width:170px"/>
             </div>
             <div class="robot-loadout">
-              <span>Color: <b>${esc(partLabel(eq.color))}</b></span>
-              <span>· Head: <b>${esc(partLabel(eq.hat))}</b></span>
-              <span>· Eyes: <b>${esc(partLabel(eq.eyes))}</b></span>
-              <span>· Chest: <b>${esc(partLabel(eq.body))}</b></span>
-              <span>· Gear: <b>${esc(partLabel(eq.gear))}</b></span>
-              <span>· BG: <b>${esc(partLabel(eq.bg))}</b></span>
-              <span>· Mini-Bot: <b>${esc(partLabel(eq.sidekick))}</b></span>
+              <span>${esc(tRobotSlot("color"))}: <b>${esc(partLabel(eq.color))}</b></span>
+              <span>· ${esc(tRobotSlot("hat"))}: <b>${esc(partLabel(eq.hat))}</b></span>
+              <span>· ${esc(tRobotSlot("eyes"))}: <b>${esc(partLabel(eq.eyes))}</b></span>
+              <span>· ${esc(tRobotSlot("body"))}: <b>${esc(partLabel(eq.body))}</b></span>
+              <span>· ${esc(tRobotSlot("gear"))}: <b>${esc(partLabel(eq.gear))}</b></span>
+              <span>· ${esc(tRobotSlot("bg"))}: <b>${esc(partLabel(eq.bg))}</b></span>
+              <span>· ${esc(tRobotSlot("sidekick"))}: <b>${esc(partLabel(eq.sidekick))}</b></span>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-              <button class="btn-pill" style="background:linear-gradient(135deg,#0ea5e9,#2563eb)" onclick="window.randomizeRobotLook()">🎲 Mix Owned Parts</button>
-              <span style="font-size:14px;color:var(--accent);font-weight:700">🪙 ${fmt(ch.coins)} coins available</span>
+              <button class="btn-pill" style="background:linear-gradient(135deg,#0ea5e9,#2563eb)" onclick="window.randomizeRobotLook()">${uiIcon("shuffle", 15)} ${esc(t("mixOwnedParts"))}</button>
+              <span class="ico-inline" style="font-size:14px;color:var(--accent);font-weight:700">${uiIcon("coin", 15)} ${fmt(ch.coins)} ${esc(t("coinsAvailable"))}</span>
             </div>
           </div>
         </div>
 
         <div class="profile-strip" style="margin-bottom:14px;overflow-x:auto">
-          ${ROBOT_CATS.map(c=>`<button class="prof-chip ${activeRobotCat===c.id?'active':''}" onclick="window.setRobotShopCat('${c.id}')">${c.name}</button>`).join('')}
+          ${ROBOT_CATS.map(c=>`<button class="prof-chip ${activeRobotCat===c.id?'active':''}" onclick="window.setRobotShopCat('${c.id}')">${esc(tRobotCat(c.id))}</button>`).join('')}
         </div>
 
         <div class="shop-grid">
           ${filteredParts.map(item=>{
             const isOwned = (owned[item.cat] || []).includes(item.id);
             const isEquipped = eq[item.cat] === item.id;
-            const visual = (item.cat === "color" || item.cat === "bg")
-              ? `<div class="robot-swatch" style="background:${item.val}"></div>`
-              : `<div class="ico">${item.ico}</div>`;
             return `
               <div class="shop-item ${isEquipped?'equipped':''}">
-                ${visual}
+                <div class="item-art-box">${renderRobotPartSvg(item, 56)}</div>
                 <div class="nm">${esc(item.name)}</div>
-                <div class="part-cat">${catNames[item.cat] || item.cat}</div>
+                <div class="part-cat">${esc(tRobotSlot(item.cat))}</div>
                 ${item.desc ? `<div style="font-size:11.5px;color:#38bdf8;font-weight:700">${esc(item.desc)}</div>` : ''}
-                <div style="font-size:13px;color:var(--accent);font-weight:700">${item.price === 0 ? 'Free' : `🪙 ${item.price} coins`}</div>
-                ${isEquipped ? `<button class="act eq" disabled>Equipped ✓</button>` :
-                  isOwned ? `<button class="act owned" onclick="window.equipRobotPart('${item.cat}','${item.id}')">Equip</button>` :
-                  `<button class="act" ${ch.coins < item.price ? 'disabled' : ''} onclick="window.buyRobotPart('${item.id}')">Buy • 🪙 ${item.price}</button>`
+                <div class="ico-inline" style="font-size:13px;color:var(--accent);font-weight:700">${item.price === 0 ? esc(t("freeLabel")) : `${uiIcon("coin", 14)} ${item.price} ${esc(t("coins").toLowerCase())}`}</div>
+                ${isEquipped ? `<button class="act eq" disabled>${esc(t("equippedBtn"))}</button>` :
+                  isOwned ? `<button class="act owned" onclick="window.equipRobotPart('${item.cat}','${item.id}')">${esc(t("equipBtn"))}</button>` :
+                  `<button class="act ico-inline" style="justify-content:center" ${ch.coins < item.price ? 'disabled' : ''} onclick="window.buyRobotPart('${item.id}')">${esc(t("buyBtn"))} · ${uiIcon("coin", 13)} ${item.price}</button>`
                 }
               </div>
             `;
@@ -2523,92 +3137,161 @@ function render(){
       </div></div>
     `;
   } else if(screen==="QUEST"){
+    const nextLvl = getNextLevel(ch.stageStars);
+    const clearedCnt = getClearedCount(ch.stageStars);
+    const rangeStart = questPage * LEVELS_PER_PAGE + 1;
+    const rangeEnd = rangeStart + LEVELS_PER_PAGE - 1;
     html+=`
       <div class="scroll"><div class="wrap">
         <div class="section-head">
           <div>
-            <h1>⚡ Adaptive Maths Levels (${ch.totalLevelsDisplayed} Levels Available)</h1>
-            <p class="sub">Progress through 100+ levels. Completing a level unlocks the next one indefinitely!</p>
+            <h1>${esc(t("questHeaderTitle"))}</h1>
+            <p class="sub">${esc(t("questHeaderSub"))}</p>
           </div>
-          <button class="btn-pill" onclick="window.goTo('HOME')">← Home</button>
+          <button class="btn-pill" onclick="window.goTo('HOME')">${esc(t("backHome"))}</button>
+        </div>
+
+        <div class="inf-bar">
+          <div class="inf-meta">
+            <span class="inf-badge">${uiIcon("infinity", 16)} ${esc(t("infiniteModeBadge"))}</span>
+            <span class="inf-stat">${esc(t("levelsClearedStat", { n: clearedCnt }))}</span>
+          </div>
+          <div class="inf-actions">
+            <button class="big-go" style="width:auto;height:44px;padding:0 18px;font-size:15px;margin:0;background:linear-gradient(135deg,#0ea5e9,#2563eb)" onclick="window.startLevel(${nextLvl})">${esc(t("continueNextLevelBtn", { n: nextLvl }))}</button>
+            <div class="inf-jump">
+              <label for="quest-jump-inp">${esc(t("jumpToLevelLbl"))}</label>
+              <input id="quest-jump-inp" type="number" min="1" step="1" value="${nextLvl}" onkeydown="if(event.key==='Enter'){event.preventDefault();window.jumpToQuestLevel();}" />
+              <button type="button" class="btn-pill" style="height:34px;padding:0 12px" onclick="window.jumpToQuestLevel()">${esc(t("jumpGoBtn"))}</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="inf-pager">
+          <button class="btn-pill" ${questPage<=0?'disabled':''} onclick="window.setQuestPage(${questPage-1})">${esc(t("prevLevelsBtn"))}</button>
+          <div class="inf-pager-lbl">${esc(t("showingLevelsRange", { from: rangeStart, to: rangeEnd }))}</div>
+          <button class="btn-pill" onclick="window.setQuestPage(${questPage+1})">${esc(t("nextLevelsBtn"))}</button>
         </div>
 
         <div class="stages">
-          ${Array.from({length: ch.totalLevelsDisplayed}, (_,i)=>i+1).map(lvl=>{
+          ${Array.from({length: LEVELS_PER_PAGE}, (_,i)=>rangeStart + i).map(lvl=>{
             const stars=ch.stageStars[lvl]||0;
             return `
-              <button class="stage" onclick="window.startLevel(${lvl})">
-                <div class="lvl">Level ${lvl}</div>
-                <div class="title">Math Stage ${lvl}</div>
-                <div class="desc">Adaptive math practice scaling with your level</div>
+              <button class="stage ${lvl===nextLvl?'is-next':''}" onclick="window.startLevel(${lvl})">
+                <div class="lvl">${esc(t("levelWord"))} ${lvl}</div>
+                <div class="title">${esc(t("mathStageWord"))} ${lvl}</div>
+                <div class="desc">${esc(t("stageDesc"))}</div>
                 <div class="stars-row">
-                  <span class="stars-txt">${"★".repeat(stars)}${"☆".repeat(3-stars)}</span>
-                  <span style="font-size:13px;font-weight:700;color:var(--cyan)">Play Level →</span>
+                  ${renderStageStars(stars)}
+                  <span style="font-size:13px;font-weight:700;color:var(--cyan)">${esc(t("playLevelBtn"))}</span>
                 </div>
               </button>
             `;
           }).join('')}
         </div>
 
-        <div style="text-align:center;margin-top:24px">
-          <button class="big-go" style="max-width:320px;margin:0 auto;background:linear-gradient(135deg,#0ea5e9,#2563eb)" onclick="window.loadMoreLevels()">+ Unlock 20 More Indefinite Levels →</button>
+        <div class="inf-pager" style="margin-top:18px">
+          <button class="btn-pill" ${questPage<=0?'disabled':''} onclick="window.setQuestPage(${questPage-1})">${esc(t("prevLevelsBtn"))}</button>
+          <div class="inf-pager-lbl">${esc(t("showingLevelsRange", { from: rangeStart, to: rangeEnd }))}</div>
+          <button class="btn-pill" onclick="window.setQuestPage(${questPage+1})">${esc(t("nextLevelsBtn"))}</button>
         </div>
       </div></div>
     `;
-  } else if(screen==="CEO_QUIZ"){
-    const q = ceoQuestions[ceoIdx];
+  } else if(screen==="CEO"){
+    const nextCeoLvl = getNextLevel(ch.ceoStageStars);
+    const clearedCeo = getClearedCount(ch.ceoStageStars);
+    const rangeStart = ceoPage * LEVELS_PER_PAGE + 1;
+    const rangeEnd = rangeStart + LEVELS_PER_PAGE - 1;
     html+=`
-      <div class="scroll"><div class="wrap" style="max-width:700px">
+      <div class="scroll"><div class="wrap">
         <div class="section-head">
           <div>
-            <h1>💼 Mini-CEO Money Quiz (Ages 6-11)</h1>
-            <p class="sub">Question ${ceoIdx+1} of ${ceoQuestions.length} • Earn coins for MyPet!</p>
+            <h1>${esc(t("ceoHeaderTitle"))}</h1>
+            <p class="sub">${esc(t("ceoHeaderSub"))}</p>
           </div>
-          <button class="btn-pill" onclick="window.goTo('HOME')">← Home</button>
+          <button class="btn-pill" onclick="window.goTo('HOME')">${esc(t("backHome"))}</button>
         </div>
 
-        <div class="panel" style="padding:24px">
-          <div style="font-family:var(--head);font-size:22px;margin-bottom:16px">${q.text}</div>
-          <div style="display:grid;gap:12px">
-            ${q.options.map((opt, i)=>`
-              <button class="opt-btn" style="text-align:left;padding:14px;font-size:17px" onclick="window.answerCeoQuiz(${i})">${opt}</button>
-            `).join('')}
+        <div class="inf-bar ceo-bar">
+          <div class="inf-meta">
+            <span class="inf-badge ceo-b">${uiIcon("briefcase", 15)} ${esc(t("infiniteModeBadge"))}</span>
+            <span class="inf-stat">${esc(t("levelsClearedStat", { n: clearedCeo }))}</span>
           </div>
-          <div id="ceo-feedback" style="margin-top:16px;font-family:var(--head);font-size:20px"></div>
+          <div class="inf-actions">
+            <button class="big-go" style="width:auto;height:44px;padding:0 18px;font-size:15px;margin:0;background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a" onclick="window.startCeoLevel(${nextCeoLvl})">${esc(t("continueNextLevelBtn", { n: nextCeoLvl }))}</button>
+            <div class="inf-jump">
+              <label for="ceo-jump-inp">${esc(t("jumpToLevelLbl"))}</label>
+              <input id="ceo-jump-inp" type="number" min="1" step="1" value="${nextCeoLvl}" onkeydown="if(event.key==='Enter'){event.preventDefault();window.jumpToCeoLevel();}" />
+              <button type="button" class="btn-pill" style="height:34px;padding:0 12px" onclick="window.jumpToCeoLevel()">${esc(t("jumpGoBtn"))}</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="inf-pager">
+          <button class="btn-pill" ${ceoPage<=0?'disabled':''} onclick="window.setCeoPage(${ceoPage-1})">${esc(t("prevLevelsBtn"))}</button>
+          <div class="inf-pager-lbl">${esc(t("showingLevelsRange", { from: rangeStart, to: rangeEnd }))}</div>
+          <button class="btn-pill" onclick="window.setCeoPage(${ceoPage+1})">${esc(t("nextLevelsBtn"))}</button>
+        </div>
+
+        <div class="stages">
+          ${Array.from({length: LEVELS_PER_PAGE}, (_,i)=>rangeStart + i).map(lvl=>{
+            const stars=(ch.ceoStageStars && ch.ceoStageStars[lvl]) || 0;
+            return `
+              <button class="stage ceo-stage ${lvl===nextCeoLvl?'is-next':''}" onclick="window.startCeoLevel(${lvl})">
+                <div class="lvl">${esc(t("levelWord"))} ${lvl}</div>
+                <div class="title">${esc(t("ceoStageWord"))} ${lvl}</div>
+                <div class="desc">${esc(t("ceoStageDesc"))}</div>
+                <div class="stars-row">
+                  ${renderStageStars(stars)}
+                  <span style="font-size:13px;font-weight:700;color:#fbbf24">${esc(t("playLevelBtn"))}</span>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="inf-pager" style="margin-top:18px">
+          <button class="btn-pill" ${ceoPage<=0?'disabled':''} onclick="window.setCeoPage(${ceoPage-1})">${esc(t("prevLevelsBtn"))}</button>
+          <div class="inf-pager-lbl">${esc(t("showingLevelsRange", { from: rangeStart, to: rangeEnd }))}</div>
+          <button class="btn-pill" onclick="window.setCeoPage(${ceoPage+1})">${esc(t("nextLevelsBtn"))}</button>
         </div>
       </div></div>
     `;
   } else if(screen==="PLAY"){
     const q=playQuestions[playIdx];
     const isRocket = playMode === "ROCKET";
+    const isCeo = playMode === "CEO";
+    const isQuest = playMode === "QUEST";
     const urgentCut = isRocket ? 3 : 15;
+    const topicDisplay = isCeo && q.ceoTopic ? tCeoTopic(q.ceoTopic) : tTopic(q.topic);
     html+=`
       <div class="play-shell">
         <div class="play-hud">
-          <div class="timer-box ${playTimer<=urgentCut?'urgent':''}" id="timer-display">${isRocket ? '🚀' : '⏱️'} ${formatTimer(playTimer)}</div>
-          ${isRocket ? `<div class="age-chip" style="background:rgba(56,189,248,.22);color:#bae6fd">🚀 Mission ${playIdx+1} / ${playQuestions.length}</div>` : ''}
-          <div class="streak-box">🔥 Streak: ${playStreak}</div>
-          <button class="btn-pill" style="margin-left:auto" onclick="window.goTo('HOME')">Quit</button>
+          <div class="timer-box ${playTimer<=urgentCut?'urgent':''}" id="timer-display">${isRocket ? uiIcon("rocket", 18) : uiIcon("clock", 18)} <span>${formatTimer(playTimer)}</span></div>
+          ${isRocket ? `<div class="age-chip" style="background:rgba(56,189,248,.22);color:#bae6fd">${esc(t("missionLabel",{cur:playIdx+1,total:playQuestions.length}))}</div>` : ''}
+          ${isQuest ? `<div class="age-chip" style="background:rgba(0,212,255,.2);color:#7dd3fc">${esc(t("levelWord"))} ${currentQuestLevel} · ${playIdx+1}/${playQuestions.length}</div>` : ''}
+          ${isCeo ? `<div class="age-chip" style="background:rgba(251,191,36,.22);color:#fde68a">${esc(t("ceoStageWord"))} ${currentCeoLevel} · ${playIdx+1}/${playQuestions.length}</div>` : ''}
+          <div class="streak-box">${uiIcon("flame", 16)} ${esc(t("streak"))}: ${playStreak}</div>
+          <button class="btn-pill" style="margin-left:auto" onclick="window.goTo('${isCeo ? 'CEO' : isQuest ? 'QUEST' : 'HOME'}')">${esc(t("quit"))}</button>
         </div>
 
         <div class="sheet-wrap">
           <div class="sheet">
             <div class="qnum">Q${playIdx+1}</div>
-            <div class="topic-tag">${isRocket ? `🚀 Space Rocket Mission • ${q.topic}` : q.topic}</div>
-            <div class="q-text">${q.text}</div>
+            <div class="topic-tag ico-inline" ${isCeo ? 'style="background:rgba(245,158,11,.18);color:#b45309"' : ''}>${isRocket ? `${uiIcon("rocket", 14)} ${esc(topicDisplay)}` : isCeo ? `${uiIcon("coin", 14)} ${esc(topicDisplay)}` : esc(topicDisplay)}</div>
+            <div class="q-text">${esc(q.text)}</div>
 
             <div class="ans-row">
-              <span class="prefix">Answer =</span>
+              <span class="prefix">${esc(t("sbAnswerEq"))}${q.prefix ? ` ${esc(q.prefix)}` : ''}</span>
               <div class="disp" id="ans-disp">${currentAns ? currentAns + '<span class="caret"></span>' : '<span class="ph">?</span>'}</div>
-              <button class="how-btn" onclick="window.toggleWorking()">💡 Hint</button>
+              <button class="how-btn" onclick="window.toggleWorking()">${esc(t("hintBtn"))}</button>
             </div>
 
             <div id="feedback-line"></div>
 
             ${playWorkingOpen ? `
               <div class="working">
-                <h3>💡 Explanation</h3>
-                <ol>${q.working.map(w=>`<li>${w}</li>`).join('')}</ol>
+                <h3>${esc(t("explanationTitle"))}</h3>
+                <ol>${q.working.map(w=>`<li>${esc(w)}</li>`).join('')}</ol>
               </div>
             `:''}
           </div>
@@ -2620,37 +3303,106 @@ function render(){
             <button class="key fn" onclick="window.pressKey('-')">−</button>
             <button class="key" onclick="window.pressKey('0')">0</button>
             <button class="key fn" onclick="window.backspaceKey()" aria-label="Backspace" title="Backspace">⌫</button>
-            <button class="key go" style="grid-column:1/-1" onclick="window.submitAnswer()">ENTER ↵</button>
+            <button class="key go" style="grid-column:1/-1" onclick="window.submitAnswer()">${esc(t("enterBtn"))}</button>
           </div>
         </div>
       </div>
     `;
   } else if(screen==="RESULT"){
-    const starStr = playMode === "BLITZ" ? "⚡🔥⚡" : playMode === "ROCKET" ? "🚀⭐🚀" : ("★".repeat(lastEarnedStars) + "☆".repeat(3 - lastEarnedStars));
+    const isDiag = playMode === "DIAG";
+    const isQuest = playMode === "QUEST";
+    const isCeo = playMode === "CEO";
+    const dm = isDiag ? getDiagnosticMetrics(ch) : null;
+    const diagLastPct = isDiag && dm.lastRun ? dm.lastRun.pct : (playQuestions.length ? Math.round((playCorrect / playQuestions.length) * 100) : 0);
+    const diagLastRating = isDiag ? getKnowledgeRating(diagLastPct, playQuestions.length || 1) : null;
+    const diagDeltaTxt = (isDiag && dm.delta !== null)
+      ? (dm.delta > 0 ? ` (+${dm.delta}% ${esc(t("vsPrevious"))})` : dm.delta < 0 ? ` (${dm.delta}% ${esc(t("vsPrevious"))})` : ` (${esc(t("sameAsPrevious"))})`)
+      : '';
     const subMsg = playMode === "BLITZ"
-      ? `You solved <b>${playCorrect}</b> questions in 60 seconds! (Best: <b>${ch.bestBlitz}</b>)`
+      ? t("blitzSubMsg",{c:playCorrect,best:ch.bestBlitz})
       : playMode === "ROCKET"
-        ? `You solved <b>${playCorrect} / ${playQuestions.length}</b> Space Rocket questions (6s each)! Next auto-mission in 15 minutes while wearing your Space Rocket Hat.`
-        : `You answered <b>${playCorrect} / ${playQuestions.length}</b> correctly!`;
+        ? t("rocketSubMsg",{c:playCorrect,t:playQuestions.length})
+        : isDiag
+          ? t("diagSubMsg",{color:diagLastRating.color,pct:diagLastPct,c:playCorrect,t:playQuestions.length,delta:diagDeltaTxt})
+          : t("defaultSubMsg",{c:playCorrect,t:playQuestions.length});
+    const resHeading = playMode==="BLITZ"
+      ? t("blitzDoneTitle")
+      : playMode==="ROCKET"
+        ? t("rocketDoneTitle")
+        : isDiag
+          ? t("diagDoneTitle",{pct:diagLastPct})
+          : isQuest
+            ? t("questStageDoneTitle",{lvl:currentQuestLevel})
+            : isCeo
+              ? t("ceoStageDoneTitle",{lvl:currentCeoLevel})
+              : t("fantasticJob");
     html+=`
       <div class="scroll"><div class="wrap" style="text-align:center;padding-top:24px">
-        <div class="result-card">
+        <div class="result-card ${isDiag ? 'diag-result' : ''}">
           <div style="width:92px;height:92px;border-radius:22px;overflow:hidden;border:3px solid var(--accent);margin:0 auto 10px;box-shadow:0 8px 20px rgba(0,0,0,.4)">
             ${renderRobotCharacter(ch.robotEquipped, 92)}
           </div>
-          <h1>${playMode==="BLITZ" ? "🔥 Blitz Complete!" : playMode==="ROCKET" ? "🚀 Space Mission Complete!" : playMode==="DIAG" ? "🧠 Brain Check Done!" : "🎉 Fantastic Job!"}</h1>
-          <div class="big-stars">${starStr}</div>
-          <p class="sub" style="font-size:18px">${subMsg}</p>
+          <h1>${esc(resHeading)}</h1>
+          ${renderResultVisual(playMode, lastEarnedStars)}
+          <p class="sub" style="font-size:17px">${subMsg}</p>
+
+          ${isDiag ? `
+            <div class="diag-kpi-grid" style="margin-top:16px">
+              <div class="diag-kpi">
+                <div class="k-lbl">${esc(t("lastDiagRun"))}</div>
+                <div class="k-val" style="color:${diagLastRating.color}">${diagLastPct}%</div>
+                <div class="k-sub">${playCorrect}/${playQuestions.length} ${esc(t("correctWord"))} · ${esc(diagLastRating.label)}</div>
+              </div>
+              <div class="diag-kpi">
+                <div class="k-lbl">${esc(t("allDiagOverall"))}</div>
+                <div class="k-val" style="color:${dm.overallDiagPct !== null ? getKnowledgeRating(dm.overallDiagPct, dm.diagTotalQuestions).color : '#94a3b8'}">${dm.overallDiagPct !== null ? `${dm.overallDiagPct}%` : `${diagLastPct}%`}</div>
+                <div class="k-sub">${dm.totalRuns} ${esc(dm.totalRuns === 1 ? t("runWord") : t("runsWord"))} · ${dm.diagTotalCorrect}/${dm.diagTotalQuestions} · ${esc(t("bestWord"))} ${dm.bestDiagPct}%</div>
+              </div>
+              <div class="diag-kpi">
+                <div class="k-lbl">${esc(t("overallKnowledge"))}</div>
+                <div class="k-val" style="color:${dm.overallRating.color}">${dm.overallCombinedPct !== null ? `${dm.overallCombinedPct}%` : `${diagLastPct}%`}</div>
+                <div class="k-sub"><b style="color:${dm.overallRating.color}">${esc(dm.overallRating.label)}</b> · ${dm.combinedCorrect}/${dm.combinedAttempted} ${esc(t("totalWord"))}${dm.trainingPct !== null ? ` · ${esc(t("trainingWord"))} ${dm.trainingPct}%` : ''}</div>
+              </div>
+            </div>
+
+            <div style="text-align:left;margin-top:14px">
+              <div style="font-family:var(--head);font-size:15px;font-weight:700;color:#e2e8f0;margin-bottom:6px">${esc(t("howWellKnowsShort",{name:ch.name}))}</div>
+              <div class="diag-result-topics">
+                ${dm.topicRows.map(r=>`
+                  <div class="diag-result-topic">
+                    <div class="diag-row" style="font-size:14px">
+                      <span>${esc(tTopic(r.topic))}</span>
+                      <span style="color:${r.rating.color}">${r.pct !== null ? `${r.pct}%` : '—'}</span>
+                    </div>
+                    <div class="xp-bar" style="margin:2px 0;height:8px;max-width:none">
+                      <div class="xp-fill" style="width:${r.pct||0}%;background:${r.rating.color}"></div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700">
+                      <span style="color:${r.rating.color}">${esc(r.rating.label)}</span>
+                      ${r.lastItem ? `<span style="color:${r.lastItem.correct ? 'var(--green)' : '#fb7185'}">${esc(r.lastItem.correct ? t("thisRunOk") : t("thisRunBad"))}</span>` : ''}
+                    </div>
+                    <div style="font-size:11.5px;color:#94a3b8">${r.correct}/${r.attempted} ${esc(t("combinedWord"))}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
           <div class="stat-row">
-            <div class="stat-box"><div class="v">+${lastRewardCoins}</div><div class="k">Coins Earned</div></div>
-            <div class="stat-box"><div class="v">+${lastRewardXp}</div><div class="k">XP Gained</div></div>
+            <div class="stat-box"><div class="v">+${lastRewardCoins}</div><div class="k">${esc(t("coinsEarned"))}</div></div>
+            <div class="stat-box"><div class="v">+${lastRewardXp}</div><div class="k">${esc(t("xpGained"))}</div></div>
           </div>
           <div class="btn-row" style="display:grid;gap:10px">
-            ${playMode==="DIAG" ? `<button class="big-go" style="margin:0;background:linear-gradient(135deg,#0ea5e9,#2563eb)" onclick="window.goTo('DIAG')">View Skills Report →</button>` : ''}
-            ${playMode==="BLITZ" ? `<button class="big-go" style="margin:0;background:linear-gradient(135deg,#f43f5e,#9333ea)" onclick="window.startBlitz()">Play Speed Blitz Again →</button>` : ''}
-            ${playMode==="SANDBOX" ? `<button class="big-go" style="margin:0;background:linear-gradient(135deg,#06b6d4,#0d9488)" onclick="window.goTo('SANDBOX')">📝 Back to 12×12 Sandbox Paper →</button>` : ''}
-            <button class="big-go" style="margin:0;background:linear-gradient(135deg,#6366f1,#ec4899)" onclick="window.goTo('ROBOT_SHOP')">🤖 Visit My Robot Shop →</button>
-            <button class="big-go" style="margin:0" onclick="window.goTo('HOME')">Back to Home →</button>
+            ${isQuest ? `<button class="big-go" style="margin:0;background:linear-gradient(135deg,#0ea5e9,#2563eb)" onclick="window.startLevel(${currentQuestLevel + 1})">${esc(t("nextQuestLevelBtn",{n:currentQuestLevel + 1}))}</button>` : ''}
+            ${isQuest ? `<button class="big-go" style="margin:0;background:linear-gradient(135deg,#334155,#1e293b)" onclick="window.goTo('QUEST')">${esc(t("backToQuestBtn"))}</button>` : ''}
+            ${isCeo ? `<button class="big-go" style="margin:0;background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a" onclick="window.startCeoLevel(${currentCeoLevel + 1})">${esc(t("nextCeoLevelBtn",{n:currentCeoLevel + 1}))}</button>` : ''}
+            ${isCeo ? `<button class="big-go" style="margin:0;background:linear-gradient(135deg,#334155,#1e293b)" onclick="window.openCeoHub()">${esc(t("backToCeoBtn"))}</button>` : ''}
+            ${isDiag ? `<button class="big-go" style="margin:0;background:linear-gradient(135deg,#0ea5e9,#2563eb)" onclick="window.goTo('DIAG')">${esc(t("viewFullSkills"))}</button>` : ''}
+            ${isDiag ? `<button class="big-go" style="margin:0;background:linear-gradient(135deg,#22c55e,#0d9488)" onclick="window.startDiagnostic()">${esc(t("runAnotherDiag"))}</button>` : ''}
+            ${playMode==="BLITZ" ? `<button class="big-go" style="margin:0;background:linear-gradient(135deg,#f43f5e,#9333ea)" onclick="window.startBlitz()">${esc(t("playBlitzAgain"))}</button>` : ''}
+            ${playMode==="SANDBOX" ? `<button class="big-go" style="margin:0;background:linear-gradient(135deg,#06b6d4,#0d9488)" onclick="window.goTo('SANDBOX')">${esc(t("backToSandbox"))}</button>` : ''}
+            <button class="big-go" style="margin:0;background:linear-gradient(135deg,#6366f1,#ec4899)" onclick="window.goTo('ROBOT_SHOP')">${esc(t("visitRobotShop"))}</button>
+            <button class="big-go" style="margin:0" onclick="window.goTo('HOME')">${esc(t("backToHomeBtn"))}</button>
           </div>
         </div>
       </div></div>
@@ -2695,7 +3447,7 @@ function handleRocketQuestionTimeout(){
   const disp = document.getElementById("ans-disp");
   const fb = document.getElementById("feedback-line");
   if(disp) disp.className = "disp wrong";
-  if(fb && q) fb.innerHTML = `<span class="feedback bad">⏱️ Time's up! Answer was ${q.ans}</span>`;
+  if(fb && q) fb.innerHTML = `<span class="feedback bad">${esc(t("timesUpMsg",{ans:q.ans}))}</span>`;
   playNextTimeout = setTimeout(()=>{
     isTransitioning = false;
     playIdx++;
@@ -2722,7 +3474,7 @@ function startPlayTimer(seconds){
     const el = document.getElementById("timer-display");
     if(el){
       const isRocket = playMode === "ROCKET";
-      el.textContent = `${isRocket ? '🚀' : '⏱️'} ${formatTimer(playTimer)}`;
+      el.innerHTML = `${isRocket ? uiIcon("rocket", 18) : uiIcon("clock", 18)} <span>${formatTimer(playTimer)}</span>`;
       el.classList.toggle("urgent", playTimer <= (isRocket ? 3 : 15));
     }
     if(playTimer <= 0){
@@ -2739,18 +3491,52 @@ function startPlayTimer(seconds){
 window.goTo = function(s){
   if(s !== "PLAY") stopPlayTimers();
   if(s !== "SANDBOX") clearSandboxOneTimer();
+  const ch = activeChild();
+  if(s === "QUEST" && ch){
+    const nextLvl = getNextLevel(ch.stageStars);
+    questPage = Math.max(0, Math.floor((nextLvl - 1) / LEVELS_PER_PAGE));
+  } else if(s === "CEO" && ch){
+    const nextLvl = getNextLevel(ch.ceoStageStars);
+    ceoPage = Math.max(0, Math.floor((nextLvl - 1) / LEVELS_PER_PAGE));
+  }
   screen = isLoggedIn() ? s : "LOGIN";
   render();
 };
 window.setLoginTab = function(t){ loginTab = t; render(); };
 window.setTipCat = function(c){ activeTipCat = c; render(); };
 window.updateName = function(n){ const ch=activeChild(); if(!ch) return; ch.name=n.trim()||"Student"; saveMem(); render(); };
-window.loadMoreLevels = function(){
-  const ch = activeChild();
-  if(!ch) return;
-  ch.totalLevelsDisplayed = (ch.totalLevelsDisplayed || 100) + 20;
-  saveMem();
+window.setQuestPage = function(p){
+  questPage = Math.max(0, Math.floor(Number(p) || 0));
+  SFX.tap();
   render();
+};
+window.jumpToQuestLevel = function(){
+  const raw = document.getElementById("quest-jump-inp")?.value;
+  const lvl = Math.floor(Number(raw));
+  if(!Number.isFinite(lvl) || lvl < 1){
+    showToast(t("invalidLevelToast"), "warn");
+    return;
+  }
+  questPage = Math.floor((lvl - 1) / LEVELS_PER_PAGE);
+  window.startLevel(lvl);
+};
+window.setCeoPage = function(p){
+  ceoPage = Math.max(0, Math.floor(Number(p) || 0));
+  SFX.tap();
+  render();
+};
+window.jumpToCeoLevel = function(){
+  const raw = document.getElementById("ceo-jump-inp")?.value;
+  const lvl = Math.floor(Number(raw));
+  if(!Number.isFinite(lvl) || lvl < 1){
+    showToast(t("invalidLevelToast"), "warn");
+    return;
+  }
+  ceoPage = Math.floor((lvl - 1) / LEVELS_PER_PAGE);
+  window.startCeoLevel(lvl);
+};
+window.loadMoreLevels = function(){
+  window.setQuestPage(questPage + 1);
 };
 window.setStoreCat = function(cat){ activeStoreCat = cat; render(); };
 window.setRobotShopCat = function(cat){ activeRobotCat = cat; render(); };
@@ -2863,11 +3649,11 @@ window.sandboxSubmitOne = function(){
     ch.xp += 15;
     ch.mypet.happiness = Math.min(100, (ch.mypet.happiness || 0) + 3);
     SFX.good(sandboxOneIdx + 1);
-    triggerPetCelebrate("Nice! +10 🪙");
-    sandboxOneFeedback = { ok: true, msg: `Correct! ${row.text} ${row.ans} 🎉 (+10 Coins)` };
+    triggerPetCelebrate("Nice! +10");
+    sandboxOneFeedback = { ok: true, msg: t("sbCorrectFeedback",{eq:row.text,ans:row.ans}) };
   } else {
     SFX.bad();
-    sandboxOneFeedback = { ok: false, msg: `Not quite — ${row.text} ${row.ans}` };
+    sandboxOneFeedback = { ok: false, msg: t("sbWrongFeedback",{eq:row.text,ans:row.ans}) };
   }
   saveMem();
   syncPetCornerWidget();
@@ -2900,7 +3686,7 @@ window.sandboxSubmitOne = function(){
       saveMem();
       if(perfect){
         SFX.fanfare();
-        triggerPetCelebrate("12/12 Perfect! 🏆");
+        triggerPetCelebrate("12/12 Perfect!");
       }
       render();
     } else {
@@ -2965,15 +3751,15 @@ window.gradeSandboxPaper = function(){
   syncPetCornerWidget();
   if(perfect){
     SFX.fanfare();
-    triggerPetCelebrate("12/12 Perfect! 🏆");
-    showToast(`🏆 Perfect 12/12 Paper! +${coinsEarned} Coins & +${xpEarned} XP!`, "ok");
+    triggerPetCelebrate("12/12 Perfect!");
+    showToast(`Perfect 12/12 Paper! +${coinsEarned} Coins & +${xpEarned} XP!`, "ok");
   } else if(score >= 8){
     SFX.good(3);
-    triggerPetCelebrate(`${score}/12 Nice! ⭐`);
-    showToast(`📝 Scored ${score}/${total} (${pct}%)! +${coinsEarned} Coins!`, "ok");
+    triggerPetCelebrate(`${score}/12 Nice!`);
+    showToast(`Scored ${score}/${total} (${pct}%)! +${coinsEarned} Coins!`, "ok");
   } else {
     SFX.tap();
-    showToast(`📝 Scored ${score}/${total}. Check the red answers & try a fresh paper!`, "warn");
+    showToast(`Scored ${score}/${total}. Check the red answers & try a fresh paper!`, "warn");
   }
   render();
 };
@@ -3001,7 +3787,7 @@ window.updateRobotName = function(val){
   if(!ch) return;
   ch.robotName = val.trim() || "RockBot";
   saveMem();
-  showToast(`🤖 Robot renamed to ${ch.robotName}!`, "ok");
+  showToast(`Robot renamed to ${ch.robotName}!`, "ok");
   render();
 };
 function generateRocketQuestion(){
@@ -3032,11 +3818,11 @@ window.startRocketChallenge = function(autoTriggered=false){
   playQuestions = Array.from({length: ROCKET_Q_COUNT}, () => generateRocketQuestion());
   playIdx = 0; playCorrect = 0; playStreak = 0; currentAns = ""; playWorkingOpen = false;
   SFX.fanfare();
-  triggerPetCelebrate("🚀 Blast Off!");
+  triggerPetCelebrate("Blast Off!");
   showToast(
     autoTriggered
-      ? `🚀 15-Minute Space Rocket Mission! ${ROCKET_Q_COUNT} questions • ${ROCKET_Q_SECONDS}s each!`
-      : `🚀 Space Rocket Hat Activated! ${ROCKET_Q_COUNT} questions • ${ROCKET_Q_SECONDS}s each!`,
+      ? `15-Minute Space Rocket Mission! ${ROCKET_Q_COUNT} questions · ${ROCKET_Q_SECONDS}s each!`
+      : `Space Rocket Hat Activated! ${ROCKET_Q_COUNT} questions · ${ROCKET_Q_SECONDS}s each!`,
     "ok"
   );
   screen = "PLAY";
@@ -3050,7 +3836,7 @@ function triggerRocketHatOnEquip(ch){
   if(!ch.nextRocketAt || now >= ch.nextRocketAt){
     window.startRocketChallenge(false);
   } else {
-    showToast(`🚀 Space Rocket Hat on! Next 25-question mission in ${formatCountdownMs(ch.nextRocketAt - now)}.`, "ok");
+    showToast(`Space Rocket Hat on! Next 25-question mission in ${formatCountdownMs(ch.nextRocketAt - now)}.`, "ok");
   }
 }
 
@@ -3074,7 +3860,7 @@ window.buyRobotPart = function(itemId){
   ch.robotEquipped[item.cat] = item.id;
   SFX.buy();
   saveMem();
-  showToast(`🤖 Unlocked & equipped ${item.name}!`, "ok");
+  showToast(`Unlocked & equipped ${item.name}!`, "ok");
   if(item.id === "hat_rocket"){
     triggerRocketHatOnEquip(ch);
     return;
@@ -3093,7 +3879,7 @@ window.equipRobotPart = function(cat, itemId){
     triggerRocketHatOnEquip(ch);
     return;
   }
-  showToast(`✨ Equipped ${item ? item.name : 'part'} on ${ch.robotName || 'RockBot'}!`, "ok");
+  showToast(`Equipped ${item ? item.name : 'part'} on ${ch.robotName || 'RockBot'}!`, "ok");
   render();
 };
 window.randomizeRobotLook = function(){
@@ -3110,52 +3896,31 @@ window.randomizeRobotLook = function(){
     triggerRocketHatOnEquip(ch);
     return;
   }
-  showToast(`🎲 Mixed a fresh look for ${ch.robotName || 'RockBot'}!`, "ok");
+  showToast(`Mixed a fresh look for ${ch.robotName || 'RockBot'}!`, "ok");
   render();
 };
-
-const ceoQuestions = [
-  { text: "You sell 5 cups of lemonade for $2 each. How much total money (Revenue) did you make?", options: ["A) $7", "B) $10", "C) $12"], correct: 1, hint: "Revenue = number sold × price each (5 × $2 = $10)." },
-  { text: "Your lemonade ingredients cost $4, and you collect $10 in total sales. What is your Profit?", options: ["A) $6", "B) $10", "C) $14"], correct: 0, hint: "Profit = Revenue minus Costs ($10 − $4 = $6)." },
-  { text: "You have $20 pocket money. You put 50% into your Savings piggy bank. How much do you save?", options: ["A) $5", "B) $10", "C) $15"], correct: 1, hint: "50% means half of $20, which is $10." },
-  { text: "A toy costs $15. You have saved $8. How much more money do you need to buy the toy?", options: ["A) $5", "B) $7", "C) $8"], correct: 1, hint: "$15 − $8 = $7 more needed." },
-  { text: "You buy 3 packs of pencils for $3 each and sell all of them for $15 total. What is your Profit?", options: ["A) $6", "B) $9", "C) $12"], correct: 0, hint: "Costs = 3 × $3 = $9. Profit = $15 − $9 = $6." },
-  { text: "A customer pays with a $20 bill for a $13 book. How much change should you give back?", options: ["A) $5", "B) $7", "C) $9"], correct: 1, hint: "Count up from $13 to $20: $20 − $13 = $7." }
-];
-let ceoIdx = 0;
 
 window.openCeoHub = function(){
   if(!isLoggedIn()) return;
-  ceoIdx = 0;
-  screen = "CEO_QUIZ";
+  const ch = activeChild();
+  const nextLvl = getNextLevel(ch?.ceoStageStars);
+  ceoPage = Math.max(0, Math.floor((nextLvl - 1) / LEVELS_PER_PAGE));
+  screen = "CEO";
   render();
 };
 
-window.answerCeoQuiz = function(idx){
-  const q = ceoQuestions[ceoIdx];
-  const fb = document.getElementById("ceo-feedback");
+window.startCeoLevel = function(lvl){
   const ch = activeChild();
-  if(idx === q.correct){
-    SFX.good();
-    ch.coins += 25;
-    ch.mypet.happiness = Math.min(100, (ch.mypet.happiness || 0) + 4);
-    saveMem();
-    syncPetCornerWidget();
-    triggerPetCelebrate("+25 🪙");
-    if(fb) fb.innerHTML = `<span style="color:var(--green)">🎉 Correct! +25 Coins earned for MyPet!</span>`;
-    setTimeout(()=>{
-      ceoIdx++;
-      if(ceoIdx >= ceoQuestions.length){
-        showToast("🎉 Mini-CEO Money Quiz completed! Fantastic job!", "ok");
-        window.goTo('HOME');
-      } else {
-        render();
-      }
-    }, 1200);
-  } else {
-    SFX.bad();
-    if(fb) fb.innerHTML = `<span style="color:var(--red)">Not quite! ${esc(q.hint || 'Try again!')}</span>`;
-  }
+  if(!ch) return;
+  const safeLvl = Math.max(1, Math.floor(Number(lvl) || 1));
+  currentCeoLevel = safeLvl;
+  ceoPage = Math.floor((safeLvl - 1) / LEVELS_PER_PAGE);
+  playMode = "CEO";
+  playTopicFilter = null;
+  playQuestions = Array.from({length:5}, () => generateAdaptiveCeoQuestion(ch, safeLvl));
+  playIdx=0; playCorrect=0; playStreak=0; currentAns=""; playWorkingOpen=false;
+  startPlayTimer(150);
+  window.goTo('PLAY');
 };
 
 window.buyStoreItem = function(itemId, price){
@@ -3166,8 +3931,8 @@ window.buyStoreItem = function(itemId, price){
   ch.inventory[itemId] = (ch.inventory[itemId] || 0) + 1;
   saveMem();
   SFX.buy();
-  triggerPetCelebrate("New Item! 🛍️");
-  showToast("🛒 Item purchased and added to your inventory!", "ok");
+  triggerPetCelebrate("New Item!");
+  showToast("Item purchased and added to your inventory!", "ok");
   render();
 };
 
@@ -3182,18 +3947,18 @@ window.useInventoryItem = function(itemId){
     if(shopItem.stat==="hunger"){
       ch.mypet.hunger = Math.min(100, ch.mypet.hunger + shopItem.val);
       SFX.good();
-      triggerPetCelebrate(`Yum! ${shopItem.ico}`);
-      showToast(`🍖 Fed ${shopItem.name} to ${ch.mypet.name}! Hunger restored.`, "ok");
+      triggerPetCelebrate("Yum!");
+      showToast(`Fed ${shopItem.name} to ${ch.mypet.name}! Hunger restored.`, "ok");
     } else if(shopItem.stat==="health"){
       ch.mypet.health = Math.min(100, ch.mypet.health + shopItem.val);
       SFX.good();
-      triggerPetCelebrate(`Healed! 💖`);
-      showToast(`🧪 Gave ${shopItem.name} to ${ch.mypet.name}! Health restored.`, "ok");
+      triggerPetCelebrate("Healed!");
+      showToast(`Gave ${shopItem.name} to ${ch.mypet.name}! Health restored.`, "ok");
     } else if(shopItem.stat==="happiness"){
       ch.mypet.happiness = Math.min(100, ch.mypet.happiness + shopItem.val);
       SFX.good();
-      triggerPetCelebrate(`Fun! ${shopItem.ico}`);
-      showToast(`🎾 Played with ${ch.mypet.name} using ${shopItem.name}!`, "ok");
+      triggerPetCelebrate("Fun!");
+      showToast(`Played with ${ch.mypet.name} using ${shopItem.name}!`, "ok");
     }
   }
   saveMem();
@@ -3214,11 +3979,11 @@ window.equipWearableItem = function(itemId, statKey){
     ch.equippedPetGear[slot] = itemId;
     if(slot === "clothes") ch.equippedPetGear.dress = null;
     SFX.petChirp();
-    triggerPetCelebrate("Looking Cool! ✨");
+    triggerPetCelebrate("Looking Cool!");
     if(itemId === "hat_rocket"){
       equippedRocket = true;
     } else {
-      showToast(`✨ Equipped item on ${ch.mypet.name}!`, "ok");
+      showToast(`Equipped item on ${ch.mypet.name}!`, "ok");
     }
   }
   saveMem();
@@ -3244,10 +4009,12 @@ window.startPetQuiz = function(){
 window.startLevel = function(lvl){
   const ch = activeChild();
   if(!ch) return;
-  currentQuestLevel = lvl;
+  const safeLvl = Math.max(1, Math.floor(Number(lvl) || 1));
+  currentQuestLevel = safeLvl;
+  questPage = Math.floor((safeLvl - 1) / LEVELS_PER_PAGE);
   playMode = "QUEST";
   playTopicFilter = null;
-  playQuestions = Array.from({length:5},()=>generateAdaptiveQuestion(ch, lvl));
+  playQuestions = Array.from({length:5},()=>generateAdaptiveQuestion(ch, safeLvl));
   playIdx=0; playCorrect=0; playStreak=0; currentAns=""; playWorkingOpen=false;
   startPlayTimer(120);
   window.goTo('PLAY');
@@ -3269,10 +4036,10 @@ window.startDiagnostic = function(){
   if(!ch) return;
   playMode = "DIAG";
   playTopicFilter = null;
-  const diagTopics = ["Addition","Subtraction","Multiplication","Division","Fractions","Percentages"];
-  playQuestions = diagTopics.map(t=>generateAdaptiveQuestion(ch, 2, t));
+  playDiagItems = [];
+  playQuestions = ALL_TOPICS.map(tp=>generateAdaptiveQuestion(ch, 2, tp));
   playIdx=0; playCorrect=0; playStreak=0; currentAns=""; playWorkingOpen=false;
-  startPlayTimer(150);
+  startPlayTimer(180);
   window.goTo('PLAY');
 };
 
@@ -3339,6 +4106,17 @@ window.submitAnswer = function(){
   if(!ch.topicStats[q.topic]) ch.topicStats[q.topic] = {correct:0, attempted:0};
   ch.topicStats[q.topic].attempted++;
   ch.totalAttempted = (ch.totalAttempted || 0) + 1;
+  if(playMode === "DIAG"){
+    if(!ch.diagTopicStats) ch.diagTopicStats = {};
+    if(!ch.diagTopicStats[q.topic]) ch.diagTopicStats[q.topic] = {correct:0, attempted:0};
+    ch.diagTopicStats[q.topic].attempted++;
+    playDiagItems.push({ topic: q.topic, correct });
+  }
+  if(playMode === "CEO" && q.ceoTopic){
+    if(!ch.ceoTopicStats) ch.ceoTopicStats = {};
+    if(!ch.ceoTopicStats[q.ceoTopic]) ch.ceoTopicStats[q.ceoTopic] = {correct:0, attempted:0};
+    ch.ceoTopicStats[q.ceoTopic].attempted++;
+  }
 
   if(playMode === "ROCKET" && playTimerInterval){
     clearInterval(playTimerInterval);
@@ -3369,21 +4147,27 @@ window.submitAnswer = function(){
     SFX.good(++playStreak);
     playCorrect++;
     ch.topicStats[q.topic].correct++;
+    if(playMode === "DIAG" && ch.diagTopicStats && ch.diagTopicStats[q.topic]){
+      ch.diagTopicStats[q.topic].correct++;
+    }
+    if(playMode === "CEO" && q.ceoTopic && ch.ceoTopicStats && ch.ceoTopicStats[q.ceoTopic]){
+      ch.ceoTopicStats[q.ceoTopic].correct++;
+    }
     ch.totalCorrect = (ch.totalCorrect || 0) + 1;
     ch.coins+=10;
     ch.xp+=15;
     ch.mypet.happiness = Math.min(100, ch.mypet.happiness + 5);
     syncPetCornerWidget();
-    triggerPetCelebrate("Yay! +5 ⭐");
+    triggerPetCelebrate("Yay! +5");
     if(disp)disp.className="disp right";
-    if(fb)fb.innerHTML=`<span class="feedback ok">${playMode==="ROCKET" ? "🚀 Blast off! +10 Coins" : "Correct! 🎉 +10 Coins"}</span>`;
+    if(fb)fb.innerHTML=`<span class="feedback ok">${esc(playMode==="ROCKET" ? t("rocketCorrectMsg") : t("correctPlayMsg"))}</span>`;
     playNextTimeout = setTimeout(advance, (playMode === "BLITZ" || playMode === "ROCKET") ? 450 : 900);
   } else {
     SFX.bad();
     playStreak=0;
     if(playMode === "ROCKET"){
       if(disp)disp.className="disp wrong";
-      if(fb)fb.innerHTML=`<span class="feedback bad">Not quite! Answer was ${q.ans}</span>`;
+      if(fb)fb.innerHTML=`<span class="feedback bad">${esc(t("rocketWrongMsg",{ans:q.ans}))}</span>`;
       playNextTimeout = setTimeout(advance, 850);
     } else {
       playWorkingOpen=true;
@@ -3391,7 +4175,7 @@ window.submitAnswer = function(){
       const dispAfter=document.getElementById("ans-disp");
       const fbAfter=document.getElementById("feedback-line");
       if(dispAfter)dispAfter.className="disp wrong";
-      if(fbAfter)fbAfter.innerHTML=`<span class="feedback bad">Not quite! Check explanation below.</span>`;
+      if(fbAfter)fbAfter.innerHTML=`<span class="feedback bad">${esc(t("wrongPlayMsg"))}</span>`;
       playNextTimeout = setTimeout(advance, playMode === "BLITZ" ? 1300 : 2200);
     }
   }
@@ -3418,15 +4202,58 @@ function endPlay(){
   if(playMode === "QUEST"){
     ch.stageStars[currentQuestLevel] = Math.max(ch.stageStars[currentQuestLevel] || 0, lastEarnedStars);
   }
+  if(playMode === "CEO"){
+    if(!ch.ceoStageStars) ch.ceoStageStars = {};
+    ch.ceoStageStars[currentCeoLevel] = Math.max(ch.ceoStageStars[currentCeoLevel] || 0, lastEarnedStars);
+  }
   if(playMode === "BLITZ" && playCorrect > (ch.bestBlitz || 0)){
     ch.bestBlitz = playCorrect;
   }
   if(playMode === "ROCKET"){
     ch.nextRocketAt = Date.now() + ROCKET_INTERVAL_MS;
   }
+  if(playMode === "DIAG"){
+    // Record any remaining unanswered questions if timer expired early
+    if(!ch.topicStats) ch.topicStats = {};
+    if(!ch.diagTopicStats) ch.diagTopicStats = {};
+    for(let i = playDiagItems.length; i < playQuestions.length; i++){
+      const uq = playQuestions[i];
+      if(!uq) continue;
+      if(!ch.topicStats[uq.topic]) ch.topicStats[uq.topic] = {correct:0, attempted:0};
+      if(!ch.diagTopicStats[uq.topic]) ch.diagTopicStats[uq.topic] = {correct:0, attempted:0};
+      ch.topicStats[uq.topic].attempted++;
+      ch.diagTopicStats[uq.topic].attempted++;
+      ch.totalAttempted = (ch.totalAttempted || 0) + 1;
+      playDiagItems.push({ topic: uq.topic, correct: false });
+    }
+    const total = playQuestions.length || 1;
+    const pct = Math.round((playCorrect / total) * 100);
+    if(!ch.diagSummary || typeof ch.diagSummary !== "object"){
+      ch.diagSummary = { totalRuns: 0, totalCorrect: 0, totalQuestions: 0, bestPct: 0 };
+    }
+    ch.diagSummary.totalRuns = (ch.diagSummary.totalRuns || 0) + 1;
+    ch.diagSummary.totalCorrect = (ch.diagSummary.totalCorrect || 0) + playCorrect;
+    ch.diagSummary.totalQuestions = (ch.diagSummary.totalQuestions || 0) + total;
+    ch.diagSummary.bestPct = Math.max(ch.diagSummary.bestPct || 0, pct);
+    const runRecord = {
+      runNumber: ch.diagSummary.totalRuns,
+      pct,
+      correct: playCorrect,
+      total,
+      date: todayStr(),
+      timestamp: Date.now()
+    };
+    ch.lastDiagnostic = {
+      ...runRecord,
+      items: playDiagItems.slice()
+    };
+    if(!Array.isArray(ch.diagRuns)) ch.diagRuns = [];
+    ch.diagRuns.unshift(runRecord);
+    if(ch.diagRuns.length > 25) ch.diagRuns = ch.diagRuns.slice(0, 25);
+  }
   saveMem();
   SFX.fanfare();
-  triggerPetCelebrate(playMode === "ROCKET" ? "Space Hero! 🚀" : "Finished! 🏆");
+  triggerPetCelebrate(playMode === "ROCKET" ? "Space Hero!" : playMode === "DIAG" ? `Score: ${Math.round((playCorrect / (playQuestions.length || 1)) * 100)}%!` : "Finished!");
   window.goTo('RESULT');
 }
 
@@ -3445,7 +4272,7 @@ window.submitStudentLogin = function(){
   const pin = (document.getElementById("login-pin")?.value || "").trim();
   const errEl = document.getElementById("login-err");
   if(!u || !pin){
-    if(errEl) errEl.textContent = "Please enter both your username and PIN.";
+    if(errEl) errEl.textContent = t("errEnterUserPin");
     return;
   }
   const found = MEM.profiles.find(p =>
@@ -3454,17 +4281,18 @@ window.submitStudentLogin = function(){
   );
   if(!found){
     SFX.bad();
-    if(errEl) errEl.textContent = "Username or PIN not recognised. Ask a parent if you forgot!";
+    if(errEl) errEl.textContent = t("errInvalidLogin");
     return;
   }
   MEM.loggedInId = found.id;
   MEM.activeId = found.id;
+  document.documentElement.lang = currentLang();
   SFX.setMuted(!found.sound);
   SFX.good(2);
   saveMem();
   syncPetCornerWidget(true);
   screen = "HOME";
-  showToast(`Welcome back, ${found.name}! ⚡`, "ok");
+  showToast(t("welcomeBack",{name:found.name}), "ok");
   render();
 };
 
@@ -3474,31 +4302,32 @@ window.submitStudentRegister = function(){
   const pin = (document.getElementById("reg-pin")?.value || "").trim();
   const errEl = document.getElementById("login-err");
   if(!name || !username || pin.length < 4){
-    if(errEl) errEl.textContent = "Enter a name, username, and a 4-digit PIN.";
+    if(errEl) errEl.textContent = t("errRegFields");
     return;
   }
   if(MEM.profiles.some(p => (p.username || "").toLowerCase() === username)){
-    if(errEl) errEl.textContent = "That username is already taken. Try another!";
+    if(errEl) errEl.textContent = t("errUserTaken");
     return;
   }
   const p = normalizeProfile({
     id:"p_"+Date.now()+"_"+ri(100,999),
-    username, pin, name, coins:100, xp:0, sound:true,
+    username, pin, name, coins:100, xp:0, sound:true, lang:MEM.lang || "en",
     bestBlitz:0, totalCorrect:0, totalAttempted:0, dayStreak:1, lastDay:todayStr(),
-    stageStars:{}, topicStats:{},
+    stageStars:{}, ceoStageStars:{}, topicStats:{}, ceoTopicStats:{},
     inventory:{food_apple:3, med_potion:1},
     equippedPetGear:{hat:null, headphones:null, clothes:null, shoes:null},
-    mypet:{name:"Sparky", type:"🐶", hunger:85, health:100, happiness:90},
+    mypet:{name:"Sparky", type:"puppy", hunger:85, health:100, happiness:90},
     maxUnlockedLevel: 100, totalLevelsDisplayed: 100
   });
   MEM.profiles.push(p);
   MEM.loggedInId = p.id;
   MEM.activeId = p.id;
+  document.documentElement.lang = currentLang();
   SFX.fanfare();
   saveMem();
   syncPetCornerWidget(true);
   screen = "HOME";
-  showToast(`Account created! Welcome, ${name}! 🎉`, "ok");
+  showToast(t("accountCreated",{name}), "ok");
   render();
 };
 
@@ -3506,7 +4335,7 @@ window.signInWithGoogle = async function(){
   try{
     const provider = new GoogleAuthProvider();
     await signInWithPopup(auth, provider);
-    showToast("Signed in with Google! Cloud sync active.", "ok");
+    showToast(t("syncedGoogle"), "ok");
   }catch(e){
     showToast("Google sign-in was cancelled or unavailable.", "warn");
   }
@@ -3522,7 +4351,7 @@ window.logoutUser = async function(){
   currentUser = null;
   screen = "LOGIN";
   lastCornerPetSig = "";
-  showToast("Signed out safely.", "ok");
+  showToast(t("signedOut"), "ok");
   render();
   if(hadFirebaseUser){
     try{ await signOut(auth); }catch(e){}
@@ -3533,20 +4362,23 @@ window.openAccountModal = function(){
   const ch=activeChild();
   if(!ch) return;
   const accPct = ch.totalAttempted > 0 ? Math.round((ch.totalCorrect / ch.totalAttempted) * 100) : 100;
+  const lo = currentLangObj();
   const modal=document.createElement("div");
   modal.className="modal-bg";
+  modal.onclick = (e)=>{ if(e.target === modal) modal.remove(); };
   modal.innerHTML=`
     <div class="modal-card">
-      <h2>👤 My Account</h2>
-      <p class="sub" style="margin-bottom:12px">Signed in as <b>${esc(ch.name)}</b> (@${esc(ch.username)})</p>
+      <h2 class="ico-inline" style="justify-content:center">${uiIcon("user", 22)} ${esc(t("myAccount"))}</h2>
+      <p class="sub" style="margin-bottom:12px">${esc(t("signedInAs"))} <b>${esc(ch.name)}</b> (@${esc(ch.username)})</p>
       <div class="stat-row" style="margin:12px 0">
-        <div class="stat-box"><div class="v">${fmt(ch.coins)}</div><div class="k">Coins</div></div>
-        <div class="stat-box"><div class="v">${accPct}%</div><div class="k">Accuracy</div></div>
+        <div class="stat-box"><div class="v">${fmt(ch.coins)}</div><div class="k">${esc(t("coins"))}</div></div>
+        <div class="stat-box"><div class="v">${accPct}%</div><div class="k">${esc(t("accuracy"))}</div></div>
       </div>
       <div style="display:grid;gap:10px;margin-top:14px">
-        ${!currentUser ? `<button class="btn-pill btn-auth" style="width:100%;justify-content:center" onclick="this.closest('.modal-bg').remove();window.signInWithGoogle()">🌐 Backup with Google</button>` : `<div class="age-chip" style="color:var(--green)">☁️ Synced with Google</div>`}
-        <button class="btn-pill" style="width:100%;justify-content:center;background:linear-gradient(135deg,#ef4444,#dc2626)" onclick="window.logoutUser()">🚪 Log Out</button>
-        <button class="btn-pill" style="width:100%;height:40px;justify-content:center;background:transparent" onclick="this.closest('.modal-bg').remove()">Close</button>
+        <button class="btn-pill btn-lang" style="width:100%;justify-content:center" onclick="this.closest('.modal-bg').remove();window.openLanguageModal()">${uiIcon("globe", 16)} ${esc(t("language"))}: ${renderFlagSvg(lo.code, 18)} ${esc(lo.native)}</button>
+        ${!currentUser ? `<button class="btn-pill btn-auth" style="width:100%;justify-content:center" onclick="this.closest('.modal-bg').remove();window.signInWithGoogle()">${uiIcon("cloud", 16)} ${esc(t("backupGoogle"))}</button>` : `<div class="age-chip ico-inline" style="color:var(--green);justify-content:center">${uiIcon("cloud", 15)} ${esc(t("syncedGoogle"))}</div>`}
+        <button class="btn-pill" style="width:100%;justify-content:center;background:linear-gradient(135deg,#ef4444,#dc2626)" onclick="window.logoutUser()">${uiIcon("logout", 16)} ${esc(t("logOut"))}</button>
+        <button class="btn-pill" style="width:100%;height:40px;justify-content:center;background:transparent" onclick="this.closest('.modal-bg').remove()">${esc(t("close"))}</button>
       </div>
     </div>
   `;
@@ -3556,15 +4388,16 @@ window.openAccountModal = function(){
 window.openParentModal = function(){
   const modal=document.createElement("div");
   modal.className="modal-bg";
+  modal.onclick = (e)=>{ if(e.target === modal) modal.remove(); };
   modal.innerHTML=`
     <div class="modal-card">
-      <h2>🔒 Parent Dashboard</h2>
-      <p class="sub" style="margin-bottom:10px">Enter Parent Password</p>
-      <input id="parent-pwd" type="password" placeholder="Password" class="modal-input"/>
+      <h2 class="ico-inline" style="justify-content:center">${uiIcon("lock", 22)} ${esc(t("parentDashboard"))}</h2>
+      <p class="sub" style="margin-bottom:10px">${esc(t("enterParentPass"))}</p>
+      <input id="parent-pwd" type="password" placeholder="${esc(t("passwordPh"))}" class="modal-input"/>
       <div id="parent-err" class="pin-err"></div>
       <div style="display:grid;gap:8px;margin-top:10px">
-        <button class="big-go" style="height:46px;font-size:18px;margin:0" onclick="window.handleParentLogin()">Open Portal</button>
-        <button class="btn-pill" style="width:100%;height:40px;justify-content:center;background:transparent" onclick="this.closest('.modal-bg').remove()">Close</button>
+        <button class="big-go" style="height:46px;font-size:18px;margin:0" onclick="window.handleParentLogin()">${esc(t("openPortal"))}</button>
+        <button class="btn-pill" style="width:100%;height:40px;justify-content:center;background:transparent" onclick="this.closest('.modal-bg').remove()">${esc(t("close"))}</button>
       </div>
     </div>
   `;
@@ -3577,17 +4410,18 @@ window.handleParentLogin = function(){
     document.querySelector(".modal-bg").remove();
     window.openParentOverviewModal();
   } else {
-    document.getElementById("parent-err").textContent="Incorrect parent password!";
+    document.getElementById("parent-err").textContent=t("wrongParentPass");
   }
 };
 
 window.openParentOverviewModal = function(){
   const modal=document.createElement("div");
   modal.className="modal-bg";
+  modal.onclick = (e)=>{ if(e.target === modal) modal.remove(); };
   modal.innerHTML=`
     <div class="modal-card" style="max-width:500px;text-align:left">
-      <h2 style="text-align:center">👨‍👩‍👧‍👦 Parent Portal</h2>
-      <p class="sub" style="text-align:center;margin-bottom:14px">Progress overview for all student accounts</p>
+      <h2 class="ico-inline" style="justify-content:center">${uiIcon("user", 22)} ${esc(t("parentPortal"))}</h2>
+      <p class="sub" style="text-align:center;margin-bottom:14px">${esc(t("parentPortalSub"))}</p>
       <div style="display:grid;gap:10px;max-height:52vh;overflow-y:auto">
         ${MEM.profiles.map(p=>`
           <div style="background:rgba(0,0,0,.3);border-radius:14px;padding:12px">
@@ -3595,14 +4429,17 @@ window.openParentOverviewModal = function(){
               <span>${esc(p.name)} <span style="color:var(--cyan);font-size:13px">(@${esc(p.username)})</span></span>
               <span style="color:var(--accent);font-size:13px">PIN: ${esc(p.pin || '1234')}</span>
             </div>
-            <div style="font-size:13px;color:#cbd5e1;margin-top:5px">
-              🪙 ${fmt(p.coins)} Coins • ⚡ ${fmt(p.xp)} XP • 🔥 Blitz: ${p.bestBlitz || 0} • 🐾 ${esc(p.mypet?.name || 'Sparky')} (💖${p.mypet?.health ?? 100}%)
+            <div style="display:flex;flex-wrap:wrap;gap:8px 12px;font-size:13px;color:#cbd5e1;margin-top:6px">
+              <span class="ico-inline">${uiIcon("coin", 13)} ${fmt(p.coins)} ${esc(t("coins"))}</span>
+              <span class="ico-inline">${uiIcon("bolt", 13)} ${fmt(p.xp)} XP</span>
+              <span class="ico-inline">${uiIcon("flame", 13)} Blitz: ${p.bestBlitz || 0}</span>
+              <span class="ico-inline">${uiIcon("pet", 13)} ${esc(p.mypet?.name || 'Sparky')} (${uiIcon("heart", 12)} ${p.mypet?.health ?? 100}%)</span>
             </div>
           </div>
         `).join('')}
       </div>
       <div style="display:grid;gap:8px;margin-top:14px">
-        <button class="btn-pill" style="width:100%;height:42px;justify-content:center;background:var(--cyan);color:#09203f" onclick="this.closest('.modal-bg').remove()">Done</button>
+        <button class="btn-pill" style="width:100%;height:42px;justify-content:center;background:var(--cyan);color:#09203f" onclick="this.closest('.modal-bg').remove()">${esc(t("done"))}</button>
       </div>
     </div>
   `;
@@ -3643,7 +4480,7 @@ setInterval(()=>{
   const rem = ch.nextRocketAt - now;
   const cdEl = document.getElementById("rocket-countdown-val");
   if(cdEl) cdEl.textContent = formatCountdownMs(rem);
-  if(rem <= 0 && screen !== "PLAY" && screen !== "CEO_QUIZ" && screen !== "LOGIN" && !document.querySelector(".modal-bg")){
+  if(rem <= 0 && screen !== "PLAY" && screen !== "CEO" && screen !== "LOGIN" && !document.querySelector(".modal-bg")){
     window.startRocketChallenge(true);
   }
 }, 1000);
