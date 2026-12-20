@@ -1,15 +1,23 @@
 // RockBot Maths — Illustrated Pictures & Crisp Vector Artwork Library (Zero Emojis)
 
+const imgUrl = (file) => {
+  try {
+    return new URL(`./src/assets/images/${file}`, import.meta.url).href;
+  } catch {
+    return `./src/assets/images/${file}`;
+  }
+};
+
 export const MODE_IMAGES = {
-  quest: "/src/assets/images/mode_maths_quest_1797780868537.jpg",
-  blitz: "/src/assets/images/mode_speed_blitz_1797780867464.jpg",
-  diag: "/src/assets/images/mode_brain_check_1797780866359.jpg",
-  tips: "/src/assets/images/mode_maths_tips_1797784901123.jpg",
-  ceo: "/src/assets/images/mode_mini_ceo_1797784904740.jpg",
-  sandbox: "/src/assets/images/mode_sandbox_tables_1797780867479.jpg",
-  pet: "/src/assets/images/mode_pet_sanctuary_1797780868259.jpg",
-  robot: "/src/assets/images/mode_robot_workshop_1797780868110.jpg",
-  shop: "/src/assets/images/mode_pet_store_1797784902605.jpg"
+  quest: imgUrl("mode_maths_quest_1797780868537.jpg"),
+  blitz: imgUrl("mode_speed_blitz_1797780867464.jpg"),
+  diag: imgUrl("mode_brain_check_1797780866359.jpg"),
+  tips: imgUrl("mode_maths_tips_1797784901123.jpg"),
+  ceo: imgUrl("mode_mini_ceo_1797784904740.jpg"),
+  sandbox: imgUrl("mode_sandbox_tables_1797780867479.jpg"),
+  pet: imgUrl("mode_pet_sanctuary_1797780868259.jpg"),
+  robot: imgUrl("mode_robot_workshop_1797780868110.jpg"),
+  shop: imgUrl("mode_pet_store_1797784902605.jpg")
 };
 
 /* ================= CRISP VECTOR COUNTRY FLAGS ================= */
