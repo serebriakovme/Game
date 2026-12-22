@@ -13,21 +13,46 @@ export const PET_SHOP_ITEMS = [
   { id: "food_bread", cat: "food", group: "everyday", name: "Whole Grain Bread", price: 8, val: 28, stat: "hunger", type: "consumable", taxable: false },
   { id: "food_milk", cat: "food", group: "everyday", name: "Fresh Milk", price: 9, val: 26, stat: "hunger", type: "consumable", taxable: false },
   { id: "food_eggs", cat: "food", group: "everyday", name: "Farm Eggs", price: 10, val: 32, stat: "hunger", type: "consumable", taxable: false },
+  { id: "food_cheese", cat: "food", group: "everyday", name: "Cheddar Cheese", price: 12, val: 34, stat: "hunger", type: "consumable", taxable: false },
+  { id: "food_rice", cat: "food", group: "everyday", name: "Steamed Rice", price: 8, val: 28, stat: "hunger", type: "consumable", taxable: false },
+  { id: "food_potato", cat: "food", group: "everyday", name: "Baked Potato", price: 7, val: 24, stat: "hunger", type: "consumable", taxable: false },
+  { id: "food_tuna", cat: "food", group: "everyday", name: "Tuna Tin", price: 11, val: 36, stat: "hunger", type: "consumable", taxable: false },
+  { id: "food_bagel", cat: "food", group: "everyday", name: "Sesame Bagel", price: 7, val: 24, stat: "hunger", type: "consumable", taxable: false },
   { id: "food_banana", cat: "food", group: "rainbow", name: "Sweet Banana", price: 5, val: 18, stat: "hunger", type: "consumable", taxable: false },
   { id: "food_carrot", cat: "food", group: "rainbow", name: "Orange Carrots", price: 6, val: 20, stat: "hunger", type: "consumable", taxable: false },
   { id: "food_broccoli", cat: "food", group: "rainbow", name: "Green Broccoli", price: 8, val: 25, stat: "hunger", type: "consumable", taxable: false },
   { id: "food_strawberry", cat: "food", group: "rainbow", name: "Red Strawberries", price: 9, val: 26, stat: "hunger", type: "consumable", taxable: false },
   { id: "food_blueberry", cat: "food", group: "rainbow", name: "Purple Blueberries", price: 11, val: 30, stat: "hunger", type: "consumable", taxable: false },
-  { id: "food_cheese", cat: "food", group: "everyday", name: "Cheddar Cheese", price: 12, val: 34, stat: "hunger", type: "consumable", taxable: false },
+  { id: "food_watermelon", cat: "food", group: "rainbow", name: "Watermelon Slice", price: 8, val: 24, stat: "hunger", type: "consumable", taxable: false },
+  { id: "food_cherries", cat: "food", group: "rainbow", name: "Sweet Cherries", price: 9, val: 24, stat: "hunger", type: "consumable", taxable: false },
+  { id: "food_orange", cat: "food", group: "rainbow", name: "Juicy Orange", price: 6, val: 20, stat: "hunger", type: "consumable", taxable: false },
+  { id: "food_peach", cat: "food", group: "rainbow", name: "Sweet Peach", price: 7, val: 22, stat: "hunger", type: "consumable", taxable: false },
+  { id: "food_kiwi", cat: "food", group: "rainbow", name: "Green Kiwi", price: 7, val: 22, stat: "hunger", type: "consumable", taxable: false },
+  { id: "food_grapes", cat: "food", group: "rainbow", name: "Green Grapes", price: 8, val: 24, stat: "hunger", type: "consumable", taxable: false },
+  { id: "food_avocado", cat: "food", group: "rainbow", name: "Fresh Avocado", price: 11, val: 32, stat: "hunger", type: "consumable", taxable: false },
+  { id: "food_cucumber", cat: "food", group: "rainbow", name: "Crisp Cucumber", price: 6, val: 18, stat: "hunger", type: "consumable", taxable: false },
+  { id: "food_pear", cat: "food", group: "rainbow", name: "Sweet Pear", price: 7, val: 22, stat: "hunger", type: "consumable", taxable: false },
+  { id: "food_plum", cat: "food", group: "rainbow", name: "Purple Plum", price: 7, val: 22, stat: "hunger", type: "consumable", taxable: false },
 
-  // Treats & Sometimes Foods (+20% VAT)
+  // Treats & Sometimes Foods (+20% VAT — multiples of 5c for clean integer VAT)
+  { id: "food_lollipop", cat: "treats", group: "treat", name: "Heart Lollipop", price: 5, val: 16, stat: "happiness", type: "consumable", taxable: true },
   { id: "food_donut", cat: "treats", group: "treat", name: "Glazed Donut", price: 10, val: 24, stat: "happiness", type: "consumable", taxable: true },
-  { id: "food_chocolate", cat: "treats", group: "treat", name: "Chocolate Bar", price: 10, val: 22, stat: "happiness", type: "consumable", taxable: true },
+  { id: "food_chocolate", cat: "treats", group: "treat", name: "Choc Brownies", price: 10, val: 24, stat: "happiness", type: "consumable", taxable: true },
+  { id: "food_croissant", cat: "treats", group: "treat", name: "Butter Croissant", price: 10, val: 28, stat: "hunger", type: "consumable", taxable: true },
+  { id: "food_popcorn", cat: "treats", group: "treat", name: "Sweet Popcorn", price: 10, val: 24, stat: "happiness", type: "consumable", taxable: true },
+  { id: "food_fries", cat: "treats", group: "sometimes", name: "Crispy Fries", price: 10, val: 30, stat: "hunger", type: "consumable", taxable: true },
+  { id: "food_biscuit", cat: "treats", group: "treat", name: "Cream Biscuit", price: 10, val: 22, stat: "happiness", type: "consumable", taxable: true },
+  { id: "food_orangejuice", cat: "treats", group: "treat", name: "Orange Juice", price: 10, val: 26, stat: "happiness", type: "consumable", taxable: true },
+  { id: "food_applejuice", cat: "treats", group: "treat", name: "Apple Juice", price: 10, val: 26, stat: "happiness", type: "consumable", taxable: true },
   { id: "food_cookies", cat: "treats", group: "treat", name: "Choc Chip Cookies", price: 15, val: 30, stat: "happiness", type: "consumable", taxable: true },
   { id: "food_icecream", cat: "treats", group: "treat", name: "Ice Cream Cone", price: 15, val: 32, stat: "happiness", type: "consumable", taxable: true },
+  { id: "food_waffles", cat: "treats", group: "treat", name: "Syrup Waffles", price: 15, val: 36, stat: "hunger", type: "consumable", taxable: true },
+  { id: "food_hotdog", cat: "treats", group: "sometimes", name: "Classic Hot Dog", price: 15, val: 38, stat: "hunger", type: "consumable", taxable: true },
   { id: "food_smoothie", cat: "treats", group: "treat", name: "Berry Smoothie", price: 20, val: 42, stat: "hunger", type: "consumable", taxable: true },
   { id: "food_burger", cat: "treats", group: "sometimes", name: "Gourmet Burger", price: 20, val: 50, stat: "hunger", type: "consumable", taxable: true },
   { id: "food_pizza", cat: "treats", group: "sometimes", name: "Cheese Pizza", price: 25, val: 60, stat: "hunger", type: "consumable", taxable: true },
+  { id: "food_choccake", cat: "treats", group: "treat", name: "Chocolate Cake", price: 25, val: 55, stat: "happiness", type: "consumable", taxable: true },
+  { id: "food_sushi", cat: "treats", group: "sometimes", name: "Sushi Platter", price: 30, val: 65, stat: "hunger", type: "consumable", taxable: true },
 
   // Health & First Aid (Essential Health = 0% VAT)
   { id: "med_first_aid", cat: "medicine", group: "essential", name: "First Aid Kit", price: 10, val: 35, stat: "health", type: "consumable", taxable: false },
@@ -48,77 +73,86 @@ export const PET_SHOP_ITEMS = [
 ];
 
 /* ================= MINI-CEO BUSINESS CATALOGS ================= */
-// 1. Fresh Market & Raw Kitchen Ingredients (0% VAT Essentials)
+// 1. Fresh Market & Raw Kitchen Ingredients (0% VAT Essentials — Everyday + Eat the Rainbow)
 export const MARKET_GOODS = [
   { id: "ing_bread", iconId: "food_bread", name: "Bread Loaf", wholesale: 4, retail: 8, taxable: false, group: "Everyday" },
   { id: "ing_milk", iconId: "food_milk", name: "Fresh Milk", wholesale: 5, retail: 9, taxable: false, group: "Everyday" },
   { id: "ing_eggs", iconId: "food_eggs", name: "Farm Eggs", wholesale: 6, retail: 10, taxable: false, group: "Everyday" },
-  { id: "ing_apple", iconId: "food_apple", name: "Red Apples", wholesale: 4, retail: 7, taxable: false, group: "Rainbow" },
-  { id: "ing_carrot", iconId: "food_carrot", name: "Carrots", wholesale: 3, retail: 6, taxable: false, group: "Rainbow" },
-  { id: "ing_tomato", iconId: "food_tomato", name: "Tomatoes", wholesale: 3, retail: 6, taxable: false, group: "Rainbow" },
-  { id: "ing_broccoli", iconId: "food_broccoli", name: "Broccoli", wholesale: 4, retail: 8, taxable: false, group: "Rainbow" },
   { id: "ing_cheese", iconId: "food_cheese", name: "Cheddar Cheese", wholesale: 6, retail: 12, taxable: false, group: "Everyday" },
-  { id: "ing_strawberry", iconId: "food_strawberry", name: "Strawberries", wholesale: 5, retail: 9, taxable: false, group: "Rainbow" },
-  { id: "ing_banana", iconId: "food_banana", name: "Bananas", wholesale: 2, retail: 5, taxable: false, group: "Rainbow" },
   { id: "ing_pasta", iconId: "food_pasta", name: "Pasta Pack", wholesale: 4, retail: 9, taxable: false, group: "Everyday" },
-  { id: "ing_chicken", iconId: "food_chicken", name: "Chicken Fillet", wholesale: 7, retail: 14, taxable: false, group: "Everyday" },
-  { id: "ing_blueberry", iconId: "food_blueberry", name: "Blueberries", wholesale: 6, retail: 11, taxable: false, group: "Rainbow" }
+  { id: "ing_rice", iconId: "food_rice", name: "White Rice", wholesale: 4, retail: 8, taxable: false, group: "Everyday" },
+  { id: "ing_potato", iconId: "food_potato", name: "Farm Potatoes", wholesale: 3, retail: 7, taxable: false, group: "Everyday" },
+  { id: "ing_sweetpotato", iconId: "food_sweetpotato", name: "Sweet Potato", wholesale: 4, retail: 8, taxable: false, group: "Rainbow" },
+  { id: "ing_bagel", iconId: "food_bagel", name: "Sesame Bagel", wholesale: 3, retail: 7, taxable: false, group: "Everyday" },
+  { id: "ing_chicken", iconId: "food_chicken", name: "Roast Chicken", wholesale: 7, retail: 14, taxable: false, group: "Everyday" },
+  { id: "ing_steak", iconId: "food_steak", name: "Beef Steak", wholesale: 9, retail: 17, taxable: false, group: "Everyday" },
+  { id: "ing_tuna", iconId: "food_tuna", name: "Tuna Tin", wholesale: 6, retail: 11, taxable: false, group: "Everyday" },
+  { id: "ing_shrimp", iconId: "food_shrimp", name: "Fresh Shrimp", wholesale: 8, retail: 15, taxable: false, group: "Everyday" },
+  { id: "ing_apple", iconId: "food_apple", name: "Red Apples", wholesale: 4, retail: 7, taxable: false, group: "Rainbow" },
+  { id: "ing_watermelon", iconId: "food_watermelon", name: "Watermelon", wholesale: 4, retail: 8, taxable: false, group: "Rainbow" },
+  { id: "ing_pepper", iconId: "food_pepper", name: "Red Pepper", wholesale: 4, retail: 8, taxable: false, group: "Rainbow" },
+  { id: "ing_strawberry", iconId: "food_strawberry", name: "Strawberries", wholesale: 5, retail: 9, taxable: false, group: "Rainbow" },
+  { id: "ing_cherries", iconId: "food_cherries", name: "Sweet Cherries", wholesale: 5, retail: 9, taxable: false, group: "Rainbow" },
+  { id: "ing_tomato", iconId: "food_tomato", name: "Tomatoes", wholesale: 3, retail: 6, taxable: false, group: "Rainbow" },
+  { id: "ing_carrot", iconId: "food_carrot", name: "Carrots", wholesale: 3, retail: 6, taxable: false, group: "Rainbow" },
+  { id: "ing_orange", iconId: "food_orange", name: "Juicy Orange", wholesale: 3, retail: 6, taxable: false, group: "Rainbow" },
+  { id: "ing_peach", iconId: "food_peach", name: "Sweet Peach", wholesale: 4, retail: 7, taxable: false, group: "Rainbow" },
+  { id: "ing_lemon", iconId: "food_lemon", name: "Fresh Lemon", wholesale: 3, retail: 6, taxable: false, group: "Rainbow" },
+  { id: "ing_banana", iconId: "food_banana", name: "Bananas", wholesale: 2, retail: 5, taxable: false, group: "Rainbow" },
+  { id: "ing_broccoli", iconId: "food_broccoli", name: "Broccoli", wholesale: 4, retail: 8, taxable: false, group: "Rainbow" },
+  { id: "ing_kiwi", iconId: "food_kiwi", name: "Green Kiwi", wholesale: 4, retail: 7, taxable: false, group: "Rainbow" },
+  { id: "ing_grapes", iconId: "food_grapes", name: "Green Grapes", wholesale: 4, retail: 8, taxable: false, group: "Rainbow" },
+  { id: "ing_spinach", iconId: "food_spinach", name: "Baby Spinach", wholesale: 3, retail: 7, taxable: false, group: "Rainbow" },
+  { id: "ing_avocado", iconId: "food_avocado", name: "Fresh Avocado", wholesale: 6, retail: 11, taxable: false, group: "Rainbow" },
+  { id: "ing_cucumber", iconId: "food_cucumber", name: "Cucumber", wholesale: 3, retail: 6, taxable: false, group: "Rainbow" },
+  { id: "ing_pear", iconId: "food_pear", name: "Sweet Pear", wholesale: 4, retail: 7, taxable: false, group: "Rainbow" },
+  { id: "ing_blueberry", iconId: "food_blueberry", name: "Blueberries", wholesale: 6, retail: 11, taxable: false, group: "Rainbow" },
+  { id: "ing_plum", iconId: "food_plum", name: "Purple Plum", wholesale: 4, retail: 7, taxable: false, group: "Rainbow" },
+  { id: "ing_eggplant", iconId: "food_eggplant", name: "Eggplant", wholesale: 4, retail: 8, taxable: false, group: "Rainbow" }
 ];
 
 // 2. Treats & Retail Shop Goods (+20% VAT Non-Essentials, retail in multiples of 5c)
 export const RETAIL_GOODS = [
-  { id: "ret_chocolate", iconId: "food_chocolate", name: "Chocolate Bar", wholesale: 5, retail: 10, taxable: true, group: "Treat" },
+  { id: "ret_lollipop", iconId: "food_lollipop", name: "Heart Lollipop", wholesale: 2, retail: 5, taxable: true, group: "Treat" },
+  { id: "ret_chocolate", iconId: "food_chocolate", name: "Choc Brownies", wholesale: 5, retail: 10, taxable: true, group: "Treat" },
   { id: "ret_donut", iconId: "food_donut", name: "Glazed Donut", wholesale: 5, retail: 10, taxable: true, group: "Treat" },
+  { id: "ret_croissant", iconId: "food_croissant", name: "Butter Croissant", wholesale: 5, retail: 10, taxable: true, group: "Treat" },
+  { id: "ret_popcorn", iconId: "food_popcorn", name: "Sweet Popcorn", wholesale: 5, retail: 10, taxable: true, group: "Treat" },
+  { id: "ret_fries", iconId: "food_fries", name: "Crispy Fries", wholesale: 5, retail: 10, taxable: true, group: "Sometimes" },
+  { id: "ret_biscuit", iconId: "food_biscuit", name: "Cream Biscuit", wholesale: 5, retail: 10, taxable: true, group: "Treat" },
+  { id: "ret_orangejuice", iconId: "food_orangejuice", name: "Orange Juice", wholesale: 5, retail: 10, taxable: true, group: "Drink" },
+  { id: "ret_applejuice", iconId: "food_applejuice", name: "Apple Juice", wholesale: 5, retail: 10, taxable: true, group: "Drink" },
   { id: "ret_cookies", iconId: "food_cookies", name: "Cookie Box", wholesale: 8, retail: 15, taxable: true, group: "Treat" },
   { id: "ret_muffin", iconId: "food_muffin", name: "Berry Muffin", wholesale: 7, retail: 15, taxable: true, group: "Treat" },
   { id: "ret_icecream", iconId: "food_icecream", name: "Ice Cream Cone", wholesale: 8, retail: 15, taxable: true, group: "Treat" },
+  { id: "ret_waffles", iconId: "food_waffles", name: "Syrup Waffles", wholesale: 8, retail: 15, taxable: true, group: "Treat" },
+  { id: "ret_hotdog", iconId: "food_hotdog", name: "Classic Hot Dog", wholesale: 8, retail: 15, taxable: true, group: "Sometimes" },
+  { id: "ret_choccake", iconId: "food_choccake", name: "Chocolate Cake", wholesale: 13, retail: 25, taxable: true, group: "Treat" },
   { id: "ret_cake", iconId: "food_cake", name: "Party Cake", wholesale: 15, retail: 30, taxable: true, group: "Treat" },
   { id: "ret_toyball", iconId: "toy_ball", name: "Pet Laser Ball", wholesale: 8, retail: 15, taxable: true, group: "Toy" },
   { id: "ret_phones", iconId: "acc_phones", name: "Mini Headphones", wholesale: 22, retail: 40, taxable: true, group: "Accessory" }
 ];
 
-// 3. Restaurant Recipes (Cooked from 0% VAT Market Ingredients → Sold with +20% VAT!)
+// 3. Restaurant Recipes (18 Cooked Dishes from 0% VAT Market Ingredients → Sold with +20% VAT!)
 export const RESTAURANT_RECIPES = [
-  {
-    id: "dish_pizza", iconId: "food_pizza", name: "Cheese Pizza",
-    ingredients: { ing_bread: 1, ing_tomato: 1, ing_cheese: 1 },
-    retail: 25, taxable: true
-  },
-  {
-    id: "dish_burger", iconId: "food_burger", name: "Gourmet Burger",
-    ingredients: { ing_bread: 1, ing_chicken: 1, ing_cheese: 1 },
-    retail: 30, taxable: true
-  },
-  {
-    id: "dish_pasta", iconId: "food_pasta_bowl", name: "Tomato Pasta",
-    ingredients: { ing_pasta: 1, ing_tomato: 1, ing_cheese: 1 },
-    retail: 25, taxable: true
-  },
-  {
-    id: "dish_salad", iconId: "food_salad", name: "Rainbow Salad",
-    ingredients: { ing_broccoli: 1, ing_tomato: 1, ing_carrot: 1 },
-    retail: 20, taxable: true
-  },
-  {
-    id: "dish_pancakes", iconId: "food_pancakes", name: "Berry Pancakes",
-    ingredients: { ing_eggs: 1, ing_milk: 1, ing_blueberry: 1 },
-    retail: 30, taxable: true
-  },
-  {
-    id: "dish_smoothie", iconId: "food_smoothie", name: "Fruit Smoothie",
-    ingredients: { ing_milk: 1, ing_strawberry: 1, ing_banana: 1 },
-    retail: 20, taxable: true
-  },
-  {
-    id: "dish_omelet", iconId: "food_omelet", name: "Cheese Omelet",
-    ingredients: { ing_eggs: 1, ing_cheese: 1 },
-    retail: 20, taxable: true
-  },
-  {
-    id: "dish_cheesecake", iconId: "food_cheesecake", name: "Berry Cheesecake",
-    ingredients: { ing_cheese: 1, ing_milk: 1, ing_strawberry: 1 },
-    retail: 30, taxable: true
-  }
+  { id: "dish_pizza", iconId: "food_pizza", name: "Cheese Pizza", ingredients: { ing_bread: 1, ing_tomato: 1, ing_cheese: 1 }, retail: 25, taxable: true },
+  { id: "dish_burger", iconId: "food_burger", name: "Gourmet Burger", ingredients: { ing_bread: 1, ing_chicken: 1, ing_cheese: 1 }, retail: 30, taxable: true },
+  { id: "dish_pasta", iconId: "food_pasta_bowl", name: "Tomato Pasta", ingredients: { ing_pasta: 1, ing_tomato: 1, ing_cheese: 1 }, retail: 25, taxable: true },
+  { id: "dish_salad", iconId: "food_salad", name: "Rainbow Salad", ingredients: { ing_broccoli: 1, ing_tomato: 1, ing_cucumber: 1 }, retail: 20, taxable: true },
+  { id: "dish_pancakes", iconId: "food_pancakes", name: "Berry Pancakes", ingredients: { ing_eggs: 1, ing_milk: 1, ing_blueberry: 1 }, retail: 30, taxable: true },
+  { id: "dish_smoothie", iconId: "food_smoothie", name: "Fruit Smoothie", ingredients: { ing_milk: 1, ing_strawberry: 1, ing_banana: 1 }, retail: 20, taxable: true },
+  { id: "dish_omelet", iconId: "food_omelet", name: "Cheese Omelet", ingredients: { ing_eggs: 1, ing_cheese: 1 }, retail: 20, taxable: true },
+  { id: "dish_cheesecake", iconId: "food_cheesecake", name: "Berry Cheesecake", ingredients: { ing_cheese: 1, ing_milk: 1, ing_strawberry: 1 }, retail: 30, taxable: true },
+  { id: "dish_sushi", iconId: "food_sushi", name: "Sushi Platter", ingredients: { ing_rice: 1, ing_tuna: 1, ing_avocado: 1 }, retail: 35, taxable: true },
+  { id: "dish_tacos", iconId: "food_tacos", name: "Crispy Tacos", ingredients: { ing_steak: 1, ing_tomato: 1, ing_cheese: 1 }, retail: 35, taxable: true },
+  { id: "dish_burrito", iconId: "food_burrito", name: "Loaded Burrito", ingredients: { ing_chicken: 1, ing_rice: 1, ing_pepper: 1 }, retail: 30, taxable: true },
+  { id: "dish_sandwich", iconId: "food_sandwich", name: "Club Sandwich", ingredients: { ing_bread: 1, ing_cheese: 1, ing_tomato: 1 }, retail: 20, taxable: true },
+  { id: "dish_soup", iconId: "food_soup", name: "Garden Soup", ingredients: { ing_carrot: 1, ing_potato: 1, ing_spinach: 1 }, retail: 20, taxable: true },
+  { id: "dish_lasagna", iconId: "food_lasagna", name: "Cheesy Lasagna", ingredients: { ing_pasta: 1, ing_tomato: 1, ing_cheese: 1 }, retail: 30, taxable: true },
+  { id: "dish_ramen", iconId: "food_ramen", name: "Ramen Bowl", ingredients: { ing_pasta: 1, ing_eggs: 1, ing_chicken: 1 }, retail: 35, taxable: true },
+  { id: "dish_curry", iconId: "food_curry", name: "Chicken Curry", ingredients: { ing_chicken: 1, ing_rice: 1, ing_carrot: 1 }, retail: 30, taxable: true },
+  { id: "dish_frenchtoast", iconId: "food_frenchtoast", name: "Berry French Toast", ingredients: { ing_bread: 1, ing_eggs: 1, ing_strawberry: 1 }, retail: 25, taxable: true },
+  { id: "dish_seafood", iconId: "food_seafood", name: "Seafood Bowl", ingredients: { ing_shrimp: 1, ing_rice: 1, ing_lemon: 1 }, retail: 40, taxable: true }
 ];
 
 export const ALL_BUSINESS_ITEMS = [...MARKET_GOODS, ...RETAIL_GOODS];

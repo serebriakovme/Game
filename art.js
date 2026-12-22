@@ -22,32 +22,73 @@ export const MODE_IMAGES = {
 
 export const FOOD_IMAGES = {
   food_apple: imgUrl("foods/food_apple.png"),
+  food_applejuice: imgUrl("foods/food_applejuice.png"),
+  food_avocado: imgUrl("foods/food_avocado.png"),
+  food_bagel: imgUrl("foods/food_bagel.png"),
   food_banana: imgUrl("foods/food_banana.png"),
+  food_biscuit: imgUrl("foods/food_biscuit.png"),
   food_blueberry: imgUrl("foods/food_blueberry.png"),
   food_bread: imgUrl("foods/food_bread.png"),
   food_broccoli: imgUrl("foods/food_broccoli.png"),
   food_burger: imgUrl("foods/food_burger.png"),
+  food_burrito: imgUrl("foods/food_burrito.png"),
   food_cake: imgUrl("foods/food_cake.png"),
   food_carrot: imgUrl("foods/food_carrot.png"),
   food_cheese: imgUrl("foods/food_cheese.png"),
   food_cheesecake: imgUrl("foods/food_cheesecake.png"),
+  food_cherries: imgUrl("foods/food_cherries.png"),
   food_chicken: imgUrl("foods/food_chicken.png"),
+  food_choccake: imgUrl("foods/food_choccake.png"),
   food_chocolate: imgUrl("foods/food_chocolate.png"),
   food_cookies: imgUrl("foods/food_cookies.png"),
+  food_croissant: imgUrl("foods/food_croissant.png"),
+  food_cucumber: imgUrl("foods/food_cucumber.png"),
+  food_curry: imgUrl("foods/food_curry.png"),
   food_donut: imgUrl("foods/food_donut.png"),
+  food_eggplant: imgUrl("foods/food_eggplant.png"),
   food_eggs: imgUrl("foods/food_eggs.png"),
+  food_frenchtoast: imgUrl("foods/food_frenchtoast.png"),
+  food_fries: imgUrl("foods/food_fries.png"),
+  food_grapes: imgUrl("foods/food_grapes.png"),
+  food_hotdog: imgUrl("foods/food_hotdog.png"),
   food_icecream: imgUrl("foods/food_icecream.png"),
+  food_kiwi: imgUrl("foods/food_kiwi.png"),
+  food_lasagna: imgUrl("foods/food_lasagna.png"),
+  food_lemon: imgUrl("foods/food_lemon.png"),
+  food_lollipop: imgUrl("foods/food_lollipop.png"),
   food_milk: imgUrl("foods/food_milk.png"),
   food_muffin: imgUrl("foods/food_muffin.png"),
   food_omelet: imgUrl("foods/food_omelet.png"),
+  food_orange: imgUrl("foods/food_orange.png"),
+  food_orangejuice: imgUrl("foods/food_orangejuice.png"),
   food_pancakes: imgUrl("foods/food_pancakes.png"),
   food_pasta: imgUrl("foods/food_pasta.png"),
   food_pasta_bowl: imgUrl("foods/food_pasta_bowl.png"),
+  food_peach: imgUrl("foods/food_peach.png"),
+  food_pear: imgUrl("foods/food_pear.png"),
+  food_pepper: imgUrl("foods/food_pepper.png"),
   food_pizza: imgUrl("foods/food_pizza.png"),
+  food_plum: imgUrl("foods/food_plum.png"),
+  food_popcorn: imgUrl("foods/food_popcorn.png"),
+  food_potato: imgUrl("foods/food_potato.png"),
+  food_ramen: imgUrl("foods/food_ramen.png"),
+  food_rice: imgUrl("foods/food_rice.png"),
   food_salad: imgUrl("foods/food_salad.png"),
+  food_sandwich: imgUrl("foods/food_sandwich.png"),
+  food_seafood: imgUrl("foods/food_seafood.png"),
+  food_shrimp: imgUrl("foods/food_shrimp.png"),
   food_smoothie: imgUrl("foods/food_smoothie.png"),
+  food_soup: imgUrl("foods/food_soup.png"),
+  food_spinach: imgUrl("foods/food_spinach.png"),
+  food_steak: imgUrl("foods/food_steak.png"),
   food_strawberry: imgUrl("foods/food_strawberry.png"),
-  food_tomato: imgUrl("foods/food_tomato.png")
+  food_sushi: imgUrl("foods/food_sushi.png"),
+  food_sweetpotato: imgUrl("foods/food_sweetpotato.png"),
+  food_tacos: imgUrl("foods/food_tacos.png"),
+  food_tomato: imgUrl("foods/food_tomato.png"),
+  food_tuna: imgUrl("foods/food_tuna.png"),
+  food_waffles: imgUrl("foods/food_waffles.png"),
+  food_watermelon: imgUrl("foods/food_watermelon.png")
 };
 
 /* ================= CRISP VECTOR COUNTRY FLAGS ================= */
@@ -580,3 +621,76 @@ export function renderStageStars(stars = 0) {
     </svg>
   `).join("")}</span>`;
 }
+
+/* ================= FIRST-PERSON RESTAURANT CHEF CHARACTER ================= */
+export function renderChefCharacterSvg(accent = "#38bdf8", phase = "idle", size = 148) {
+  const eyesHappy = phase === "plated"
+    ? `<path d="M51,73 Q56,67 61,73 M79,73 Q84,67 89,73" fill="none" stroke="${accent}" stroke-width="3.6" stroke-linecap="round"/>`
+    : `<circle cx="56" cy="72" r="4.8" fill="${accent}"/><circle cx="54.5" cy="70.5" r="1.6" fill="#fff"/>
+       <circle cx="84" cy="72" r="4.8" fill="${accent}"/><circle cx="82.5" cy="70.5" r="1.6" fill="#fff"/>`;
+  const mouth = phase === "sizzle"
+    ? `<ellipse cx="70" cy="84" rx="6.5" ry="4.5" fill="#fb7185" stroke="#0f172a" stroke-width="1.6"/>`
+    : phase === "plated"
+      ? `<path d="M59,81 Q70,92 81,81" fill="#fde047" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>`
+      : `<path d="M60,82 Q70,89 80,82" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>`;
+  const rightTool = phase === "chop"
+    ? `<g class="fp-chef-tool-chop" transform="translate(106,88)">
+         <rect x="-4" y="-6" width="12" height="22" rx="4" fill="#92400e" stroke="#451a03" stroke-width="2"/>
+         <path d="M2,-6 L2,-34 Q18,-30 18,-6 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+       </g>`
+    : phase === "plated"
+      ? `<g class="fp-chef-tool-wave" transform="translate(110,82)">
+           <polygon points="0,-24 5,-10 19,-8 8,2 11,16 0,9 -11,16 -8,2 -19,-8 -5,-10" fill="#fde047" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/>
+         </g>`
+      : `<g class="${phase === 'sizzle' ? 'fp-chef-tool-stir' : ''}" transform="translate(108,86)">
+           <rect x="-3" y="-32" width="6" height="44" rx="3" fill="#d97706" stroke="#78350f" stroke-width="1.8"/>
+           <rect x="-10" y="-44" width="20" height="16" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+           <line x1="-5" y1="-40" x2="-5" y2="-32" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>
+           <line x1="0" y1="-40" x2="0" y2="-32" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>
+           <line x1="5" y1="-40" x2="5" y2="-32" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>
+         </g>`;
+
+  return `<svg class="fp-chef-svg phase-${phase}" viewBox="0 0 140 150" width="${size}" height="${Math.round(size * 150 / 140)}" aria-hidden="true">
+    <defs>
+      <linearGradient id="chefJacket" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e2e8f0"/>
+      </linearGradient>
+      <linearGradient id="chefHead" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f1f5f9"/><stop offset="100%" stop-color="#cbd5e1"/>
+      </linearGradient>
+    </defs>
+    <!-- Tall Pleated Chef Toque Hat -->
+    <g class="fp-chef-hat">
+      <path d="M41,44 C31,44 26,33 32,24 C36,18 44,17 49,20 C53,9 63,5 70,5 C77,5 87,9 91,20 C96,17 104,18 108,24 C114,33 109,44 99,44 Z" fill="#ffffff" stroke="#334155" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M55,22 Q56,33 55,40 M70,17 V40 M85,22 Q84,33 85,40" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+      <rect x="42" y="40" width="56" height="11" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="2.2"/>
+      <rect x="42" y="46" width="56" height="4.5" fill="#ef4444"/>
+    </g>
+    <!-- Robot Chef Head -->
+    <rect x="36" y="50" width="68" height="46" rx="16" fill="url(#chefHead)" stroke="#1e293b" stroke-width="2.6"/>
+    <rect x="29" y="65" width="8" height="16" rx="4" fill="${accent}" stroke="#0f172a" stroke-width="2"/>
+    <rect x="103" y="65" width="8" height="16" rx="4" fill="${accent}" stroke="#0f172a" stroke-width="2"/>
+    <!-- Visor Face -->
+    <rect x="44" y="58" width="52" height="31" rx="10" fill="#0f172a"/>
+    ${eyesHappy}
+    ${mouth}
+    <!-- Rosy Cheeks -->
+    <circle cx="49" cy="80" r="3.2" fill="#fb7185" opacity=".45"/>
+    <circle cx="91" cy="80" r="3.2" fill="#fb7185" opacity=".45"/>
+    <!-- Chef Coat & Apron -->
+    <path d="M32,148 C34,114 48,100 70,100 C92,100 106,114 108,148 Z" fill="url(#chefJacket)" stroke="#1e293b" stroke-width="2.6"/>
+    <!-- Red Chef Neckerchief -->
+    <path d="M50,99 Q70,111 90,99 L81,115 L70,109 L59,115 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Double-breasted Coat Buttons -->
+    <circle cx="62" cy="124" r="2.7" fill="#334155"/><circle cx="78" cy="124" r="2.7" fill="#334155"/>
+    <circle cx="62" cy="136" r="2.7" fill="#334155"/><circle cx="78" cy="136" r="2.7" fill="#334155"/>
+    <!-- Left Arm / Oven Mitt -->
+    <path d="M36,118 C22,122 18,134 28,140" fill="none" stroke="#e2e8f0" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="28" cy="138" r="8" fill="${accent}" stroke="#0f172a" stroke-width="2.2"/>
+    <!-- Right Arm + Kitchen Tool -->
+    <path d="M104,118 C115,115 117,104 110,96" fill="none" stroke="#e2e8f0" stroke-width="11" stroke-linecap="round"/>
+    ${rightTool}
+    <circle cx="108" cy="96" r="7.5" fill="${accent}" stroke="#0f172a" stroke-width="2.2"/>
+  </svg>`;
+}
+

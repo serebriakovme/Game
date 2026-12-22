@@ -1006,11 +1006,179 @@ input,select{font:inherit;font-size:16px}
 }
 @media (max-width:760px){.profit-bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .profit-cell{display:flex;flex-direction:column;gap:2px}
-.profit-lbl{font-size:11.5px;color:#94a3b8;font-weight:700}
+.profit-lbl{font-size:11.5px;color:#cbd5e1;font-weight:700}
 .profit-val{font-family:var(--head);font-size:18px;font-weight:700;color:#f8fafc}
+.profit-sub{font-size:11px;color:#94a3b8;font-weight:600;line-height:1.25}
 .profit-val.pos{color:#4ade80}
 .profit-val.neg{color:#fb7185}
 .profit-val.warn{color:#fbbf24}
+
+/* First-Person Chef Kitchen Stage */
+.fp-kitchen{
+  position:relative;overflow:hidden;border-radius:22px;margin-bottom:16px;
+  border:2px solid rgba(251,191,36,.38);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(251,191,36,.22), transparent 52%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 28px, rgba(15,23,42,.26) 28px 30px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 46px, rgba(15,23,42,.22) 46px 48px),
+    linear-gradient(180deg,#1e293b 0%,#292524 58%,#451a03 100%);
+  box-shadow:0 16px 36px rgba(0,0,0,.42);
+}
+.fp-hood{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:12px 18px;
+  background:linear-gradient(180deg,#475569 0%,#334155 65%,#1e293b 100%);
+  border-bottom:3px solid #64748b;
+}
+.fp-hood-title{font-family:var(--head);font-size:18px;font-weight:700;color:#fef08a;display:flex;align-items:center;gap:8px}
+.fp-order-ticket{
+  background:#fffdf7;color:#0f172a;border-radius:10px;padding:6px 12px;
+  font-family:var(--head);font-size:13px;font-weight:700;
+  border-top:3px solid #ef4444;box-shadow:0 4px 10px rgba(0,0,0,.3);
+  font-variant-numeric:tabular-nums;
+}
+.fp-scene{
+  display:grid;grid-template-columns:1.05fr 1.25fr 1fr;gap:14px;align-items:end;
+  padding:16px 18px 0;min-height:244px;
+}
+@media (max-width:860px){.fp-scene{grid-template-columns:1fr;padding-bottom:14px}}
+.fp-station-lbl{
+  font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+  color:#fde68a;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;
+}
+.fp-board-wrap{
+  background:linear-gradient(180deg,#b45309,#92400e 65%,#78350f);
+  border:2.5px solid #d97706;border-radius:16px;padding:12px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 8px 18px rgba(0,0,0,.38);
+  margin-bottom:14px;
+}
+.fp-board-ings{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;min-height:84px}
+.fp-ing-chip{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:rgba(15,23,42,.38);border:1.5px solid rgba(255,255,255,.2);
+  border-radius:12px;padding:6px 8px;min-width:68px;transition:transform .2s;
+}
+.fp-ing-chip.ok{border-color:rgba(74,222,128,.65);background:rgba(20,83,45,.45)}
+.fp-ing-chip.low{border-color:rgba(251,113,133,.7);background:rgba(136,19,55,.45);opacity:.82}
+.fp-ing-chip.chopping{animation:fpChop .42s ease-in-out infinite alternate}
+.fp-ing-nm{font-size:10.5px;font-weight:700;color:#f8fafc;text-align:center;line-height:1.15}
+.fp-ing-qty{font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.fp-ing-chip.ok .fp-ing-qty{color:#86efac}
+.fp-ing-chip.low .fp-ing-qty{color:#fda4af}
+
+.fp-center-col{display:flex;flex-direction:column;align-items:center;position:relative}
+.fp-chef-bubble{
+  background:#fffdf7;color:#0f172a;border-radius:14px;padding:7px 12px;
+  font-size:12.5px;font-weight:700;text-align:center;max-width:290px;
+  box-shadow:0 6px 14px rgba(0,0,0,.3);margin-bottom:4px;position:relative;
+}
+.fp-chef-bubble::after{
+  content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);
+  border-left:7px solid transparent;border-right:7px solid transparent;border-top:7px solid #fffdf7;
+}
+.fp-chef-svg{display:block;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4));margin-bottom:-14px;position:relative;z-index:2}
+.fp-chef-svg.phase-chop .fp-chef-tool-chop{transform-origin:106px 92px;animation:fpToolChop .35s ease-in-out infinite alternate}
+.fp-chef-svg.phase-sizzle .fp-chef-tool-stir{transform-origin:108px 92px;animation:fpToolStir .5s ease-in-out infinite alternate}
+.fp-chef-svg.phase-plated .fp-chef-hat{transform-origin:70px 44px;animation:fpHatPop .55s ease-in-out infinite alternate}
+
+.fp-stove-deck{
+  width:100%;background:linear-gradient(180deg,#334155,#1e293b);
+  border:2px solid #64748b;border-bottom:none;border-radius:18px 18px 0 0;
+  padding:12px 14px 14px;position:relative;z-index:3;
+  display:flex;flex-direction:column;align-items:center;
+  box-shadow:0 -4px 16px rgba(0,0,0,.35);
+}
+.fp-pan-stage{
+  position:relative;width:196px;height:96px;display:flex;align-items:center;justify-content:center;
+}
+.fp-pan-body{
+  position:relative;width:164px;height:78px;border-radius:50%;
+  background:radial-gradient(circle at 45% 40%,#334155,#0f172a 75%);
+  border:5px solid #475569;box-shadow:0 8px 16px rgba(0,0,0,.6),inset 0 3px 10px rgba(0,0,0,.7);
+  display:flex;align-items:center;justify-content:center;gap:4px;z-index:2;
+}
+.fp-pan-body.sizzling{
+  border-color:#f97316;
+  box-shadow:0 0 24px rgba(249,115,22,.65),0 8px 16px rgba(0,0,0,.6),inset 0 0 18px rgba(251,146,60,.35);
+  animation:fpPanShake .28s ease-in-out infinite alternate;
+}
+.fp-pan-handle{
+  position:absolute;right:-34px;top:36px;width:44px;height:13px;border-radius:8px;
+  background:linear-gradient(180deg,#475569,#1e293b);border:2px solid #0f172a;
+  transform:rotate(14deg);z-index:1;
+}
+.fp-plate-body{
+  width:142px;height:86px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#ffffff,#e2e8f0 74%,#cbd5e1);
+  border:4px solid #fbbf24;box-shadow:0 8px 20px rgba(251,191,36,.42);
+  display:flex;align-items:center;justify-content:center;
+  animation:fpPlatePop .4s cubic-bezier(.22,1,.36,1);
+}
+.fp-burner-glow{
+  position:absolute;bottom:2px;width:146px;height:18px;border-radius:50%;
+  background:radial-gradient(circle,#fde047,#f97316 55%,#38bdf8 82%,transparent);
+  filter:blur(2px);opacity:.9;animation:fpFlame .35s ease-in-out infinite alternate;z-index:1;
+}
+.fp-steam{
+  position:absolute;top:-14px;width:12px;height:28px;border-radius:50%;
+  background:rgba(255,255,255,.45);filter:blur(4px);
+  animation:fpSteamRise 1.2s ease-out infinite;z-index:4;pointer-events:none;
+}
+.fp-steam.s1{left:54px;animation-delay:0s}
+.fp-steam.s2{left:92px;animation-delay:.38s}
+.fp-steam.s3{left:128px;animation-delay:.74s}
+
+.fp-pass-wrap{
+  background:linear-gradient(180deg,rgba(15,23,42,.72),rgba(30,41,59,.88));
+  border:2px solid rgba(251,191,36,.35);border-radius:16px;padding:12px;
+  margin-bottom:14px;min-height:126px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.fp-pass-tray{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fp-pass-dish{
+  position:relative;width:54px;height:54px;border-radius:12px;
+  background:rgba(255,255,255,.1);border:1.5px solid rgba(251,191,36,.45);
+  display:flex;align-items:center;justify-content:center;
+}
+.fp-pass-cnt{
+  position:absolute;right:-5px;top:-5px;min-width:20px;height:20px;padding:0 5px;
+  border-radius:10px;background:#22c55e;color:#052e16;font-family:var(--head);
+  font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  font-variant-numeric:tabular-nums;
+}
+.fp-pass-cnt.queued{background:#fbbf24;color:#0f172a}
+
+.fp-action-bar{
+  background:rgba(15,23,42,.88);border-top:2px solid rgba(255,255,255,.12);
+  padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.fp-step-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fp-act-btn{
+  height:44px;padding:0 16px;border-radius:13px;border:1.5px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.08);color:#e2e8f0;font-family:var(--head);font-size:14px;font-weight:700;
+  cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:transform .14s,background .14s;
+}
+.fp-act-btn:hover:not(:disabled){transform:translateY(-1px)}
+.fp-act-btn:disabled{opacity:.42;cursor:not-allowed}
+.fp-act-btn.next-step{
+  background:linear-gradient(135deg,#f59e0b,#ea580c);border-color:#fde047;color:#0f172a;
+  box-shadow:0 6px 18px rgba(245,158,11,.35);
+}
+.fp-act-btn.done-step{background:rgba(34,197,94,.22);border-color:rgba(74,222,128,.55);color:#bbf7d0}
+.biz-card.on-stove{border-color:#38bdf8;box-shadow:0 0 0 2px rgba(56,189,248,.28)}
+.fp-stove-pick{
+  height:32px;padding:0 10px;border-radius:9px;border:1.5px solid rgba(56,189,248,.45);
+  background:rgba(56,189,248,.14);color:#bae6fd;font-size:12px;font-weight:700;cursor:pointer;
+}
+.fp-stove-pick.active{background:#38bdf8;color:#0f172a;border-color:#7dd3fc}
+
+@keyframes fpChop{0%{transform:translateY(0) rotate(-3deg)}100%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes fpToolChop{0%{transform:translate(106px,88px) rotate(-14deg)}100%{transform:translate(106px,96px) rotate(12deg)}}
+@keyframes fpToolStir{0%{transform:translate(104px,86px) rotate(-12deg)}100%{transform:translate(112px,86px) rotate(14deg)}}
+@keyframes fpHatPop{0%{transform:translateY(0)}100%{transform:translateY(-5px)}}
+@keyframes fpPanShake{0%{transform:translateX(-2px) rotate(-1deg)}100%{transform:translateX(2px) rotate(1deg)}}
+@keyframes fpFlame{0%{transform:scaleX(.94);opacity:.72}100%{transform:scaleX(1.06);opacity:1}}
+@keyframes fpSteamRise{0%{transform:translateY(10px) scale(.7);opacity:0}40%{opacity:.65}100%{transform:translateY(-28px) scale(1.3);opacity:0}}
+@keyframes fpPlatePop{0%{transform:scale(.68);opacity:.4}100%{transform:scale(1);opacity:1}}
 
 .biz-counter-bar{
   background:linear-gradient(135deg,#1e293b,#0f172a);
@@ -1107,7 +1275,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebas
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 import { LANGUAGES, I18N, TOPIC_NAMES, CEO_TOPIC_NAMES, CEO_PRODUCTS, SPECIES_NAMES, STORE_CAT_NAMES, ROBOT_CAT_NAMES, ROBOT_SLOT_SHORT, TIPS_I18N, CEO_I18N, createTranslator } from "./i18n.js";
-import { MODE_IMAGES, renderFlagSvg, uiIcon, renderModeBanner, renderSpeciesPortrait, renderShopItemSvg, renderRobotPartSvg, renderResultVisual, renderStageStars } from "./art.js";
+import { MODE_IMAGES, renderFlagSvg, uiIcon, renderModeBanner, renderSpeciesPortrait, renderShopItemSvg, renderRobotPartSvg, renderResultVisual, renderStageStars, renderChefCharacterSvg } from "./art.js";
 import { PET_SHOP_ITEMS, MARKET_GOODS, RETAIL_GOODS, RESTAURANT_RECIPES, findBusinessItem, findRecipe, getRecipeIngredientCost, canCookRecipe, getRemainingStockAfterPrepCart, getMaxAddableRecipeQty, getOwnedBusinessItems, generateSpoilageBasket, getBusinessProfitSummary, buildReceipt, normalizeEconomyProfile, recordLedgerEntry, generateCustomerOrder, generateTaxManChallenge, generateEconomyCeoQuestion, renderPaperReceiptHtml, renderMiniLedgerQuestionHtml } from "./economy.js";
 
 const resConfig = await fetch('./firebase-applet-config.json');
@@ -1980,6 +2148,8 @@ let buyFilter = "market"; // "market" | "shop"
 let sellFilter = "all"; // "all" | "dishes" | "goods"
 let wholesaleCart = {}; // Step 1 Buy Basket { itemId: qty }
 let prepCart = {}; // Step 2 Prep Food Basket { recipeId: qty }
+let fpDishId = "dish_pizza"; // Active recipe on the First-Person Chef Kitchen stove
+let fpPhase = "idle"; // "idle" | "chop" | "sizzle" | "plated"
 let wasteCart = {}; // Step 3 Waste Food Basket { itemId: qty }
 let sellCart = {}; // Step 4 Sell Food Basket { itemId: qty }
 let bankFilter = "all"; // "all" | "personal" | "business"
@@ -3658,22 +3828,27 @@ function render(){
             <div class="profit-cell">
               <span class="profit-lbl">${esc(t("profitStripRev"))}</span>
               <span class="profit-val pos">+${fmt(profitInfo.revenue)}c</span>
+              <span class="profit-sub">${esc(t("profitRevHelp"))}</span>
             </div>
             <div class="profit-cell">
               <span class="profit-lbl">${esc(t("profitStripCost"))}</span>
               <span class="profit-val warn">−${fmt(profitInfo.costs)}c</span>
+              <span class="profit-sub">${esc(t("profitCostHelp"))}</span>
             </div>
             <div class="profit-cell">
               <span class="profit-lbl">${esc(t("profitStripWaste"))}</span>
               <span class="profit-val neg">−${fmt(profitInfo.wasteLoss)}c</span>
+              <span class="profit-sub">${esc(t("profitWasteHelp"))}</span>
             </div>
             <div class="profit-cell">
               <span class="profit-lbl">${esc(t("profitStripTax"))}</span>
               <span class="profit-val">−${fmt(profitInfo.taxPaid)}c</span>
+              <span class="profit-sub">${esc(t("profitTaxHelp"))}</span>
             </div>
             <div class="profit-cell">
               <span class="profit-lbl">${esc(t("profitStripNet"))}</span>
               <span class="profit-val ${profitInfo.netProfit >= 0 ? 'pos' : 'neg'}">${profitInfo.netProfit >= 0 ? '+' : '−'}${fmt(Math.abs(profitInfo.netProfit))}c</span>
+              <span class="profit-sub">${esc(t("profitNetHelp"))}</span>
             </div>
           </div>
 
@@ -3730,15 +3905,120 @@ function render(){
               </div>
             ` : ''}
 
-          ` : bizStage === "prep" ? `
+          ` : bizStage === "prep" ? (() => {
+            const fpRec = findRecipe(fpDishId) || RESTAURANT_RECIPES[0];
+            const fpCost = getRecipeIngredientCost(fpRec);
+            const fpMaxMore = getMaxAddableRecipeQty(fpRec, ch.businessStock, prepCart);
+            const fpCanCook = fpMaxMore > 0;
+            const fpColItem = ROBOT_SHOP.find(x => x.id === ch.robotEquipped?.color && x.cat === "color") || ROBOT_SHOP[0];
+            const chefAccent = fpColItem?.val || "#38bdf8";
+            const fpIngList = Object.entries(fpRec.ingredients).map(([ingId, need]) => {
+              const it = findBusinessItem(ingId);
+              const rem = remStockAfterPrep[ingId] || 0;
+              return { id: ingId, name: it ? it.name : ingId, iconId: it ? it.iconId : "food_apple", need, rem, ok: rem >= need };
+            });
+            const effectivePhase = (!fpCanCook && fpPhase !== "plated") ? "idle" : fpPhase;
+            const chefMsg = !fpCanCook && fpPhase !== "plated"
+              ? t("fpChefNeedStock", { dish: fpRec.name })
+              : effectivePhase === "chop" ? t("fpChefChop", { dish: fpRec.name })
+              : effectivePhase === "sizzle" ? t("fpChefSizzle", { dish: fpRec.name })
+              : effectivePhase === "plated" ? t("fpChefPlated", { dish: fpRec.name })
+              : t("fpChefIdle", { dish: fpRec.name });
+            const passDishes = RESTAURANT_RECIPES.map(r => ({
+              rec: r,
+              ready: ch.restaurantDishes[r.id] || 0,
+              queued: prepCart[r.id] || 0
+            })).filter(x => x.ready > 0 || x.queued > 0);
+            return `
             <div class="biz-counter-bar">
               <div>
                 <div style="font-family:var(--head);font-size:20px;color:#fde047">${esc(t("stepPrepTitle"))} — ${esc(t("branchRestaurant"))}</div>
-                <div class="econ-meta" style="margin-top:3px">${esc(t("branchRestSub"))} · ${esc(t("dishesCookedLbl"))}: <b>${bStats.dishesCooked}</b></div>
+                <div class="econ-meta" style="margin-top:3px">${esc(t("fpKitchenSub"))} · ${esc(t("dishesCookedLbl"))}: <b>${bStats.dishesCooked}</b></div>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
                 <button class="btn-pill" style="height:42px" onclick="window.setBizStage('buy')">← ${esc(t("stepBuyTitle"))}</button>
                 <button class="btn-pill" style="background:rgba(251,113,133,.18);border:1.5px solid rgba(251,113,133,.45);color:#fecdd3;height:42px" onclick="window.setBizStage('waste')">${esc(t("nextStageBtn", { stage: t("stepWasteTitle") }))}</button>
+              </div>
+            </div>
+
+            <div class="fp-kitchen">
+              <div class="fp-hood">
+                <div class="fp-hood-title">${uiIcon("chef", 20)} ${esc(t("fpKitchenTitle"))}</div>
+                <div class="fp-order-ticket">${esc(fpRec.name)} · ${esc(t("wasteCostUnit", { n: fpCost }))} → ${esc(t("retailSellLbl"))} ${fpRec.retail}c</div>
+              </div>
+
+              <div class="fp-scene">
+                <div class="fp-board-wrap">
+                  <div class="fp-station-lbl"><span>${esc(t("fpCuttingBoard"))}</span><span>${fpIngList.filter(x=>x.ok).length}/${fpIngList.length}</span></div>
+                  <div class="fp-board-ings">
+                    ${fpIngList.map(ing => `
+                      <div class="fp-ing-chip ${ing.ok ? 'ok' : 'low'} ${effectivePhase === 'chop' ? 'chopping' : ''}">
+                        ${renderShopItemSvg(ing.iconId, 42)}
+                        <span class="fp-ing-nm">${esc(ing.name)}</span>
+                        <span class="fp-ing-qty">${ing.rem}/${ing.need}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="fp-center-col">
+                  <div class="fp-chef-bubble">${esc(chefMsg)}</div>
+                  ${renderChefCharacterSvg(chefAccent, effectivePhase, 134)}
+                  <div class="fp-stove-deck">
+                    <div class="fp-station-lbl" style="width:100%"><span>${esc(t("fpStovePan"))}</span><span>${esc(fpRec.name)}</span></div>
+                    <div class="fp-pan-stage">
+                      ${effectivePhase === "sizzle" ? `<div class="fp-steam s1"></div><div class="fp-steam s2"></div><div class="fp-steam s3"></div><div class="fp-burner-glow"></div>` : ''}
+                      ${effectivePhase === "plated" ? `
+                        <div class="fp-plate-body">
+                          ${renderShopItemSvg(fpRec.iconId, 68)}
+                        </div>
+                      ` : `
+                        <div class="fp-pan-handle"></div>
+                        <div class="fp-pan-body ${effectivePhase === 'sizzle' ? 'sizzling' : ''}">
+                          ${effectivePhase === "sizzle"
+                            ? fpIngList.map(ing => renderShopItemSvg(ing.iconId, 38)).join('')
+                            : renderShopItemSvg(fpRec.iconId, 52)}
+                        </div>
+                      `}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="fp-pass-wrap">
+                  <div>
+                    <div class="fp-station-lbl"><span>${esc(t("fpServingPass"))}</span><span>${readyDishesCount + prepCount}</span></div>
+                    ${passDishes.length === 0 ? `
+                      <div style="font-size:12px;color:#94a3b8;font-weight:600;padding:12px 2px">${esc(t("fpPassEmpty"))}</div>
+                    ` : `
+                      <div class="fp-pass-tray">
+                        ${passDishes.slice(0, 8).map(p => `
+                          <div class="fp-pass-dish" title="${esc(p.rec.name)}">
+                            ${renderShopItemSvg(p.rec.iconId, 42)}
+                            ${p.ready > 0 ? `<span class="fp-pass-cnt">${p.ready}</span>` : `<span class="fp-pass-cnt queued">+${p.queued}</span>`}
+                          </div>
+                        `).join('')}
+                      </div>
+                    `}
+                  </div>
+                  ${readyDishesCount > 0 ? `
+                    <button class="btn-pill" style="margin-top:10px;height:36px;width:100%;background:linear-gradient(135deg,#22c55e,#16a34a);color:#052e16;font-family:var(--head);font-size:13px" onclick="window.setBizStage('sell')">${esc(t("stepSellTitle"))} (${readyDishesCount}) →</button>
+                  ` : ''}
+                </div>
+              </div>
+
+              <div class="fp-action-bar">
+                <div class="fp-step-row">
+                  ${(!fpCanCook && effectivePhase !== "plated") ? `
+                    <button class="fp-act-btn next-step" onclick="window.setBuyFilter('market');window.setBizStage('buy')">${uiIcon("market", 16)} ${esc(t("fpBuyMissingBtn"))}</button>
+                  ` : `
+                    <button class="fp-act-btn ${effectivePhase === 'idle' ? 'next-step' : 'done-step'}" onclick="window.fpKitchenAction('chop')" ${!fpCanCook ? 'disabled' : ''}>${esc(t("fpStepChopBtn"))}</button>
+                    <button class="fp-act-btn ${effectivePhase === 'chop' ? 'next-step' : (effectivePhase === 'sizzle' || effectivePhase === 'plated') ? 'done-step' : ''}" onclick="window.fpKitchenAction('sizzle')" ${!fpCanCook || effectivePhase === 'idle' ? 'disabled' : ''}>${esc(t("fpStepSizzleBtn"))}</button>
+                    <button class="fp-act-btn ${effectivePhase === 'sizzle' ? 'next-step' : effectivePhase === 'plated' ? 'done-step' : ''}" onclick="window.fpKitchenAction('plate')" ${!fpCanCook || effectivePhase !== 'sizzle' ? 'disabled' : ''}>${esc(t("fpStepPlateBtn"))}</button>
+                  `}
+                </div>
+                ${prepCount > 0 ? `
+                  <button class="btn-pill" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#0f172a;font-family:var(--head);font-size:14px;height:42px" onclick="window.openPrepCheckout()">${uiIcon("chef", 16)} ${esc(t("prepCheckoutBtn"))} (${prepCount})</button>
+                ` : ''}
               </div>
             </div>
 
@@ -3748,26 +4028,30 @@ function render(){
                 const qPrep = prepCart[rec.id] || 0;
                 const cost = getRecipeIngredientCost(rec);
                 const maxMore = getMaxAddableRecipeQty(rec, ch.businessStock, prepCart);
+                const isOnStove = fpRec.id === rec.id;
                 const ingHtml = Object.entries(rec.ingredients).map(([ingId, need]) => {
                   const it = findBusinessItem(ingId);
                   const rem = remStockAfterPrep[ingId] || 0;
                   return `<span class="${rem >= need ? 'ok' : 'low'}">${esc(it ? it.name : ingId)} (${rem}/${need})</span>`;
                 }).join(' · ');
                 return `
-                  <div class="biz-card ${qPrep > 0 ? 'in-basket' : ''}">
-                    <div class="biz-card-top">
+                  <div class="biz-card ${qPrep > 0 ? 'in-basket' : ''} ${isOnStove ? 'on-stove' : ''}">
+                    <div class="biz-card-top" style="cursor:pointer" onclick="window.selectFpDish('${rec.id}')">
                       <div class="item-art-box">${renderShopItemSvg(rec.iconId, 52)}</div>
-                      <div>
+                      <div style="min-width:0;flex:1">
                         <div class="biz-nm">${esc(rec.name)}</div>
                         <div class="econ-meta"><span class="vat20">${esc(t("vat20Tag"))}</span> · ${esc(t("retailSellLbl"))} ${rec.retail}c</div>
                       </div>
                     </div>
                     <div class="recipe-ings">${esc(t("pantryRemLbl"))}: ${ingHtml}</div>
                     <div class="biz-stock-line">${esc(t("dishReadyLbl"))}: <b>${ready}</b> · ${esc(t("wasteCostUnit", { n: cost }))}</div>
-                    <div class="qty-stepper">
-                      <button class="qty-btn" onclick="window.prepCartAdd('${rec.id}', -1)" ${qPrep <= 0 ? 'disabled style="opacity:.4"' : ''} aria-label="Remove one">−</button>
-                      <span class="qty-val">${qPrep}</span>
-                      <button class="qty-btn" onclick="window.prepCartAdd('${rec.id}', 1)" ${maxMore <= 0 ? 'disabled style="opacity:.4"' : ''} aria-label="Add one">+</button>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto">
+                      <button class="fp-stove-pick ${isOnStove ? 'active' : ''}" onclick="window.selectFpDish('${rec.id}')">${esc(isOnStove ? t("fpOnStoveTag") : t("fpCookOnStoveBtn"))}</button>
+                      <div class="qty-stepper" style="margin-top:0">
+                        <button class="qty-btn" onclick="window.prepCartAdd('${rec.id}', -1)" ${qPrep <= 0 ? 'disabled style="opacity:.4"' : ''} aria-label="Remove one">−</button>
+                        <span class="qty-val">${qPrep}</span>
+                        <button class="qty-btn" onclick="window.prepCartAdd('${rec.id}', 1)" ${maxMore <= 0 ? 'disabled style="opacity:.4"' : ''} aria-label="Add one">+</button>
+                      </div>
                     </div>
                   </div>
                 `;
@@ -3787,8 +4071,8 @@ function render(){
                 </div>
               </div>
             ` : ''}
-
-          ` : bizStage === "waste" ? `
+            `;
+          })() : bizStage === "waste" ? `
             <div class="biz-counter-bar" style="border-color:rgba(251,113,133,.45)">
               <div>
                 <div style="font-family:var(--head);font-size:20px;color:#fda4af">${esc(t("stepWasteTitle"))} — ${esc(t("wasteBasketLbl"))}</div>
@@ -4757,6 +5041,34 @@ window.setBizStage = function(st){ bizStage = st; SFX.tap(); render(); };
 window.setBuyFilter = function(f){ buyFilter = f; ceoBranch = f; SFX.tap(); render(); };
 window.setSellFilter = function(f){ sellFilter = f; SFX.tap(); render(); };
 
+window.selectFpDish = function(recipeId){
+  if(!findRecipe(recipeId)) return;
+  fpDishId = recipeId;
+  fpPhase = "idle";
+  SFX.tap();
+  render();
+};
+
+window.fpKitchenAction = function(step){
+  const ch = activeChild();
+  if(!ch) return;
+  const rec = findRecipe(fpDishId) || RESTAURANT_RECIPES[0];
+  const maxAdd = getMaxAddableRecipeQty(rec, ch.businessStock, prepCart);
+  if(maxAdd <= 0){ SFX.bad(); return; }
+  if(step === "chop"){
+    fpPhase = "chop";
+    SFX.tap();
+  } else if(step === "sizzle"){
+    fpPhase = "sizzle";
+    SFX.good(1);
+  } else if(step === "plate"){
+    prepCart[rec.id] = (prepCart[rec.id] || 0) + 1;
+    fpPhase = "plated";
+    SFX.good(3);
+  }
+  render();
+};
+
 window.prepCartAdd = function(recipeId, delta){
   const ch = activeChild();
   if(!ch) return;
@@ -4767,6 +5079,8 @@ window.prepCartAdd = function(recipeId, delta){
     const maxAdd = getMaxAddableRecipeQty(rec, ch.businessStock, prepCart);
     if(maxAdd <= 0){ SFX.bad(); return; }
     prepCart[recipeId] = cur + 1;
+    fpDishId = recipeId;
+    fpPhase = "plated";
   } else {
     const next = Math.max(0, cur - 1);
     if(next <= 0) delete prepCart[recipeId];
@@ -4775,7 +5089,7 @@ window.prepCartAdd = function(recipeId, delta){
   SFX.tap();
   render();
 };
-window.prepCartClear = function(){ prepCart = {}; SFX.tap(); render(); };
+window.prepCartClear = function(){ prepCart = {}; fpPhase = "idle"; SFX.tap(); render(); };
 window.openPrepCheckout = function(){
   const ch = activeChild();
   if(!ch) return;
@@ -5367,6 +5681,7 @@ window.econSubmit = function(){
     ch.businessStats.dishesCooked = (ch.businessStats.dishesCooked || 0) + totalPrepped;
     ch.xp = (ch.xp || 0) + 12;
     prepCart = {};
+    fpPhase = "idle";
     saveMem();
     SFX.good(3);
     showToast(t("prepSuccess", { n: totalPrepped }), "ok");
