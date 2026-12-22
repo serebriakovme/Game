@@ -20,6 +20,36 @@ export const MODE_IMAGES = {
   shop: imgUrl("mode_pet_store_1797784902605.jpg")
 };
 
+export const FOOD_IMAGES = {
+  food_apple: imgUrl("foods/food_apple.png"),
+  food_banana: imgUrl("foods/food_banana.png"),
+  food_blueberry: imgUrl("foods/food_blueberry.png"),
+  food_bread: imgUrl("foods/food_bread.png"),
+  food_broccoli: imgUrl("foods/food_broccoli.png"),
+  food_burger: imgUrl("foods/food_burger.png"),
+  food_cake: imgUrl("foods/food_cake.png"),
+  food_carrot: imgUrl("foods/food_carrot.png"),
+  food_cheese: imgUrl("foods/food_cheese.png"),
+  food_cheesecake: imgUrl("foods/food_cheesecake.png"),
+  food_chicken: imgUrl("foods/food_chicken.png"),
+  food_chocolate: imgUrl("foods/food_chocolate.png"),
+  food_cookies: imgUrl("foods/food_cookies.png"),
+  food_donut: imgUrl("foods/food_donut.png"),
+  food_eggs: imgUrl("foods/food_eggs.png"),
+  food_icecream: imgUrl("foods/food_icecream.png"),
+  food_milk: imgUrl("foods/food_milk.png"),
+  food_muffin: imgUrl("foods/food_muffin.png"),
+  food_omelet: imgUrl("foods/food_omelet.png"),
+  food_pancakes: imgUrl("foods/food_pancakes.png"),
+  food_pasta: imgUrl("foods/food_pasta.png"),
+  food_pasta_bowl: imgUrl("foods/food_pasta_bowl.png"),
+  food_pizza: imgUrl("foods/food_pizza.png"),
+  food_salad: imgUrl("foods/food_salad.png"),
+  food_smoothie: imgUrl("foods/food_smoothie.png"),
+  food_strawberry: imgUrl("foods/food_strawberry.png"),
+  food_tomato: imgUrl("foods/food_tomato.png")
+};
+
 /* ================= CRISP VECTOR COUNTRY FLAGS ================= */
 export function renderFlagSvg(code, w = 22) {
   const h = Math.round((w * 15) / 22);
@@ -84,7 +114,15 @@ export function uiIcon(name, size = 16, cls = "") {
     sparkle: `<path d="M12,2.5 L14,9.5 L21,11.5 L14,13.5 L12,20.5 L10,13.5 L3,11.5 L10,9.5 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.2" stroke-linejoin="round"/>`,
     brain: `<circle cx="12" cy="12" r="9" fill="#0d9488" stroke="#99f6e4" stroke-width="1.5"/><circle cx="9.2" cy="10" r="2.2" fill="#5eead4"/><circle cx="14.8" cy="10" r="2.2" fill="#fde047"/><circle cx="12" cy="15.2" r="2.2" fill="#38bdf8"/><path d="M9.2,10 L14.8,10 L12,15.2 Z" fill="none" stroke="#fff" stroke-width="1.3"/>`,
     refresh: `<path d="M19,12 A7,7 0 1 1 16.8,6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><polyline points="17,3.5 17.5,7.5 13.5,7.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>`,
-    infinity: `<path d="M8.5,8 C5.8,8 4,9.8 4,12 C4,14.2 5.8,16 8.5,16 C11.4,16 12.6,8 15.5,8 C18.2,8 20,9.8 20,12 C20,14.2 18.2,16 15.5,16 C12.6,16 11.4,8 8.5,8 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`
+    infinity: `<path d="M8.5,8 C5.8,8 4,9.8 4,12 C4,14.2 5.8,16 8.5,16 C11.4,16 12.6,8 15.5,8 C18.2,8 20,9.8 20,12 C20,14.2 18.2,16 15.5,16 C12.6,16 11.4,8 8.5,8 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+    receipt: `<path d="M5,3 H19 V21 L16.5,19.2 L14,21 L12,19.2 L10,21 L7.5,19.2 L5,21 Z" fill="#fffdf7" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/><line x1="8" y1="8" x2="16" y2="8" stroke="#0284c7" stroke-width="1.6" stroke-linecap="round"/><line x1="8" y1="11.5" x2="16" y2="11.5" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/><line x1="8" y1="15" x2="13.5" y2="15" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>`,
+    bank: `<polygon points="12,3 21,8 3,8" fill="#fbbf24" stroke="#78350f" stroke-width="1.4" stroke-linejoin="round"/><rect x="4" y="18.5" width="16" height="2.5" rx="1" fill="#e2e8f0"/><line x1="7" y1="9" x2="7" y2="18" stroke="#e2e8f0" stroke-width="2.2"/><line x1="12" y1="9" x2="12" y2="18" stroke="#e2e8f0" stroke-width="2.2"/><line x1="17" y1="9" x2="17" y2="18" stroke="#e2e8f0" stroke-width="2.2"/>`,
+    tax: `<rect x="4" y="4" width="16" height="16" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/><line x1="8.5" y1="15.5" x2="15.5" y2="8.5" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"/><circle cx="9.2" cy="9.2" r="1.7" fill="#dc2626"/><circle cx="14.8" cy="14.8" r="1.7" fill="#dc2626"/>`,
+    chef: `<path d="M7,13 C4.8,13 3.5,11.3 4,9.2 C4.4,7.5 5.9,6.6 7.5,6.8 C8.3,4.8 10,3.5 12,3.5 C14,3.5 15.7,4.8 16.5,6.8 C18.1,6.6 19.6,7.5 20,9.2 C20.5,11.3 19.2,13 17,13 V18.5 H7 Z" fill="#f8fafc" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/><line x1="7" y1="15.5" x2="17" y2="15.5" stroke="#ef4444" stroke-width="1.6"/>`,
+    market: `<path d="M3,9 L5,4 H19 L21,9 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.3"/><rect x="5" y="9" width="14" height="11" rx="1.5" fill="#fef3c7" stroke="#92400e" stroke-width="1.4"/><rect x="9.5" y="13" width="5" height="7" fill="#22c55e"/>`,
+    transfer: `<path d="M4,8 H19 M15,4 L19,8 L15,12 M20,16 H5 M9,12 L5,16 L9,20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>`,
+    waste: `<path d="M5,7 H19 M9,7 V4.5 C9,3.9 9.5,3.5 10.1,3.5 H13.9 C14.5,3.5 15,3.9 15,4.5 V7" fill="none" stroke="#fda4af" stroke-width="1.8" stroke-linecap="round"/><path d="M6.5,7 L7.8,20 C7.9,20.6 8.4,21 9,21 H15 C15.6,21 16.1,20.6 16.2,20 L17.5,7 Z" fill="#fb7185" stroke="#881337" stroke-width="1.4" stroke-linejoin="round"/><line x1="10.2" y1="10.5" x2="10.5" y2="17.5" stroke="#ffe4e6" stroke-width="1.5" stroke-linecap="round"/><line x1="13.8" y1="10.5" x2="13.5" y2="17.5" stroke="#ffe4e6" stroke-width="1.5" stroke-linecap="round"/>`,
+    profit: `<polyline points="3,17 9,11 13,14 21,6" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="16,6 21,6 21,11" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`
   };
   return `<svg class="ui-ico ${cls}" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true">${map[name] || map.sparkle}</svg>`;
 }
@@ -270,6 +308,9 @@ export function renderSpeciesPortrait(speciesId, size = 30) {
 
 /* ================= PET STORE & INVENTORY ITEM ILLUSTRATIONS ================= */
 export function renderShopItemSvg(itemId, size = 56) {
+  if (FOOD_IMAGES[itemId]) {
+    return `<img class="item-art-img" src="${FOOD_IMAGES[itemId]}" width="${size}" height="${size}" alt="" loading="lazy" decoding="async"/>`;
+  }
   let inner = "";
   switch (itemId) {
     case "food_apple":
@@ -315,8 +356,81 @@ export function renderShopItemSvg(itemId, size = 56) {
     case "shoes_sneakers":
       inner = `<path d="M12,38 L16,24 L27,26 L36,34 L50,36 C54,37 55,44 50,46 H14 C10,46 10,41 12,38 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.4" stroke-linejoin="round"/><rect x="11" y="44" width="43" height="6" rx="3" fill="#fff" stroke="#334155" stroke-width="2"/><line x1="25" y1="29" x2="30" y2="33" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><line x1="29" y1="27" x2="34" y2="31" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`;
       break;
+    case "med_first_aid":
+      inner = `<path d="M24,18 V14 C24,11.5 26,10 28.5,10 H35.5 C38,10 40,11.5 40,14 V18" fill="none" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/><rect x="10" y="18" width="44" height="34" rx="7" fill="#f8fafc" stroke="#991b1b" stroke-width="2.6"/><rect x="28" y="25" width="8" height="20" rx="2" fill="#ef4444"/><rect x="22" y="31" width="20" height="8" rx="2" fill="#ef4444"/>`;
+      break;
+    case "food_bread":
+      inner = `<path d="M12,30 C10,20 18,14 32,14 C46,14 54,20 52,30 L50,48 C50,51 47,53 44,53 H20 C17,53 14,51 14,48 Z" fill="#d97706" stroke="#78350f" stroke-width="2.4"/><path d="M18,28 C18,21 24,18 32,18 C40,18 46,21 46,28 V49 H18 Z" fill="#fef3c7"/><line x1="25" y1="22" x2="29" y2="27" stroke="#b45309" stroke-width="2" stroke-linecap="round"/><line x1="35" y1="22" x2="39" y2="27" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>`;
+      break;
+    case "food_milk":
+      inner = `<polygon points="22,12 42,12 46,22 18,22" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.2" stroke-linejoin="round"/><rect x="18" y="22" width="28" height="32" rx="3" fill="#ffffff" stroke="#0369a1" stroke-width="2.4"/><rect x="18" y="32" width="28" height="12" fill="#38bdf8"/><circle cx="32" cy="38" r="3.5" fill="#fff"/>`;
+      break;
+    case "food_eggs":
+      inner = `<ellipse cx="24" cy="36" rx="12" ry="15" transform="rotate(-12 24 36)" fill="#fef3c7" stroke="#92400e" stroke-width="2.2"/><ellipse cx="40" cy="35" rx="12" ry="15" transform="rotate(10 40 35)" fill="#fffbeb" stroke="#92400e" stroke-width="2.2"/><circle cx="40" cy="37" r="6" fill="#f59e0b"/>`;
+      break;
+    case "food_banana":
+      inner = `<path d="M16,42 C24,52 46,48 50,20 C44,34 30,40 16,35 C13,34 13,39 16,42 Z" fill="#facc15" stroke="#854d0e" stroke-width="2.4" stroke-linejoin="round"/><path d="M49,20 L52,14" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>`;
+      break;
+    case "food_carrot":
+      inner = `<path d="M14,50 L28,22 C31,17 41,20 42,27 L20,52 C17,54 13,52 14,50 Z" fill="#f97316" stroke="#9a3412" stroke-width="2.4" stroke-linejoin="round"/><path d="M36,20 L44,10 M38,22 L51,16 M35,19 L36,10" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/><line x1="25" y1="33" x2="31" y2="37" stroke="#c2410c" stroke-width="2" stroke-linecap="round"/><line x1="20" y1="42" x2="25" y2="45" stroke="#c2410c" stroke-width="2" stroke-linecap="round"/>`;
+      break;
+    case "food_tomato":
+      inner = `<circle cx="32" cy="36" r="17" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.4"/><polygon points="32,14 35,21 43,19 37,24 41,29 32,25 23,29 27,24 21,19 29,21" fill="#22c55e" stroke="#14532d" stroke-width="1.4"/><ellipse cx="25" cy="32" rx="3" ry="5" transform="rotate(-18 25 32)" fill="#fca5a5" opacity=".65"/>`;
+      break;
+    case "food_broccoli":
+      inner = `<rect x="27" y="34" width="10" height="19" rx="4" fill="#86efac" stroke="#14532d" stroke-width="2.2"/><circle cx="22" cy="28" r="10" fill="#22c55e" stroke="#14532d" stroke-width="2.2"/><circle cx="42" cy="28" r="10" fill="#22c55e" stroke="#14532d" stroke-width="2.2"/><circle cx="32" cy="21" r="11" fill="#16a34a" stroke="#14532d" stroke-width="2.2"/>`;
+      break;
+    case "food_strawberry":
+      inner = `<path d="M32,53 C20,48 14,34 18,24 C21,18 43,18 46,24 C50,34 44,48 32,53 Z" fill="#f43f5e" stroke="#881337" stroke-width="2.4"/><polygon points="20,21 32,14 44,21 36,24 32,20 28,24" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/><circle cx="26" cy="30" r="1.4" fill="#fef08a"/><circle cx="37" cy="30" r="1.4" fill="#fef08a"/><circle cx="32" cy="37" r="1.4" fill="#fef08a"/><circle cx="27" cy="43" r="1.4" fill="#fef08a"/><circle cx="36" cy="43" r="1.4" fill="#fef08a"/>`;
+      break;
+    case "food_blueberry":
+      inner = `<circle cx="24" cy="38" r="12" fill="#4f46e5" stroke="#1e1b4b" stroke-width="2.2"/><circle cx="40" cy="38" r="12" fill="#4338ca" stroke="#1e1b4b" stroke-width="2.2"/><circle cx="32" cy="25" r="12" fill="#6366f1" stroke="#1e1b4b" stroke-width="2.2"/><circle cx="28" cy="21" r="2.5" fill="#c7d2fe" opacity=".7"/>`;
+      break;
+    case "food_cheese":
+      inner = `<polygon points="10,44 54,44 54,26 18,16 10,28" fill="#facc15" stroke="#854d0e" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="34" r="4" fill="#ca8a04"/><circle cx="40" cy="36" r="5" fill="#ca8a04"/><circle cx="34" cy="25" r="2.5" fill="#ca8a04"/>`;
+      break;
+    case "food_pasta":
+    case "food_pasta_bowl":
+      inner = `<path d="M12,34 H52 C51,47 43,53 32,53 C21,53 13,47 12,34 Z" fill="#38bdf8" stroke="#0c4a6e" stroke-width="2.4"/><path d="M16,34 Q24,20 32,28 T48,34" fill="#fde047" stroke="#a16207" stroke-width="2.4"/><circle cx="26" cy="29" r="3.5" fill="#ef4444"/><circle cx="38" cy="29" r="3.5" fill="#ef4444"/><circle cx="32" cy="24" r="2.2" fill="#22c55e"/>`;
+      break;
+    case "food_chicken":
+      inner = `<ellipse cx="28" cy="30" rx="15" ry="12" transform="rotate(-24 28 30)" fill="#d97706" stroke="#78350f" stroke-width="2.4"/><path d="M38,38 L49,47" stroke="#fef3c7" stroke-width="7" stroke-linecap="round"/><circle cx="51" cy="45" r="4" fill="#fffbeb" stroke="#92400e" stroke-width="1.6"/><circle cx="48" cy="50" r="4" fill="#fffbeb" stroke="#92400e" stroke-width="1.6"/>`;
+      break;
+    case "food_donut":
+      inner = `<circle cx="32" cy="32" r="20" fill="#d97706" stroke="#78350f" stroke-width="2.4"/><path d="M13,30 C13,18 22,12 32,12 C42,12 51,18 51,30 C47,35 43,31 39,34 C35,37 31,33 27,35 C22,37 17,34 13,30 Z" fill="#f472b6"/><circle cx="32" cy="32" r="7" fill="#1e244d" stroke="#78350f" stroke-width="2"/><line x1="22" y1="20" x2="26" y2="23" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/><line x1="38" y1="19" x2="42" y2="22" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/><line x1="43" y1="28" x2="46" y2="26" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`;
+      break;
+    case "food_chocolate":
+      inner = `<rect x="14" y="10" width="36" height="44" rx="4" fill="#78350f" stroke="#451a03" stroke-width="2.4"/><path d="M14,34 L50,28 V54 H14 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/><line x1="26" y1="10" x2="26" y2="32" stroke="#451a03" stroke-width="2"/><line x1="38" y1="10" x2="38" y2="30" stroke="#451a03" stroke-width="2"/><line x1="14" y1="21" x2="50" y2="21" stroke="#451a03" stroke-width="2"/>`;
+      break;
+    case "food_cookies":
+      inner = `<circle cx="32" cy="32" r="20" fill="#d97706" stroke="#78350f" stroke-width="2.4"/><circle cx="24" cy="24" r="3" fill="#451a03"/><circle cx="40" cy="26" r="2.8" fill="#451a03"/><circle cx="32" cy="34" r="3.2" fill="#451a03"/><circle cx="23" cy="40" r="2.5" fill="#451a03"/><circle cx="41" cy="41" r="2.8" fill="#451a03"/>`;
+      break;
+    case "food_muffin":
+      inner = `<polygon points="18,34 46,34 42,52 22,52" fill="#f59e0b" stroke="#78350f" stroke-width="2.2"/><path d="M14,34 C14,20 22,13 32,13 C42,13 50,20 50,34 Z" fill="#d97706" stroke="#78350f" stroke-width="2.4"/><circle cx="26" cy="24" r="2.6" fill="#4338ca"/><circle cx="37" cy="23" r="2.6" fill="#4338ca"/><circle cx="31" cy="29" r="2.4" fill="#4338ca"/>`;
+      break;
+    case "food_icecream":
+      inner = `<polygon points="22,32 42,32 32,56" fill="#f59e0b" stroke="#92400e" stroke-width="2.4" stroke-linejoin="round"/><circle cx="32" cy="24" r="13" fill="#f9a8d4" stroke="#9d174d" stroke-width="2.2"/><circle cx="32" cy="11" r="3.5" fill="#ef4444"/>`;
+      break;
+    case "food_cake":
+      inner = `<rect x="14" y="28" width="36" height="24" rx="4" fill="#fde047" stroke="#92400e" stroke-width="2.4"/><path d="M14,28 H50 V35 Q44,40 38,35 Q32,40 26,35 Q20,40 14,35 Z" fill="#f472b6"/><rect x="30" y="16" width="4" height="12" fill="#38bdf8"/><circle cx="32" cy="13" r="3" fill="#f97316"/>`;
+      break;
+    case "food_smoothie":
+      inner = `<line x1="36" y1="8" x2="32" y2="22" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/><path d="M18,24 H46 L42,54 H22 Z" fill="#fb7185" stroke="#881337" stroke-width="2.4" stroke-linejoin="round"/><path d="M18,24 C18,16 46,16 46,24 Z" fill="#fff1f2" stroke="#881337" stroke-width="2"/>`;
+      break;
+    case "food_salad":
+      inner = `<path d="M12,34 H52 C51,47 43,53 32,53 C21,53 13,47 12,34 Z" fill="#f8fafc" stroke="#334155" stroke-width="2.4"/><circle cx="24" cy="28" r="8" fill="#22c55e"/><circle cx="38" cy="28" r="8" fill="#4ade80"/><circle cx="31" cy="24" r="8" fill="#16a34a"/><circle cx="25" cy="30" r="3.5" fill="#ef4444"/><circle cx="39" cy="30" r="3.5" fill="#f97316"/>`;
+      break;
+    case "food_pancakes":
+      inner = `<ellipse cx="32" cy="46" rx="20" ry="7" fill="#d97706" stroke="#78350f" stroke-width="2"/><ellipse cx="32" cy="38" rx="19" ry="7" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><ellipse cx="32" cy="30" rx="18" ry="7" fill="#fbbf24" stroke="#78350f" stroke-width="2"/><rect x="27" y="24" width="10" height="5" rx="1.5" fill="#fef08a"/><circle cx="23" cy="28" r="3" fill="#4f46e5"/><circle cx="41" cy="28" r="3" fill="#4f46e5"/>`;
+      break;
+    case "food_omelet":
+      inner = `<ellipse cx="32" cy="38" rx="22" ry="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/><path d="M16,38 C16,24 48,24 48,38 Z" fill="#facc15" stroke="#a16207" stroke-width="2.4"/><circle cx="28" cy="32" r="2.2" fill="#22c55e"/><circle cx="37" cy="33" r="2.2" fill="#ef4444"/>`;
+      break;
+    case "food_cheesecake":
+      inner = `<polygon points="12,48 52,48 52,30 18,22" fill="#fef3c7" stroke="#92400e" stroke-width="2.4" stroke-linejoin="round"/><polygon points="18,22 52,30 52,25 22,17" fill="#f43f5e"/><rect x="12" y="45" width="40" height="5" fill="#b45309"/><circle cx="38" cy="20" r="4" fill="#e11d48"/>`;
+      break;
     default:
-      inner = `<circle cx="32" cy="32" r="18" fill="#38bdf8" stroke="#0c4a6e" stroke-width="2.4"/>`;
+      inner = `<rect x="14" y="14" width="36" height="36" rx="10" fill="#38bdf8" stroke="#0c4a6e" stroke-width="2.4"/>`;
   }
   return `<svg class="item-art-svg" viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">${inner}</svg>`;
 }

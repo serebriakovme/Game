@@ -257,10 +257,15 @@ input,select{font:inherit;font-size:16px}
 .ico-inline{display:inline-flex;align-items:center;gap:5px}
 .lang-choice-left{display:inline-flex;align-items:center;gap:9px}
 .item-art-box{
-  width:70px;height:70px;border-radius:16px;margin:0 auto 2px;
-  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.15),rgba(15,23,42,.58));
-  border:1.5px solid rgba(255,255,255,.14);
-  display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+  width:78px;height:78px;border-radius:16px;margin:0 auto 2px;
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.22),rgba(15,23,42,.52));
+  border:1.5px solid rgba(255,255,255,.16);
+  display:grid;place-items:center;overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+}
+.item-art-img{
+  display:block;object-fit:contain;max-width:92%;max-height:92%;
+  filter:drop-shadow(0 5px 8px rgba(0,0,0,.38));
 }
 .screen-hero-art{
   position:relative;width:100%;height:148px;border-radius:22px;overflow:hidden;
@@ -818,6 +823,269 @@ input,select{font:inherit;font-size:16px}
 .toast-msg.ok{border-color:var(--green);background:#0f2e22}
 .toast-msg.warn{border-color:var(--accent);background:#2e240f}
 @keyframes toastIn{from{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+/* ================= VIRTUAL PET ECONOMY, RECEIPTS & BANK LEDGER ================= */
+.econ-meta{font-size:12px;color:#94a3b8;font-weight:700;line-height:1.3}
+.econ-meta .vat0{color:#4ade80}
+.econ-meta .vat20{color:#fbbf24}
+.qty-stepper{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:6px;
+}
+.qty-btn{
+  width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.12);
+  color:#fff;font-family:var(--head);font-size:19px;font-weight:700;
+  display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.2);
+}
+.qty-btn:hover{background:rgba(0,212,255,.22);border-color:var(--cyan)}
+.qty-btn:active{transform:scale(.94)}
+.qty-val{
+  min-width:28px;text-align:center;font-family:var(--head);font-size:16px;font-weight:700;
+  font-variant-numeric:tabular-nums;color:#fff;
+}
+.basket-bar{
+  position:sticky;bottom:0;z-index:20;margin-top:16px;
+  background:linear-gradient(135deg,#172554,#0f172a);
+  border:2px solid rgba(0,212,255,.5);border-radius:18px;
+  padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  box-shadow:0 12px 30px rgba(0,0,0,.55);
+}
+.basket-summary{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:700}
+.basket-summary b{color:var(--accent);font-family:var(--head);font-size:17px;font-variant-numeric:tabular-nums}
+
+/* Authentic Tactile Paper Receipt */
+.paper-receipt{
+  position:relative;background:#fbfdff;color:#1b2a4a;
+  border:1.5px solid #cbd5e1;border-radius:12px 12px 4px 4px;
+  padding:16px 16px 20px;box-shadow:0 10px 24px rgba(0,0,0,.28);
+  font-variant-numeric:tabular-nums;text-align:left;
+}
+.paper-receipt::after{
+  content:"";position:absolute;left:0;right:0;bottom:-6px;height:8px;
+  background:radial-gradient(circle at 6px 8px,transparent 5px,#fbfdff 5.5px) repeat-x;
+  background-size:12px 8px;
+}
+.paper-receipt.is-compact{padding:12px 14px 16px;margin:10px 0 12px;max-width:440px}
+.rcp-stamp{
+  position:absolute;top:14px;right:14px;transform:rotate(-12deg);
+  border:3px solid #16a34a;color:#16a34a;font-family:var(--head);font-weight:700;font-size:15px;
+  padding:2px 10px;border-radius:6px;letter-spacing:1.2px;opacity:.9;
+}
+.rcp-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.rcp-store{font-family:var(--head);font-size:17px;font-weight:700;color:#0f172a}
+.rcp-sub{font-size:12px;color:#64748b;font-weight:700}
+.rcp-dash{border-top:2px dashed #cbd5e1;margin:9px 0}
+.rcp-lines{display:flex;flex-direction:column;gap:7px}
+.rcp-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;font-size:14px}
+.rcp-item{display:flex;flex-direction:column}
+.rcp-nm{font-weight:700;color:#0f172a}
+.rcp-meta{font-size:11.5px;color:#64748b;font-weight:700}
+.rcp-amt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;color:#0f172a;white-space:nowrap}
+.rcp-sum-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;color:#334155;font-weight:700;margin:3px 0}
+.rcp-vat{color:#b45309}
+.rcp-vat-zero{color:#15803d}
+.rcp-grand{font-family:var(--head);font-size:17px;color:#0f172a;margin-top:5px}
+.rcp-change{font-family:var(--head);font-size:16px;color:#0284c7}
+.rcp-num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* Two-Zone Checkout / Register Modal */
+.econ-modal-card{
+  background:linear-gradient(155deg,#222a5c,#141834);
+  border:2px solid rgba(255,255,255,.2);border-radius:24px;
+  padding:20px;width:min(820px,96vw);max-height:92vh;overflow-y:auto;
+  box-shadow:0 24px 60px rgba(0,0,0,.6);color:#fff;
+}
+.econ-register-grid{
+  display:grid;gap:18px;grid-template-columns:1fr;align-items:start;margin-top:12px;
+}
+@media(min-width:720px){.econ-register-grid{grid-template-columns:1fr 1.08fr}}
+.econ-math-box{
+  background:rgba(15,23,42,.55);border:1.5px solid rgba(255,255,255,.15);
+  border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;
+}
+.econ-eq-banner{
+  background:#0f172a;border:1.5px solid rgba(255,190,11,.45);border-radius:12px;
+  padding:10px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:17px;font-weight:700;color:#fde047;text-align:center;font-variant-numeric:tabular-nums;
+}
+.econ-ans-disp{
+  height:54px;border-radius:12px;background:#fbfdff;color:#0f172a;
+  border:3px solid #38bdf8;font-family:var(--head);font-size:30px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;
+}
+.econ-ans-disp.wrong{border-color:#ef4444;background:#fef2f2;animation:shake .28s}
+.econ-ans-disp.right{border-color:#22c55e;background:#ecfdf5;color:#065f46}
+.econ-numpad{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+}
+.econ-numpad button{
+  height:46px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;
+  font-family:var(--head);font-size:20px;font-weight:700;
+  border:1.5px solid rgba(255,255,255,.16);
+}
+.econ-numpad button:hover{background:rgba(255,255,255,.2)}
+.econ-numpad button:active{transform:scale(.96)}
+.econ-numpad button.go{
+  grid-column:1/-1;background:linear-gradient(135deg,#22c55e,#16a34a);
+  color:#052e16;border-color:rgba(255,255,255,.25);font-size:17px;height:48px;
+}
+.econ-hint-box{
+  background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);
+  border-radius:12px;padding:10px 12px;font-size:13px;color:#e0f2fe;line-height:1.45;
+}
+
+/* Mini-CEO Tabs, KPIs & Business Workspace */
+.ceo-kpi-strip{
+  display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  margin-bottom:16px;
+}
+.ceo-kpi{
+  background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);
+  border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.ceo-kpi-lbl{font-size:12.5px;color:#94a3b8;font-weight:700}
+.ceo-kpi-val{font-family:var(--head);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;color:#fff}
+.ceo-kpi.personal .ceo-kpi-val{color:#38bdf8}
+.ceo-kpi.business .ceo-kpi-val{color:#fbbf24}
+.ceo-kpi.tax .ceo-kpi-val{color:#fb7185}
+
+.ceo-tabs{
+  display:flex;gap:8px;flex-wrap:wrap;padding:6px;border-radius:16px;
+  background:rgba(15,23,42,.55);border:1.5px solid rgba(255,255,255,.12);
+  margin-bottom:16px;
+}
+.ceo-tab-btn{
+  flex:1;min-width:130px;height:42px;padding:0 14px;border-radius:11px;
+  background:transparent;color:#cbd5e1;font-family:var(--head);font-size:15px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;
+}
+.ceo-tab-btn.active{
+  background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;
+  box-shadow:0 4px 12px rgba(245,158,11,.35);
+}
+.branch-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.branch-btn{
+  height:42px;padding:0 16px;border-radius:12px;background:rgba(255,255,255,.08);
+  border:1.5px solid rgba(255,255,255,.16);color:#e2e8f0;
+  font-family:var(--head);font-size:15px;font-weight:700;
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+}
+.branch-btn.active{background:var(--cyan);color:#09203f;border-color:#fff}
+
+.biz-flow-bar{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;
+}
+@media (max-width:780px){.biz-flow-bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.biz-step-btn{
+  position:relative;text-align:left;padding:12px 14px;border-radius:15px;
+  background:rgba(15,23,42,.58);border:1.5px solid rgba(255,255,255,.14);color:#cbd5e1;
+  display:flex;flex-direction:column;gap:4px;transition:transform .16s ease,border-color .16s ease,background .16s ease;
+}
+.biz-step-btn:hover{border-color:rgba(251,191,36,.45);transform:translateY(-1px)}
+.biz-step-btn.active{
+  background:linear-gradient(135deg,rgba(245,158,11,.24),rgba(15,23,42,.88));
+  border-color:#fbbf24;color:#fff;box-shadow:0 6px 18px rgba(245,158,11,.2);
+}
+.biz-step-btn.stage-waste.active{
+  background:linear-gradient(135deg,rgba(251,113,133,.24),rgba(15,23,42,.88));
+  border-color:#fb7185;box-shadow:0 6px 18px rgba(251,113,133,.2);
+}
+.biz-step-btn.stage-sell.active{
+  background:linear-gradient(135deg,rgba(34,197,94,.24),rgba(15,23,42,.88));
+  border-color:#4ade80;box-shadow:0 6px 18px rgba(34,197,94,.2);
+}
+.biz-step-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:var(--head);font-size:14.5px;font-weight:700;white-space:nowrap}
+.biz-step-sub{font-size:11.5px;color:#94a3b8;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.biz-step-btn.active .biz-step-sub{color:#e2e8f0}
+.biz-step-cnt{font-size:12px;font-weight:700;color:#7dd3fc;font-variant-numeric:tabular-nums}
+.biz-step-btn.stage-waste .biz-step-cnt{color:#fda4af}
+.biz-step-btn.stage-sell .biz-step-cnt{color:#86efac}
+
+.profit-bar{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;
+  background:rgba(15,23,42,.55);border:1.5px solid rgba(255,255,255,.12);
+  border-radius:16px;padding:12px 14px;margin-bottom:14px;font-variant-numeric:tabular-nums;
+}
+@media (max-width:760px){.profit-bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.profit-cell{display:flex;flex-direction:column;gap:2px}
+.profit-lbl{font-size:11.5px;color:#94a3b8;font-weight:700}
+.profit-val{font-family:var(--head);font-size:18px;font-weight:700;color:#f8fafc}
+.profit-val.pos{color:#4ade80}
+.profit-val.neg{color:#fb7185}
+.profit-val.warn{color:#fbbf24}
+
+.biz-counter-bar{
+  background:linear-gradient(135deg,#1e293b,#0f172a);
+  border:1.5px solid rgba(251,191,36,.35);border-radius:18px;
+  padding:15px 18px;margin-bottom:16px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.biz-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(212px,1fr))}
+.biz-card{
+  background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.13);
+  border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;
+}
+.biz-card.in-basket{border-color:rgba(251,191,36,.65);background:rgba(251,191,36,.08)}
+.biz-card.in-waste{border-color:rgba(251,113,133,.7);background:rgba(251,113,133,.1)}
+.biz-card.in-sell{border-color:rgba(74,222,128,.65);background:rgba(34,197,94,.08)}
+.biz-card-top{display:flex;align-items:center;gap:11px}
+.biz-card .item-art-box{width:62px;height:62px;margin:0;border-radius:14px;flex:none}
+.biz-nm{font-family:var(--head);font-size:16px;font-weight:700;color:#fff;line-height:1.2}
+.biz-stock-line{font-size:12.5px;color:#cbd5e1;font-weight:700;font-variant-numeric:tabular-nums}
+.biz-stock-line b{color:#4ade80}
+.recipe-ings{font-size:12px;color:#cbd5e1;line-height:1.4;margin:2px 0}
+.recipe-ings .ok{color:#4ade80;font-weight:700}
+.recipe-ings .low{color:#fb7185;font-weight:700}
+
+/* Bank Statement — Side-by-Side Debit / Credit Ledger */
+.transfer-panel{
+  background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.15);
+  border-radius:18px;padding:16px;margin-bottom:16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.transfer-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.transfer-inp{
+  width:110px;height:40px;border-radius:11px;border:1.5px solid rgba(255,255,255,.25);
+  background:#0f172a;color:#fff;padding:0 12px;font-family:var(--head);font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+.bank-sheet{
+  background:#fbfdff;color:#1b2a4a;border-radius:16px;overflow:hidden;
+  border:2px solid #cbd5e1;box-shadow:0 10px 28px rgba(0,0,0,.35);
+}
+.bank-tbl-wrap{overflow-x:auto}
+.bank-tbl{
+  width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;
+}
+.bank-tbl th{
+  background:#e2e8f0;color:#1e293b;font-family:var(--head);font-size:13px;font-weight:700;
+  text-align:left;padding:10px 12px;border-bottom:2px solid #cbd5e1;white-space:nowrap;
+}
+.bank-tbl th.num,.bank-tbl td.num{text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}
+.bank-tbl td{padding:10px 12px;border-bottom:1px solid #e2e8f0;vertical-align:middle}
+.bank-tbl tr:hover td{background:#f1f5f9}
+.col-debit{color:#dc2626;font-weight:700}
+.col-credit{color:#15803d;font-weight:700}
+.col-bal{color:#0f172a;font-weight:700}
+.acct-sub{font-size:11.5px;color:#64748b;font-weight:700}
+.rcp-open-btn{
+  height:30px;padding:0 10px;border-radius:8px;background:#e0f2fe;color:#0369a1;
+  font-family:var(--head);font-size:12px;font-weight:700;border:1px solid #7dd3fc;
+}
+.rcp-open-btn:hover{background:#bae6fd}
+
+/* Mini Ledger inside PLAY notebook sheet */
+.mini-ledger-paper{
+  background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;overflow:hidden;
+  margin:10px 0 12px;max-width:520px;font-size:13px;font-variant-numeric:tabular-nums;
+}
+.ml-head,.ml-row{
+  display:grid;grid-template-columns:1.7fr .8fr .8fr .8fr;gap:8px;padding:7px 10px;
+}
+.ml-head{background:#e2e8f0;font-family:var(--head);font-weight:700;color:#0f172a}
+.ml-row{border-top:1px solid #e2e8f0;color:#1e293b;font-weight:700}
+.ml-r{text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.ml-deb{color:#dc2626}
+.ml-cred{color:#15803d}
+.ml-bal{color:#0f172a}
 </style>
 </head>
 <body>
@@ -840,6 +1108,7 @@ import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signO
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 import { LANGUAGES, I18N, TOPIC_NAMES, CEO_TOPIC_NAMES, CEO_PRODUCTS, SPECIES_NAMES, STORE_CAT_NAMES, ROBOT_CAT_NAMES, ROBOT_SLOT_SHORT, TIPS_I18N, CEO_I18N, createTranslator } from "./i18n.js";
 import { MODE_IMAGES, renderFlagSvg, uiIcon, renderModeBanner, renderSpeciesPortrait, renderShopItemSvg, renderRobotPartSvg, renderResultVisual, renderStageStars } from "./art.js";
+import { PET_SHOP_ITEMS, MARKET_GOODS, RETAIL_GOODS, RESTAURANT_RECIPES, findBusinessItem, findRecipe, getRecipeIngredientCost, canCookRecipe, getRemainingStockAfterPrepCart, getMaxAddableRecipeQty, getOwnedBusinessItems, generateSpoilageBasket, getBusinessProfitSummary, buildReceipt, normalizeEconomyProfile, recordLedgerEntry, generateCustomerOrder, generateTaxManChallenge, generateEconomyCeoQuestion, renderPaperReceiptHtml, renderMiniLedgerQuestionHtml } from "./economy.js";
 
 const resConfig = await fetch('./firebase-applet-config.json');
 const firebaseConfig = await resConfig.json();
@@ -880,23 +1149,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const todayStr=()=>new Date().toISOString().slice(0,10);
 
 /* ================= EXPANDED GOTCHI STORE & INVENTORY ITEMS ================= */
-const SHOP=[
-  {id:"food_apple",cat:"food",name:"Golden Apple",price:10,val:30,stat:"hunger",type:"consumable"},
-  {id:"food_burger",cat:"food",name:"Gourmet Burger",price:20,val:50,stat:"hunger",type:"consumable"},
-  {id:"food_pizza",cat:"food",name:"Cheese Pizza",price:25,val:60,stat:"hunger",type:"consumable"},
-  {id:"med_potion",cat:"medicine",name:"Health Potion",price:25,val:40,stat:"health",type:"consumable"},
-  {id:"med_super",cat:"medicine",name:"Super Vitamin",price:45,val:80,stat:"health",type:"consumable"},
-  {id:"toy_ball",cat:"toy",name:"Laser Ball",price:15,val:30,stat:"happiness",type:"consumable"},
-  {id:"toy_rocket",cat:"toy",name:"Space Rocket",price:40,val:60,stat:"happiness",type:"consumable"},
-  {id:"hat_bunny",cat:"hat",name:"Bunny Ears Hat",price:50,stat:"hat",type:"wearable"},
-  {id:"hat_cat",cat:"hat",name:"Kitty Cat Hat",price:50,stat:"hat",type:"wearable"},
-  {id:"hat_crown",cat:"hat",name:"Royal Crown",price:90,stat:"hat",type:"wearable"},
-  {id:"hat_rocket",cat:"hat",name:"Space Rocket Hat",price:80,stat:"hat",type:"wearable",desc:"25 Qs · 6s each · every 15m"},
-  {id:"acc_phones",cat:"accessory",name:"DJ Headphones",price:65,stat:"headphones",type:"wearable"},
-  {id:"cloth_hoodie",cat:"clothes",name:"Cool Hoodie",price:70,stat:"clothes",type:"wearable"},
-  {id:"cloth_dress",cat:"clothes",name:"Rainbow Dress",price:80,stat:"dress",type:"wearable"},
-  {id:"shoes_sneakers",cat:"shoes",name:"Turbo Sneakers",price:45,stat:"shoes",type:"wearable"}
-];
+const SHOP = PET_SHOP_ITEMS;
 
 /* ================= SPACE ROCKET HAT CHALLENGE CONFIG ================= */
 const ROCKET_Q_COUNT = 25;
@@ -1106,6 +1359,7 @@ function normalizeProfile(p){
     p.totalAttempted = sumTopicA;
     p.totalCorrect = Math.max(p.totalCorrect, sumTopicC);
   }
+  normalizeEconomyProfile(p);
   return p;
 }
 
@@ -1174,6 +1428,12 @@ async function saveMem(){
           mypet:active.mypet,
           robotOwned:active.robotOwned,
           robotEquipped:active.robotEquipped,
+          businessCoins:active.businessCoins,
+          taxOwed:active.taxOwed || 0,
+          businessStock:active.businessStock || {},
+          restaurantDishes:active.restaurantDishes || {},
+          businessStats:active.businessStats || {},
+          ledger:Array.isArray(active.ledger) ? active.ledger.slice(0, 60) : [],
           maxUnlockedLevel:active.maxUnlockedLevel,
           totalLevelsDisplayed:active.totalLevelsDisplayed,
           nextRocketAt:active.nextRocketAt || 0,
@@ -1290,6 +1550,12 @@ onAuthStateChanged(auth, async (user)=>{
           mypet: data.mypet || {name:"Sparky", type:"puppy", hunger:85, health:100, happiness:90},
           robotOwned: data.robotOwned || null,
           robotEquipped: data.robotEquipped || null,
+          businessCoins: typeof data.businessCoins === "number" ? data.businessCoins : undefined,
+          taxOwed: typeof data.taxOwed === "number" ? data.taxOwed : 0,
+          businessStock: data.businessStock || undefined,
+          restaurantDishes: data.restaurantDishes || undefined,
+          businessStats: data.businessStats || undefined,
+          ledger: Array.isArray(data.ledger) ? data.ledger : undefined,
           maxUnlockedLevel: data.maxUnlockedLevel || 100,
           totalLevelsDisplayed: data.totalLevelsDisplayed || 100
         });
@@ -1298,6 +1564,12 @@ onAuthStateChanged(auth, async (user)=>{
         const d = snap.data();
         if(typeof d.coins === "number") prof.coins = Math.max(prof.coins, d.coins);
         if(typeof d.xp === "number") prof.xp = Math.max(prof.xp, d.xp);
+        if(typeof d.businessCoins === "number") prof.businessCoins = Math.max(prof.businessCoins || 0, d.businessCoins);
+        if(typeof d.taxOwed === "number") prof.taxOwed = d.taxOwed;
+        if(d.businessStock && typeof d.businessStock === "object") prof.businessStock = d.businessStock;
+        if(d.restaurantDishes && typeof d.restaurantDishes === "object") prof.restaurantDishes = d.restaurantDishes;
+        if(d.businessStats && typeof d.businessStats === "object") prof.businessStats = d.businessStats;
+        if(Array.isArray(d.ledger) && d.ledger.length >= (prof.ledger?.length || 0)) prof.ledger = d.ledger;
         if(d.mypet) prof.mypet = d.mypet;
         if(d.inventory) prof.inventory = d.inventory;
         if(d.equippedPetGear) prof.equippedPetGear = d.equippedPetGear;
@@ -1412,7 +1684,7 @@ function getDiagnosticMetrics(ch){
   };
 }
 
-const CEO_TOPICS=["Revenue","Profit","Savings","Change","Discounts","Business Goals"];
+const CEO_TOPICS=["Revenue","Profit","Savings","Change","Discounts","Business Goals","Receipts","Tax Man","Wallet Change","Restaurant","Bank Ledger"];
 
 function pickAdaptiveTopic(topics, statsMap){
   const stats = statsMap || {};
@@ -1505,6 +1777,9 @@ function generateAdaptiveQuestion(ch, questLevel=1, forcedTopic=null){
 function generateAdaptiveCeoQuestion(ch, ceoLevel=1, forcedCeoTopic=null){
   const lvl = Math.max(1, Math.floor(Number(ceoLevel) || 1));
   const ctp = forcedCeoTopic || pickAdaptiveTopic(CEO_TOPICS, ch?.ceoTopicStats);
+  if(["Receipts","Tax Man","Wallet Change","Restaurant","Bank Ledger"].includes(ctp)){
+    return generateEconomyCeoQuestion(ctp, lvl, t);
+  }
   const item = pickCeoProduct();
 
   if(ctp === "Revenue"){
@@ -1697,6 +1972,20 @@ let playDiagItems=[];
 let activeStoreCat="all";
 let activeRobotCat="all";
 let activeTipCat="all";
+let petCart = {}; // { itemId: qty }
+let ceoTab = "business"; // "business" | "bank" | "levels"
+let ceoBranch = "market"; // legacy alias kept synced with buyFilter
+let bizStage = "buy"; // "buy" | "prep" | "waste" | "sell"
+let buyFilter = "market"; // "market" | "shop"
+let sellFilter = "all"; // "all" | "dishes" | "goods"
+let wholesaleCart = {}; // Step 1 Buy Basket { itemId: qty }
+let prepCart = {}; // Step 2 Prep Food Basket { recipeId: qty }
+let wasteCart = {}; // Step 3 Waste Food Basket { itemId: qty }
+let sellCart = {}; // Step 4 Sell Food Basket { itemId: qty }
+let bankFilter = "all"; // "all" | "personal" | "business"
+let transferDir = "p2b"; // "p2b" | "b2p"
+let transferAmtInput = "25";
+let activeEconModal = null; // { kind: "petCheckout" | "wholesale" | "customer" | "taxman" | "transfer" | "receipt", ... }
 
 /* ================= SANDBOX 12x12 ONE-BY-ONE, TABLES & PAPER ENGINE ================= */
 let sandboxView = "onebyone"; // "onebyone" | "tables" | "paper"
@@ -3008,7 +3297,7 @@ function render(){
                 const isEquipped = isWearable && (gear[slotKey] === itemId || gear[shopItem.stat] === itemId);
                 return `
                   <div style="background:rgba(0,0,0,.3);border-radius:16px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:6px;border:1.5px solid rgba(255,255,255,.1)">
-                    <div class="item-art-box">${renderShopItemSvg(shopItem.id, 54)}</div>
+                    <div class="item-art-box">${renderShopItemSvg(shopItem.id, 64)}</div>
                     <div style="font-family:var(--head);font-size:14px;font-weight:700">${esc(shopItem.name)}</div>
                     <div style="font-size:13px;color:var(--accent)">${esc(t("qtyLabel"))}: ${qty}</div>
                     ${isWearable ? `
@@ -3024,23 +3313,34 @@ function render(){
       </div></div>
     `;
   } else if(screen==="SHOP"){
-    const catIds=['all','food','medicine','toy','hat','accessory','clothes'];
+    const catIds=['all','food','treats','medicine','toy','hat','accessory','clothes'];
     const filteredShop = activeStoreCat==='all' ? SHOP :
       activeStoreCat==='food'? SHOP.filter(s=>s.cat==='food') :
+      activeStoreCat==='treats'? SHOP.filter(s=>s.cat==='treats') :
       activeStoreCat==='medicine'? SHOP.filter(s=>s.cat==='medicine') :
       activeStoreCat==='toy'? SHOP.filter(s=>s.cat==='toy') :
       activeStoreCat==='hat'? SHOP.filter(s=>s.cat==='hat') :
       activeStoreCat==='accessory'? SHOP.filter(s=>s.cat==='accessory') :
       SHOP.filter(s=>s.cat==='clothes' || s.cat==='shoes');
 
+    const cartItems = Object.entries(petCart)
+      .filter(([,q])=>q>0)
+      .map(([id,qty])=>{
+        const it = SHOP.find(s=>s.id===id);
+        return it ? { id: it.id, name: it.name, qty, unitPrice: it.price, taxable: Boolean(it.taxable) } : null;
+      }).filter(Boolean);
+    const cartCount = cartItems.reduce((s,i)=>s+i.qty, 0);
+    const cartPreview = buildReceipt({ storeName: "MyPet Store", branch: "store", items: cartItems, walletBefore: ch.coins });
+
     html+=`
       <div class="scroll"><div class="wrap">
         <div class="section-head">
           <div>
             <h1 class="ico-inline">${uiIcon("cart", 28)} ${esc(t("myPetStoreBtn"))}</h1>
-            <p class="sub">${esc(t("petStoreSub"))}</p>
+            <p class="sub">${esc(t("petStoreSub"))} · ${esc(t("personalWalletLbl"))}: <b>${fmt(ch.coins)} ${esc(t("coinsShort"))}</b></p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-pill" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a" onclick="window.openCeoHub('bank')">${uiIcon("bank", 15)} ${esc(t("ceoTabBank"))}</button>
             <button class="btn-pill" style="background:linear-gradient(135deg,#6366f1,#ec4899)" onclick="window.goTo('ROBOT_SHOP')">${uiIcon("robot", 15)} ${esc(t("myRobotShopBtn"))}</button>
             <button class="btn-pill" onclick="window.goTo('HOME')">${esc(t("backHome"))}</button>
           </div>
@@ -3051,16 +3351,44 @@ function render(){
         </div>
 
         <div class="shop-grid">
-          ${filteredShop.map(item=>`
+          ${filteredShop.map(item=>{
+            const qtyInCart = petCart[item.id] || 0;
+            const statBoost = item.val ? `+${item.val} ${esc(t(item.stat) || item.stat)}` : (item.desc ? esc(item.desc) : '');
+            return `
             <div class="shop-item">
-              <div class="item-art-box">${renderShopItemSvg(item.id, 56)}</div>
+              <div class="item-art-box">${renderShopItemSvg(item.id, 66)}</div>
               <div class="nm">${esc(item.name)}</div>
-              ${item.desc ? `<div style="font-size:11.5px;color:#38bdf8;font-weight:700">${esc(item.desc)}</div>` : ''}
-              <div class="ico-inline" style="font-size:13px;color:var(--accent)">${uiIcon("coin", 14)} ${item.price} ${esc(t("coins").toLowerCase())}</div>
-              <button class="act" onclick="window.buyStoreItem('${item.id}', ${item.price})">${esc(t("buyItemBtn"))}</button>
+              <div class="econ-meta">
+                <span class="${item.taxable ? 'vat20' : 'vat0'}">${esc(item.taxable ? t("vat20Tag") : t("vat0Tag"))}</span>
+                ${statBoost ? ` · ${statBoost}` : ''}
+              </div>
+              <div class="ico-inline" style="font-size:14px;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums">${uiIcon("coin", 14)} ${item.price} ${esc(t("coinsShort"))}</div>
+              ${qtyInCart > 0 ? `
+                <div class="qty-stepper">
+                  <button class="qty-btn" onclick="window.petCartAdd('${item.id}', -1)" aria-label="Remove one">−</button>
+                  <span class="qty-val">${qtyInCart}</span>
+                  <button class="qty-btn" onclick="window.petCartAdd('${item.id}', 1)" aria-label="Add one">+</button>
+                </div>
+              ` : `
+                <button class="act" onclick="window.petCartAdd('${item.id}', 1)">${esc(t("addToBasketBtn"))}</button>
+              `}
             </div>
-          `).join('')}
+          `;}).join('')}
         </div>
+
+        ${cartCount > 0 ? `
+          <div class="basket-bar">
+            <div class="basket-summary">
+              <span class="ico-inline">${uiIcon("receipt", 20)} <b>${esc(t("basketItems", { n: cartCount }))}</b></span>
+              <span>${esc(t("basketEstTotal", { n: cartPreview.grandTotal }))}${cartPreview.vatTotal > 0 ? ` (+${cartPreview.vatTotal} VAT)` : ''}</span>
+              <span style="color:#94a3b8">${esc(t("personalWalletLbl"))}: ${fmt(ch.coins)}</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn-pill" onclick="window.petCartClear()">${esc(t("clearBasketBtn"))}</button>
+              <button class="btn-pill" style="background:linear-gradient(135deg,#22c55e,#16a34a);color:#052e16;font-family:var(--head);font-size:15px" onclick="window.openPetCheckout()">${uiIcon("receipt", 16)} ${esc(t("checkoutBasketBtn"))}</button>
+            </div>
+          </div>
+        ` : ''}
       </div></div>
     `;
   } else if(screen==="ROBOT_SHOP"){
@@ -3201,6 +3529,64 @@ function render(){
     const clearedCeo = getClearedCount(ch.ceoStageStars);
     const rangeStart = ceoPage * LEVELS_PER_PAGE + 1;
     const rangeEnd = rangeStart + LEVELS_PER_PAGE - 1;
+    const bStats = ch.businessStats || { salesCompleted:0, dishesCooked:0, taxPaid:0, wasteCount:0, wasteLoss:0 };
+    const profitInfo = getBusinessProfitSummary(ch);
+    const ownedItems = getOwnedBusinessItems(ch);
+    const pantryTotalCount = Object.values(ch.businessStock || {}).reduce((s, v) => s + (Number(v) || 0), 0);
+    const readyDishesCount = Object.values(ch.restaurantDishes || {}).reduce((s, v) => s + (Number(v) || 0), 0);
+
+    // Stage 1: Buy Basket (Market & Shop Wholesale)
+    const wsItems = Object.entries(wholesaleCart)
+      .filter(([,q])=>q>0)
+      .map(([id,qty])=>{
+        const it = findBusinessItem(id);
+        return it ? { id: it.id, name: it.name, qty, unitPrice: it.wholesale, taxable: false } : null;
+      }).filter(Boolean);
+    const wsCount = wsItems.reduce((s,i)=>s+i.qty, 0);
+    const wsTotal = wsItems.reduce((s,i)=>s+i.qty*i.unitPrice, 0);
+
+    // Stage 2: Prep Basket (Kitchen Recipes)
+    const remStockAfterPrep = getRemainingStockAfterPrepCart(ch.businessStock, prepCart);
+    const prepItems = Object.entries(prepCart)
+      .filter(([,q])=>q>0)
+      .map(([id,qty])=>{
+        const rec = findRecipe(id);
+        return rec ? { id: rec.id, name: rec.name, qty, unitPrice: getRecipeIngredientCost(rec), retail: rec.retail, taxable: false } : null;
+      }).filter(Boolean);
+    const prepCount = prepItems.reduce((s,i)=>s+i.qty, 0);
+    const prepCostTotal = prepItems.reduce((s,i)=>s+i.qty*i.unitPrice, 0);
+    const prepRetailEst = prepItems.reduce((s,i)=>s+i.qty*i.retail, 0);
+
+    // Stage 3: Waste Basket (Spoilage & Shrinkage)
+    const wasteItems = Object.entries(wasteCart)
+      .filter(([,q])=>q>0)
+      .map(([id,qty])=>{
+        const it = ownedItems.find(x => x.id === id);
+        if(!it) return null;
+        const clamped = Math.min(qty, it.avail);
+        return clamped > 0 ? { id: it.id, kind: it.kind, name: it.name, qty: clamped, unitPrice: it.unitCost, taxable: false } : null;
+      }).filter(Boolean);
+    const wasteBasketCount = wasteItems.reduce((s,i)=>s+i.qty, 0);
+    const wasteBasketLoss = wasteItems.reduce((s,i)=>s+i.qty*i.unitPrice, 0);
+
+    // Stage 4: Sell Basket (Dishes + Market & Shop Goods)
+    const sellItems = Object.entries(sellCart)
+      .filter(([,q])=>q>0)
+      .map(([id,qty])=>{
+        const it = ownedItems.find(x => x.id === id);
+        if(!it) return null;
+        const clamped = Math.min(qty, it.avail);
+        return clamped > 0 ? { id: it.id, kind: it.kind, name: it.name, qty: clamped, unitPrice: it.retail, taxable: it.taxable } : null;
+      }).filter(Boolean);
+    const sellReceiptPreview = sellItems.length > 0 ? buildReceipt({ storeName: "Mini-CEO Sales Counter", branch: "all", items: sellItems }) : null;
+    const sellBasketCount = sellItems.reduce((s,i)=>s+i.qty, 0);
+
+    const filteredSellables = ownedItems.filter(it =>
+      sellFilter === "all" ? true : sellFilter === "dishes" ? it.kind === "dish" : it.kind === "stock"
+    );
+
+    const filteredLedger = (ch.ledger || []).filter(row => bankFilter === "all" || row.account === bankFilter);
+
     html+=`
       <div class="scroll"><div class="wrap">
         <div class="section-head">
@@ -3208,52 +3594,423 @@ function render(){
             <h1>${esc(t("ceoHeaderTitle"))}</h1>
             <p class="sub">${esc(t("ceoHeaderSub"))}</p>
           </div>
-          <button class="btn-pill" onclick="window.goTo('HOME')">${esc(t("backHome"))}</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-pill" style="background:linear-gradient(135deg,#db2777,#9d174d)" onclick="window.goTo('SHOP')">${uiIcon("cart", 15)} ${esc(t("myPetStoreBtn"))}</button>
+            <button class="btn-pill" onclick="window.goTo('HOME')">${esc(t("backHome"))}</button>
+          </div>
         </div>
 
-        <div class="inf-bar ceo-bar">
-          <div class="inf-meta">
-            <span class="inf-badge ceo-b">${uiIcon("briefcase", 15)} ${esc(t("infiniteModeBadge"))}</span>
-            <span class="inf-stat">${esc(t("levelsClearedStat", { n: clearedCeo }))}</span>
+        <div class="ceo-kpi-strip">
+          <div class="ceo-kpi personal">
+            <div>
+              <div class="ceo-kpi-lbl">${esc(t("personalWalletLbl"))}</div>
+              <div class="ceo-kpi-val">${fmt(ch.coins)} <span style="font-size:13px;color:#94a3b8">${esc(t("coinsShort"))}</span></div>
+            </div>
+            ${uiIcon("coin", 28)}
           </div>
-          <div class="inf-actions">
-            <button class="big-go" style="width:auto;height:44px;padding:0 18px;font-size:15px;margin:0;background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a" onclick="window.startCeoLevel(${nextCeoLvl})">${esc(t("continueNextLevelBtn", { n: nextCeoLvl }))}</button>
-            <div class="inf-jump">
-              <label for="ceo-jump-inp">${esc(t("jumpToLevelLbl"))}</label>
-              <input id="ceo-jump-inp" type="number" min="1" step="1" value="${nextCeoLvl}" onkeydown="if(event.key==='Enter'){event.preventDefault();window.jumpToCeoLevel();}" />
-              <button type="button" class="btn-pill" style="height:34px;padding:0 12px" onclick="window.jumpToCeoLevel()">${esc(t("jumpGoBtn"))}</button>
+          <div class="ceo-kpi business">
+            <div>
+              <div class="ceo-kpi-lbl">${esc(t("businessAccountLbl"))}</div>
+              <div class="ceo-kpi-val">${fmt(ch.businessCoins)} <span style="font-size:13px;color:#94a3b8">${esc(t("coinsShort"))}</span></div>
+            </div>
+            ${uiIcon("briefcase", 28)}
+          </div>
+          <div class="ceo-kpi tax">
+            <div>
+              <div class="ceo-kpi-lbl">${esc(t("taxJarLbl"))}</div>
+              <div class="ceo-kpi-val">${fmt(ch.taxOwed)} <span style="font-size:13px;color:#94a3b8">${esc(t("coinsShort"))}</span></div>
+            </div>
+            <button class="btn-pill" style="height:36px;background:rgba(251,113,133,.2);border:1.5px solid rgba(251,113,133,.5);color:#fecdd3" onclick="window.openTaxManAudit()">${uiIcon("tax", 15)} ${esc(t("taxManBtn"))}</button>
+          </div>
+        </div>
+
+        <div class="ceo-tabs">
+          <button class="ceo-tab-btn ${ceoTab==='business'?'active':''}" onclick="window.setCeoTab('business')">${uiIcon("market", 17)} ${esc(t("ceoTabBusiness"))}</button>
+          <button class="ceo-tab-btn ${ceoTab==='bank'?'active':''}" onclick="window.setCeoTab('bank')">${uiIcon("bank", 17)} ${esc(t("ceoTabBank"))}</button>
+          <button class="ceo-tab-btn ${ceoTab==='levels'?'active':''}" onclick="window.setCeoTab('levels')">${uiIcon("infinity", 17)} ${esc(t("ceoTabLevels"))}</button>
+        </div>
+
+        ${ceoTab === "business" ? `
+          <div class="biz-flow-bar">
+            <button class="biz-step-btn ${bizStage==='buy'?'active':''}" onclick="window.setBizStage('buy')">
+              <div class="biz-step-head"><span>${esc(t("stepBuyTitle"))}</span>${uiIcon("market", 16)}</div>
+              <div class="biz-step-sub">${esc(t("stepBuySub"))}</div>
+              <div class="biz-step-cnt">${esc(t("inStockLbl"))}: ${pantryTotalCount}${wsCount > 0 ? ` · +${wsCount}` : ''}</div>
+            </button>
+            <button class="biz-step-btn ${bizStage==='prep'?'active':''}" onclick="window.setBizStage('prep')">
+              <div class="biz-step-head"><span>${esc(t("stepPrepTitle"))}</span>${uiIcon("chef", 16)}</div>
+              <div class="biz-step-sub">${esc(t("stepPrepSub"))}</div>
+              <div class="biz-step-cnt">${esc(t("dishReadyLbl"))}: ${readyDishesCount}${prepCount > 0 ? ` · +${prepCount}` : ''}</div>
+            </button>
+            <button class="biz-step-btn stage-waste ${bizStage==='waste'?'active':''}" onclick="window.setBizStage('waste')">
+              <div class="biz-step-head"><span>${esc(t("stepWasteTitle"))}</span>${uiIcon("waste", 16)}</div>
+              <div class="biz-step-sub">${esc(t("stepWasteSub"))}</div>
+              <div class="biz-step-cnt">${esc(t("wasteLossLbl"))}: −${fmt(profitInfo.wasteLoss)}c${wasteBasketCount > 0 ? ` · ${wasteBasketCount}` : ''}</div>
+            </button>
+            <button class="biz-step-btn stage-sell ${bizStage==='sell'?'active':''}" onclick="window.setBizStage('sell')">
+              <div class="biz-step-head"><span>${esc(t("stepSellTitle"))}</span>${uiIcon("profit", 16)}</div>
+              <div class="biz-step-sub">${esc(t("stepSellSub"))}</div>
+              <div class="biz-step-cnt">${esc(t("profitStripNet"))}: ${profitInfo.netProfit >= 0 ? '+' : '−'}${fmt(Math.abs(profitInfo.netProfit))}c</div>
+            </button>
+          </div>
+
+          <div class="profit-bar">
+            <div class="profit-cell">
+              <span class="profit-lbl">${esc(t("profitStripRev"))}</span>
+              <span class="profit-val pos">+${fmt(profitInfo.revenue)}c</span>
+            </div>
+            <div class="profit-cell">
+              <span class="profit-lbl">${esc(t("profitStripCost"))}</span>
+              <span class="profit-val warn">−${fmt(profitInfo.costs)}c</span>
+            </div>
+            <div class="profit-cell">
+              <span class="profit-lbl">${esc(t("profitStripWaste"))}</span>
+              <span class="profit-val neg">−${fmt(profitInfo.wasteLoss)}c</span>
+            </div>
+            <div class="profit-cell">
+              <span class="profit-lbl">${esc(t("profitStripTax"))}</span>
+              <span class="profit-val">−${fmt(profitInfo.taxPaid)}c</span>
+            </div>
+            <div class="profit-cell">
+              <span class="profit-lbl">${esc(t("profitStripNet"))}</span>
+              <span class="profit-val ${profitInfo.netProfit >= 0 ? 'pos' : 'neg'}">${profitInfo.netProfit >= 0 ? '+' : '−'}${fmt(Math.abs(profitInfo.netProfit))}c</span>
             </div>
           </div>
-        </div>
 
-        <div class="inf-pager">
-          <button class="btn-pill" ${ceoPage<=0?'disabled':''} onclick="window.setCeoPage(${ceoPage-1})">${esc(t("prevLevelsBtn"))}</button>
-          <div class="inf-pager-lbl">${esc(t("showingLevelsRange", { from: rangeStart, to: rangeEnd }))}</div>
-          <button class="btn-pill" onclick="window.setCeoPage(${ceoPage+1})">${esc(t("nextLevelsBtn"))}</button>
-        </div>
+          ${bizStage === "buy" ? `
+            <div class="biz-counter-bar">
+              <div>
+                <div style="font-family:var(--head);font-size:20px;color:#fde047">${esc(t("stepBuyTitle"))} — ${buyFilter === 'market' ? esc(t("branchMarket")) : esc(t("branchShop"))}</div>
+                <div class="econ-meta" style="margin-top:3px">${buyFilter === 'market' ? esc(t("branchMarketSub")) : esc(t("branchShopSub"))}</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="branch-btn ${buyFilter==='market'?'active':''}" onclick="window.setBuyFilter('market')">${uiIcon("market", 15)} ${esc(t("buyFilterMarket"))}</button>
+                <button class="branch-btn ${buyFilter==='shop'?'active':''}" onclick="window.setBuyFilter('shop')">${uiIcon("cart", 15)} ${esc(t("buyFilterShop"))}</button>
+                <button class="btn-pill" style="background:rgba(56,189,248,.2);border:1.5px solid rgba(56,189,248,.45);color:#bae6fd;height:42px" onclick="window.setBizStage('prep')">${esc(t("nextStageBtn", { stage: t("stepPrepTitle") }))}</button>
+              </div>
+            </div>
 
-        <div class="stages">
-          ${Array.from({length: LEVELS_PER_PAGE}, (_,i)=>rangeStart + i).map(lvl=>{
-            const stars=(ch.ceoStageStars && ch.ceoStageStars[lvl]) || 0;
-            return `
-              <button class="stage ceo-stage ${lvl===nextCeoLvl?'is-next':''}" onclick="window.startCeoLevel(${lvl})">
-                <div class="lvl">${esc(t("levelWord"))} ${lvl}</div>
-                <div class="title">${esc(t("ceoStageWord"))} ${lvl}</div>
-                <div class="desc">${esc(t("ceoStageDesc"))}</div>
-                <div class="stars-row">
-                  ${renderStageStars(stars)}
-                  <span style="font-size:13px;font-weight:700;color:#fbbf24">${esc(t("playLevelBtn"))}</span>
+            <div class="biz-grid">
+              ${(buyFilter === "shop" ? RETAIL_GOODS : MARKET_GOODS).map(item => {
+                const stock = ch.businessStock[item.id] || 0;
+                const qWs = wholesaleCart[item.id] || 0;
+                return `
+                  <div class="biz-card ${qWs > 0 ? 'in-basket' : ''}">
+                    <div class="biz-card-top">
+                      <div class="item-art-box">${renderShopItemSvg(item.iconId, 52)}</div>
+                      <div>
+                        <div class="biz-nm">${esc(item.name)}</div>
+                        <div class="econ-meta"><span class="${item.taxable ? 'vat20' : 'vat0'}">${esc(item.taxable ? t("vat20Tag") : t("vat0Tag"))}</span></div>
+                      </div>
+                    </div>
+                    <div class="biz-stock-line">
+                      ${esc(t("inStockLbl"))}: <b>${stock}</b> · ${esc(t("wholesaleBuyLbl"))} ${item.wholesale}c → ${esc(t("retailSellLbl"))} ${item.retail}c
+                    </div>
+                    <div class="qty-stepper">
+                      <button class="qty-btn" onclick="window.wholesaleCartAdd('${item.id}', -1)" aria-label="Remove one">−</button>
+                      <span class="qty-val">${qWs}</span>
+                      <button class="qty-btn" onclick="window.wholesaleCartAdd('${item.id}', 1)" aria-label="Add one">+</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            ${wsCount > 0 ? `
+              <div class="basket-bar">
+                <div class="basket-summary">
+                  <span class="ico-inline">${uiIcon("briefcase", 19)} <b>${wsCount} ${esc(t("wholesaleBuyLbl"))}</b></span>
+                  <span>${esc(t("grandTotalLbl"))}: <b>${wsTotal} ${esc(t("coinsShort"))}</b></span>
+                  <span style="color:#94a3b8">${esc(t("businessAccountLbl"))}: ${fmt(ch.businessCoins)}</span>
                 </div>
-              </button>
-            `;
-          }).join('')}
-        </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn-pill" onclick="window.wholesaleCartClear()">${esc(t("clearBasketBtn"))}</button>
+                  <button class="btn-pill" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;font-family:var(--head);font-size:15px" onclick="window.openWholesaleCheckout()">${esc(t("buyStockBtn"))} →</button>
+                </div>
+              </div>
+            ` : ''}
 
-        <div class="inf-pager" style="margin-top:18px">
-          <button class="btn-pill" ${ceoPage<=0?'disabled':''} onclick="window.setCeoPage(${ceoPage-1})">${esc(t("prevLevelsBtn"))}</button>
-          <div class="inf-pager-lbl">${esc(t("showingLevelsRange", { from: rangeStart, to: rangeEnd }))}</div>
-          <button class="btn-pill" onclick="window.setCeoPage(${ceoPage+1})">${esc(t("nextLevelsBtn"))}</button>
-        </div>
+          ` : bizStage === "prep" ? `
+            <div class="biz-counter-bar">
+              <div>
+                <div style="font-family:var(--head);font-size:20px;color:#fde047">${esc(t("stepPrepTitle"))} — ${esc(t("branchRestaurant"))}</div>
+                <div class="econ-meta" style="margin-top:3px">${esc(t("branchRestSub"))} · ${esc(t("dishesCookedLbl"))}: <b>${bStats.dishesCooked}</b></div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn-pill" style="height:42px" onclick="window.setBizStage('buy')">← ${esc(t("stepBuyTitle"))}</button>
+                <button class="btn-pill" style="background:rgba(251,113,133,.18);border:1.5px solid rgba(251,113,133,.45);color:#fecdd3;height:42px" onclick="window.setBizStage('waste')">${esc(t("nextStageBtn", { stage: t("stepWasteTitle") }))}</button>
+              </div>
+            </div>
+
+            <div class="biz-grid">
+              ${RESTAURANT_RECIPES.map(rec => {
+                const ready = ch.restaurantDishes[rec.id] || 0;
+                const qPrep = prepCart[rec.id] || 0;
+                const cost = getRecipeIngredientCost(rec);
+                const maxMore = getMaxAddableRecipeQty(rec, ch.businessStock, prepCart);
+                const ingHtml = Object.entries(rec.ingredients).map(([ingId, need]) => {
+                  const it = findBusinessItem(ingId);
+                  const rem = remStockAfterPrep[ingId] || 0;
+                  return `<span class="${rem >= need ? 'ok' : 'low'}">${esc(it ? it.name : ingId)} (${rem}/${need})</span>`;
+                }).join(' · ');
+                return `
+                  <div class="biz-card ${qPrep > 0 ? 'in-basket' : ''}">
+                    <div class="biz-card-top">
+                      <div class="item-art-box">${renderShopItemSvg(rec.iconId, 52)}</div>
+                      <div>
+                        <div class="biz-nm">${esc(rec.name)}</div>
+                        <div class="econ-meta"><span class="vat20">${esc(t("vat20Tag"))}</span> · ${esc(t("retailSellLbl"))} ${rec.retail}c</div>
+                      </div>
+                    </div>
+                    <div class="recipe-ings">${esc(t("pantryRemLbl"))}: ${ingHtml}</div>
+                    <div class="biz-stock-line">${esc(t("dishReadyLbl"))}: <b>${ready}</b> · ${esc(t("wasteCostUnit", { n: cost }))}</div>
+                    <div class="qty-stepper">
+                      <button class="qty-btn" onclick="window.prepCartAdd('${rec.id}', -1)" ${qPrep <= 0 ? 'disabled style="opacity:.4"' : ''} aria-label="Remove one">−</button>
+                      <span class="qty-val">${qPrep}</span>
+                      <button class="qty-btn" onclick="window.prepCartAdd('${rec.id}', 1)" ${maxMore <= 0 ? 'disabled style="opacity:.4"' : ''} aria-label="Add one">+</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            ${prepCount > 0 ? `
+              <div class="basket-bar">
+                <div class="basket-summary">
+                  <span class="ico-inline">${uiIcon("chef", 19)} <b>${prepCount} ${esc(t("prepBasketLbl"))}</b></span>
+                  <span>${esc(t("profitStripCost"))}: <b>${prepCostTotal}c</b></span>
+                  <span style="color:#4ade80">${esc(t("retailSellLbl"))}: ${prepRetailEst}c</span>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn-pill" onclick="window.prepCartClear()">${esc(t("clearBasketBtn"))}</button>
+                  <button class="btn-pill" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;font-family:var(--head);font-size:15px" onclick="window.openPrepCheckout()">${esc(t("prepCheckoutBtn"))}</button>
+                </div>
+              </div>
+            ` : ''}
+
+          ` : bizStage === "waste" ? `
+            <div class="biz-counter-bar" style="border-color:rgba(251,113,133,.45)">
+              <div>
+                <div style="font-family:var(--head);font-size:20px;color:#fda4af">${esc(t("stepWasteTitle"))} — ${esc(t("wasteBasketLbl"))}</div>
+                <div class="econ-meta" style="margin-top:3px">${esc(t("wasteLossLbl"))}: <b>−${fmt(profitInfo.wasteLoss)}c</b> (${bStats.wasteCount || 0} items logged)</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn-pill" style="background:rgba(251,113,133,.22);border:1.5px solid rgba(251,113,133,.55);color:#ffe4e6;height:42px" onclick="window.suggestSpoilage()">${uiIcon("waste", 15)} ${esc(t("wasteCheckBtn"))}</button>
+                <button class="btn-pill" style="background:linear-gradient(135deg,#22c55e,#16a34a);color:#052e16;font-family:var(--head);height:42px" onclick="window.setBizStage('sell')">${esc(t("nextStageBtn", { stage: t("stepSellTitle") }))}</button>
+              </div>
+            </div>
+
+            ${ownedItems.length === 0 ? `
+              <div class="card" style="padding:26px;text-align:center;color:#cbd5e1;font-weight:700">${esc(t("wasteEmptyHint"))}</div>
+            ` : `
+              <div class="biz-grid">
+                ${ownedItems.map(item => {
+                  const qW = Math.min(wasteCart[item.id] || 0, item.avail);
+                  return `
+                    <div class="biz-card ${qW > 0 ? 'in-waste' : ''}">
+                      <div class="biz-card-top">
+                        <div class="item-art-box">${renderShopItemSvg(item.iconId, 52)}</div>
+                        <div>
+                          <div class="biz-nm">${esc(item.name)}</div>
+                          <div class="econ-meta">${item.kind === 'dish' ? esc(t("sellFilterDishes")) : esc(t("inStockLbl"))} · ${esc(t("wasteCostUnit", { n: item.unitCost }))}</div>
+                        </div>
+                      </div>
+                      <div class="biz-stock-line">${esc(t("inStockLbl"))}: <b>${item.avail}</b>${qW > 0 ? ` · <span style="color:#fda4af">−${qW * item.unitCost}c</span>` : ''}</div>
+                      <div class="qty-stepper">
+                        <button class="qty-btn" onclick="window.wasteCartAdd('${item.id}', -1)" ${qW <= 0 ? 'disabled style="opacity:.4"' : ''} aria-label="Remove one">−</button>
+                        <span class="qty-val">${qW}</span>
+                        <button class="qty-btn" onclick="window.wasteCartAdd('${item.id}', 1)" ${qW >= item.avail ? 'disabled style="opacity:.4"' : ''} aria-label="Add one">+</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+
+            ${wasteBasketCount > 0 ? `
+              <div class="basket-bar" style="border-color:rgba(251,113,133,.55)">
+                <div class="basket-summary">
+                  <span class="ico-inline">${uiIcon("waste", 19)} <b>${wasteBasketCount} ${esc(t("wasteBasketLbl"))}</b></span>
+                  <span style="color:#fda4af">${esc(t("wasteLossLbl"))}: <b>−${wasteBasketLoss} ${esc(t("coinsShort"))}</b></span>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn-pill" onclick="window.wasteCartClear()">${esc(t("clearBasketBtn"))}</button>
+                  <button class="btn-pill" style="background:linear-gradient(135deg,#f43f5e,#be123c);color:#fff;font-family:var(--head);font-size:15px" onclick="window.openWasteCheckout()">${esc(t("wasteCheckoutBtn"))}</button>
+                </div>
+              </div>
+            ` : ''}
+
+          ` : `
+            <div class="biz-counter-bar" style="border-color:rgba(74,222,128,.45)">
+              <div>
+                <div style="font-family:var(--head);font-size:20px;color:#86efac">${esc(t("stepSellTitle"))} — ${esc(t("sellBasketLbl"))}</div>
+                <div class="econ-meta" style="margin-top:3px">${esc(t("salesCountLbl"))}: <b>${bStats.salesCompleted}</b> · ${esc(t("taxJarLbl"))}: <b>${fmt(ch.taxOwed)}c</b></div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn-pill" style="background:linear-gradient(135deg,#22c55e,#16a34a);color:#052e16;font-family:var(--head);height:42px;padding:0 16px" onclick="window.openCustomerOrder('all')">${uiIcon("receipt", 15)} ${esc(t("serveCustomerBtn"))}</button>
+                <button class="btn-pill" style="background:rgba(56,189,248,.2);border:1.5px solid rgba(56,189,248,.45);color:#bae6fd;height:42px" onclick="window.collectProfitToWallet()">${uiIcon("transfer", 15)} ${esc(t("collectProfitBtn"))}</button>
+                <button class="btn-pill" style="background:rgba(251,191,36,.18);border:1.5px solid rgba(251,191,36,.45);color:#fde68a;height:42px" onclick="window.openTaxManAudit()">${uiIcon("tax", 15)} ${esc(t("taxManBtn"))}</button>
+              </div>
+            </div>
+
+            <div class="branch-tabs">
+              <button class="branch-btn ${sellFilter==='all'?'active':''}" onclick="window.setSellFilter('all')">${esc(t("sellFilterAll"))} (${ownedItems.length})</button>
+              <button class="branch-btn ${sellFilter==='dishes'?'active':''}" onclick="window.setSellFilter('dishes')">${uiIcon("chef", 15)} ${esc(t("sellFilterDishes"))}</button>
+              <button class="branch-btn ${sellFilter==='goods'?'active':''}" onclick="window.setSellFilter('goods')">${uiIcon("market", 15)} ${esc(t("sellFilterGoods"))}</button>
+            </div>
+
+            ${filteredSellables.length === 0 ? `
+              <div class="card" style="padding:26px;text-align:center;color:#cbd5e1;font-weight:700">${esc(t("sellEmptyHint"))}</div>
+            ` : `
+              <div class="biz-grid">
+                ${filteredSellables.map(item => {
+                  const qS = Math.min(sellCart[item.id] || 0, item.avail);
+                  return `
+                    <div class="biz-card ${qS > 0 ? 'in-sell' : ''}">
+                      <div class="biz-card-top">
+                        <div class="item-art-box">${renderShopItemSvg(item.iconId, 52)}</div>
+                        <div>
+                          <div class="biz-nm">${esc(item.name)}</div>
+                          <div class="econ-meta"><span class="${item.taxable ? 'vat20' : 'vat0'}">${esc(item.taxable ? t("vat20Tag") : t("vat0Tag"))}</span> · ${esc(t("retailSellLbl"))} ${item.retail}c</div>
+                        </div>
+                      </div>
+                      <div class="biz-stock-line">${esc(t("inStockLbl"))}: <b>${item.avail}</b> · +${Math.max(0, item.retail - item.unitCost)}c margin</div>
+                      <div class="qty-stepper">
+                        <button class="qty-btn" onclick="window.sellCartAdd('${item.id}', -1)" ${qS <= 0 ? 'disabled style="opacity:.4"' : ''} aria-label="Remove one">−</button>
+                        <span class="qty-val">${qS}</span>
+                        <button class="qty-btn" onclick="window.sellCartAdd('${item.id}', 1)" ${qS >= item.avail ? 'disabled style="opacity:.4"' : ''} aria-label="Add one">+</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+
+            ${sellBasketCount > 0 && sellReceiptPreview ? `
+              <div class="basket-bar" style="border-color:rgba(74,222,128,.55)">
+                <div class="basket-summary">
+                  <span class="ico-inline">${uiIcon("profit", 19)} <b>${sellBasketCount} ${esc(t("sellBasketLbl"))}</b></span>
+                  <span>${esc(t("grandTotalLbl"))}: <b>${sellReceiptPreview.grandTotal} ${esc(t("coinsShort"))}</b></span>
+                  ${sellReceiptPreview.vatTotal > 0 ? `<span style="color:#fda4af">+${sellReceiptPreview.vatTotal}c VAT</span>` : `<span style="color:#4ade80">0% VAT</span>`}
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn-pill" onclick="window.sellCartClear()">${esc(t("clearBasketBtn"))}</button>
+                  <button class="btn-pill" style="background:linear-gradient(135deg,#22c55e,#16a34a);color:#052e16;font-family:var(--head);font-size:15px" onclick="window.openSellCheckout()">${esc(t("sellCheckoutBtn"))}</button>
+                </div>
+              </div>
+            ` : ''}
+          `}
+        ` : ceoTab === "bank" ? `
+          <div class="transfer-panel">
+            <div>
+              <div style="font-family:var(--head);font-size:18px;color:#fff" class="ico-inline">${uiIcon("transfer", 18)} ${esc(t("transferTitle"))}</div>
+              <div class="econ-meta" style="margin-top:3px">${esc(t("personalWalletLbl"))}: ${fmt(ch.coins)} · ${esc(t("businessAccountLbl"))}: ${fmt(ch.businessCoins)}</div>
+            </div>
+            <div class="transfer-controls">
+              <button class="prof-chip ${transferDir==='p2b'?'active':''}" onclick="window.setTransferDir('p2b')">${esc(t("transferP2B"))}</button>
+              <button class="prof-chip ${transferDir==='b2p'?'active':''}" onclick="window.setTransferDir('b2p')">${esc(t("transferB2P"))}</button>
+              <input id="transfer-amt-inp" class="transfer-inp" type="number" min="1" step="1" value="${esc(transferAmtInput)}" oninput="window.setTransferAmt(this.value)" placeholder="${esc(t("transferAmtPh"))}" />
+              <button class="btn-pill" style="background:var(--cyan);color:#09203f;font-family:var(--head)" onclick="window.startBankTransfer()">${esc(t("transferGoBtn"))}</button>
+            </div>
+          </div>
+
+          <div class="section-head" style="margin-bottom:10px">
+            <div>
+              <h2 style="font-family:var(--head);font-size:20px;margin:0">${esc(t("bankLedgerTitle"))}</h2>
+              <div class="econ-meta">${esc(t("bankLedgerSub"))}</div>
+            </div>
+            <div class="profile-strip" style="margin:0">
+              <button class="prof-chip ${bankFilter==='all'?'active':''}" onclick="window.setBankFilter('all')">${esc(t("bankFilterAll"))}</button>
+              <button class="prof-chip ${bankFilter==='personal'?'active':''}" onclick="window.setBankFilter('personal')">${esc(t("bankFilterPersonal"))}</button>
+              <button class="prof-chip ${bankFilter==='business'?'active':''}" onclick="window.setBankFilter('business')">${esc(t("bankFilterBusiness"))}</button>
+            </div>
+          </div>
+
+          <div class="bank-sheet">
+            <div class="bank-tbl-wrap">
+              <table class="bank-tbl">
+                <thead>
+                  <tr>
+                    <th>${esc(t("bankDateCol"))}</th>
+                    <th>${esc(t("bankDescCol"))}</th>
+                    <th class="num">${esc(t("bankDebitCol"))}</th>
+                    <th class="num">${esc(t("bankCreditCol"))}</th>
+                    <th class="num">${esc(t("bankBalCol"))}</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filteredLedger.length === 0 ? `
+                    <tr><td colspan="6" style="text-align:center;padding:24px;color:#64748b;font-weight:700">${esc(t("noLedgerYet"))}</td></tr>
+                  ` : filteredLedger.map(row => {
+                    const dt = row.ts ? new Date(row.ts) : new Date();
+                    const tmStr = dt.toLocaleTimeString([], { hour:"2-digit", minute:"2-digit" });
+                    const acctLbl = row.account === "business" ? t("businessAccountLbl") : t("personalWalletLbl");
+                    return `
+                      <tr>
+                        <td style="white-space:nowrap;color:#64748b;font-weight:700">${esc(tmStr)}</td>
+                        <td>
+                          <div style="font-weight:700;color:#0f172a">${esc(row.title)}</div>
+                          <div class="acct-sub">${esc(acctLbl)}</div>
+                        </td>
+                        <td class="num col-debit">${row.debit > 0 ? `OUT −${fmt(row.debit)}` : '—'}</td>
+                        <td class="num col-credit">${row.credit > 0 ? `IN +${fmt(row.credit)}` : '—'}</td>
+                        <td class="num col-bal">${fmt(row.balanceAfter)}</td>
+                        <td style="text-align:right">
+                          ${row.receipt ? `<button class="rcp-open-btn" onclick="window.openSavedReceipt('${esc(row.id)}')">${esc(t("viewReceiptBtn"))}</button>` : ''}
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` : `
+          <div class="inf-bar ceo-bar">
+            <div class="inf-meta">
+              <span class="inf-badge ceo-b">${uiIcon("briefcase", 15)} ${esc(t("infiniteModeBadge"))}</span>
+              <span class="inf-stat">${esc(t("levelsClearedStat", { n: clearedCeo }))}</span>
+            </div>
+            <div class="inf-actions">
+              <button class="big-go" style="width:auto;height:44px;padding:0 18px;font-size:15px;margin:0;background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a" onclick="window.startCeoLevel(${nextCeoLvl})">${esc(t("continueNextLevelBtn", { n: nextCeoLvl }))}</button>
+              <div class="inf-jump">
+                <label for="ceo-jump-inp">${esc(t("jumpToLevelLbl"))}</label>
+                <input id="ceo-jump-inp" type="number" min="1" step="1" value="${nextCeoLvl}" onkeydown="if(event.key==='Enter'){event.preventDefault();window.jumpToCeoLevel();}" />
+                <button type="button" class="btn-pill" style="height:34px;padding:0 12px" onclick="window.jumpToCeoLevel()">${esc(t("jumpGoBtn"))}</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="inf-pager">
+            <button class="btn-pill" ${ceoPage<=0?'disabled':''} onclick="window.setCeoPage(${ceoPage-1})">${esc(t("prevLevelsBtn"))}</button>
+            <div class="inf-pager-lbl">${esc(t("showingLevelsRange", { from: rangeStart, to: rangeEnd }))}</div>
+            <button class="btn-pill" onclick="window.setCeoPage(${ceoPage+1})">${esc(t("nextLevelsBtn"))}</button>
+          </div>
+
+          <div class="stages">
+            ${Array.from({length: LEVELS_PER_PAGE}, (_,i)=>rangeStart + i).map(lvl=>{
+              const stars=(ch.ceoStageStars && ch.ceoStageStars[lvl]) || 0;
+              return `
+                <button class="stage ceo-stage ${lvl===nextCeoLvl?'is-next':''}" onclick="window.startCeoLevel(${lvl})">
+                  <div class="lvl">${esc(t("levelWord"))} ${lvl}</div>
+                  <div class="title">${esc(t("ceoStageWord"))} ${lvl}</div>
+                  <div class="desc">${esc(t("ceoStageDesc"))}</div>
+                  <div class="stars-row">
+                    ${renderStageStars(stars)}
+                    <span style="font-size:13px;font-weight:700;color:#fbbf24">${esc(t("playLevelBtn"))}</span>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="inf-pager" style="margin-top:18px">
+            <button class="btn-pill" ${ceoPage<=0?'disabled':''} onclick="window.setCeoPage(${ceoPage-1})">${esc(t("prevLevelsBtn"))}</button>
+            <div class="inf-pager-lbl">${esc(t("showingLevelsRange", { from: rangeStart, to: rangeEnd }))}</div>
+            <button class="btn-pill" onclick="window.setCeoPage(${ceoPage+1})">${esc(t("nextLevelsBtn"))}</button>
+          </div>
+        `}
       </div></div>
     `;
   } else if(screen==="PLAY"){
@@ -3279,6 +4036,8 @@ function render(){
             <div class="qnum">Q${playIdx+1}</div>
             <div class="topic-tag ico-inline" ${isCeo ? 'style="background:rgba(245,158,11,.18);color:#b45309"' : ''}>${isRocket ? `${uiIcon("rocket", 14)} ${esc(topicDisplay)}` : isCeo ? `${uiIcon("coin", 14)} ${esc(topicDisplay)}` : esc(topicDisplay)}</div>
             <div class="q-text">${esc(q.text)}</div>
+            ${q.visual && q.visual.kind === "receipt" ? renderPaperReceiptHtml(q.visual.receipt, t, { compact: true }) : ''}
+            ${q.visual && q.visual.kind === "ledger" ? renderMiniLedgerQuestionHtml(q.visual.rows, t) : ''}
 
             <div class="ans-row">
               <span class="prefix">${esc(t("sbAnswerEq"))}${q.prefix ? ` ${esc(q.prefix)}` : ''}</span>
@@ -3409,7 +4168,76 @@ function render(){
     `;
   }
 
+  if(activeEconModal){
+    html += renderEconModalHtml(activeEconModal);
+  }
+
   rootEl.innerHTML=html;
+}
+
+function renderEconModalHtml(m){
+  if(!m) return "";
+  if(m.kind === "receipt"){
+    return `
+      <div class="modal-bg" onclick="if(event.target===this)window.closeEconModal()">
+        <div class="econ-modal-card" style="max-width:440px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+            <h2 class="ico-inline" style="margin:0;font-family:var(--head);font-size:20px">${uiIcon("receipt", 22)} ${esc(t("viewReceiptBtn"))}</h2>
+            <button class="btn-pill" style="height:34px" onclick="window.closeEconModal()">${esc(t("close"))}</button>
+          </div>
+          ${renderPaperReceiptHtml(m.receipt, t, { stampedPaid: true })}
+        </div>
+      </div>
+    `;
+  }
+  const hideOpts = {
+    hideTotal: (m.kind === "customer" && m.order?.askMode === "total") || m.kind === "prep" || m.kind === "waste",
+    hideVat: m.kind === "taxman" && m.stage === "audit",
+    hideChange: m.kind === "petCheckout" || m.kind === "wholesale" || (m.kind === "customer" && m.order?.askMode === "change"),
+    stampedPaid: Boolean(m.solved)
+  };
+  return `
+    <div class="modal-bg" onclick="if(event.target===this)window.closeEconModal()">
+      <div class="econ-modal-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <h2 class="ico-inline" style="margin:0;font-family:var(--head);font-size:21px;color:#fde047">${uiIcon(m.icon || "receipt", 22)} ${esc(m.title)}</h2>
+          <button class="btn-pill" style="height:34px" onclick="window.closeEconModal()">${esc(t("close"))}</button>
+        </div>
+        ${m.note ? `<div class="econ-hint-box" style="margin-top:10px">${esc(m.note)}</div>` : ''}
+        <div class="econ-register-grid">
+          <div>
+            ${m.receipt ? renderPaperReceiptHtml(m.receipt, t, hideOpts) : `
+              <div class="paper-receipt">
+                <div class="rcp-head"><div class="rcp-store">${esc(m.title)}</div></div>
+                <div class="rcp-dash"></div>
+                <div class="rcp-sum-row"><span>${esc(m.fromLabel || '')}</span><span class="rcp-num">${fmt(m.fromBal)}</span></div>
+                <div class="rcp-sum-row rcp-vat"><span>${esc(t("transferTitle"))}</span><span class="rcp-num">−${fmt(m.amount)}</span></div>
+                <div class="rcp-sum-row rcp-grand"><span>${esc(t("bankBalCol"))}</span><span class="rcp-num">${m.solved ? fmt(m.expectedAns) : '?'}</span></div>
+              </div>
+            `}
+          </div>
+          <div class="econ-math-box">
+            <div style="font-size:15px;font-weight:700;line-height:1.4;color:#f8fafc">${esc(m.prompt)}</div>
+            ${m.equation ? `<div class="econ-eq-banner">${esc(m.equation)}</div>` : ''}
+            <div id="econ-ans-disp" class="econ-ans-disp ${m.feedback === 'wrong' ? 'wrong' : m.solved ? 'right' : ''}">${m.ans ? esc(m.ans) : '<span style="color:#94a3b8">?</span>'}</div>
+            ${m.feedbackMsg ? `<div style="font-size:13.5px;font-weight:700;color:${m.feedback==='wrong'?'#fca5a5':'#86efac'}">${esc(m.feedbackMsg)}</div>` : ''}
+            ${m.showHint && m.hintLines ? `
+              <div class="econ-hint-box">
+                ${m.hintLines.map(h=>`<div>• ${esc(h)}</div>`).join('')}
+              </div>
+            ` : ''}
+            <div class="econ-numpad">
+              ${[1,2,3,4,5,6,7,8,9].map(n=>`<button onclick="window.econKey('${n}')">${n}</button>`).join('')}
+              <button style="background:rgba(56,189,248,.18);font-size:14px" onclick="window.econToggleHint()">${esc(t("hintBtn"))}</button>
+              <button onclick="window.econKey('0')">0</button>
+              <button onclick="window.econBackspace()" aria-label="Backspace">⌫</button>
+              <button class="go" onclick="window.econSubmit()">${esc(t("checkAnswerBtn"))}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 /* ================= ACTIONS ================= */
@@ -3858,6 +4686,14 @@ window.buyRobotPart = function(itemId){
   ch.coins -= item.price;
   ch.robotOwned[item.cat].push(item.id);
   ch.robotEquipped[item.cat] = item.id;
+  recordLedgerEntry(ch, {
+    account: "personal",
+    type: "purchase",
+    title: `Robot Gear: ${item.name}`,
+    debit: item.price,
+    credit: 0,
+    balanceAfter: ch.coins
+  });
   SFX.buy();
   saveMem();
   showToast(`Unlocked & equipped ${item.name}!`, "ok");
@@ -3900,13 +4736,752 @@ window.randomizeRobotLook = function(){
   render();
 };
 
-window.openCeoHub = function(){
+window.openCeoHub = function(tabName){
   if(!isLoggedIn()) return;
   const ch = activeChild();
   const nextLvl = getNextLevel(ch?.ceoStageStars);
   ceoPage = Math.max(0, Math.floor((nextLvl - 1) / LEVELS_PER_PAGE));
+  if(tabName) ceoTab = tabName;
   screen = "CEO";
   render();
+};
+
+window.setCeoTab = function(tab){ ceoTab = tab; render(); };
+window.setCeoBranch = function(br){
+  ceoBranch = br;
+  if(br === "restaurant"){ bizStage = "prep"; }
+  else { bizStage = "buy"; buyFilter = br; }
+  render();
+};
+window.setBizStage = function(st){ bizStage = st; SFX.tap(); render(); };
+window.setBuyFilter = function(f){ buyFilter = f; ceoBranch = f; SFX.tap(); render(); };
+window.setSellFilter = function(f){ sellFilter = f; SFX.tap(); render(); };
+
+window.prepCartAdd = function(recipeId, delta){
+  const ch = activeChild();
+  if(!ch) return;
+  const rec = findRecipe(recipeId);
+  if(!rec) return;
+  const cur = prepCart[recipeId] || 0;
+  if(delta > 0){
+    const maxAdd = getMaxAddableRecipeQty(rec, ch.businessStock, prepCart);
+    if(maxAdd <= 0){ SFX.bad(); return; }
+    prepCart[recipeId] = cur + 1;
+  } else {
+    const next = Math.max(0, cur - 1);
+    if(next <= 0) delete prepCart[recipeId];
+    else prepCart[recipeId] = next;
+  }
+  SFX.tap();
+  render();
+};
+window.prepCartClear = function(){ prepCart = {}; SFX.tap(); render(); };
+window.openPrepCheckout = function(){
+  const ch = activeChild();
+  if(!ch) return;
+  const items = Object.entries(prepCart)
+    .filter(([,q])=>q>0)
+    .map(([id,qty])=>{
+      const rec = findRecipe(id);
+      return rec ? { id: rec.id, kind: "dish", name: rec.name, qty, unitPrice: getRecipeIngredientCost(rec), taxable: false } : null;
+    }).filter(Boolean);
+  if(items.length === 0) return;
+
+  const receipt = buildReceipt({ storeName: "Kitchen Prep Ticket", branch: "prep", items });
+  const eqTerms = receipt.lines.map(l => (l.qty > 1 ? `(${l.qty} × ${l.unitPrice})` : `${l.unitPrice}`)).join(" + ");
+  const hintLines = [
+    ...receipt.lines.map(l => `${l.qty} × ${l.unitPrice}c = ${l.lineSubtotal}c (${l.name})`),
+    `Add all dish ingredient costs: ${receipt.lines.map(l => l.lineSubtotal).join(" + ")} = ?`
+  ];
+  activeEconModal = {
+    kind: "prep",
+    icon: "chef",
+    title: t("prepMathTitle"),
+    prompt: t("prepMathPrompt"),
+    equation: `${eqTerms} = ?`,
+    receipt,
+    expectedAns: receipt.grandTotal,
+    hintLines,
+    ans: "",
+    showHint: false,
+    feedback: null,
+    feedbackMsg: "",
+    solved: false
+  };
+  SFX.tap();
+  render();
+};
+
+window.wasteCartAdd = function(itemId, delta){
+  const ch = activeChild();
+  if(!ch) return;
+  const owned = getOwnedBusinessItems(ch).find(x => x.id === itemId);
+  if(!owned) return;
+  const cur = wasteCart[itemId] || 0;
+  const next = Math.max(0, Math.min(owned.avail, cur + delta));
+  if(next <= 0) delete wasteCart[itemId];
+  else wasteCart[itemId] = next;
+  SFX.tap();
+  render();
+};
+window.wasteCartClear = function(){ wasteCart = {}; SFX.tap(); render(); };
+window.suggestSpoilage = function(){
+  const ch = activeChild();
+  if(!ch) return;
+  const suggested = generateSpoilageBasket(ch);
+  const count = Object.values(suggested).reduce((s, v) => s + v, 0);
+  if(count === 0){
+    SFX.bad();
+    showToast(t("wasteEmptyHint"), "warn");
+    return;
+  }
+  wasteCart = suggested;
+  SFX.tap();
+  showToast(`Found ${count} spoiled items — added to Waste Basket!`, "warn");
+  render();
+};
+window.openWasteCheckout = function(){
+  const ch = activeChild();
+  if(!ch) return;
+  const owned = getOwnedBusinessItems(ch);
+  const items = Object.entries(wasteCart)
+    .filter(([,q])=>q>0)
+    .map(([id,qty])=>{
+      const it = owned.find(x => x.id === id);
+      if(!it) return null;
+      const clamped = Math.min(qty, it.avail);
+      return clamped > 0 ? { id: it.id, kind: it.kind, name: it.name, qty: clamped, unitPrice: it.unitCost, taxable: false } : null;
+    }).filter(Boolean);
+  if(items.length === 0) return;
+
+  const receipt = buildReceipt({ storeName: "Food Waste & Spoilage Log", branch: "waste", items });
+  const eqTerms = receipt.lines.map(l => (l.qty > 1 ? `(${l.qty} × ${l.unitPrice})` : `${l.unitPrice}`)).join(" + ");
+  const hintLines = [
+    ...receipt.lines.map(l => `${l.qty} × ${l.unitPrice}c = ${l.lineSubtotal}c lost (${l.name})`),
+    `Total waste loss: ${receipt.lines.map(l => l.lineSubtotal).join(" + ")} = ?`
+  ];
+  activeEconModal = {
+    kind: "waste",
+    icon: "waste",
+    title: t("wasteMathTitle"),
+    prompt: t("wasteMathPrompt"),
+    equation: `${eqTerms} = ?`,
+    receipt,
+    expectedAns: receipt.grandTotal,
+    hintLines,
+    ans: "",
+    showHint: false,
+    feedback: null,
+    feedbackMsg: "",
+    solved: false
+  };
+  SFX.tap();
+  render();
+};
+
+window.sellCartAdd = function(itemId, delta){
+  const ch = activeChild();
+  if(!ch) return;
+  const owned = getOwnedBusinessItems(ch).find(x => x.id === itemId);
+  if(!owned) return;
+  const cur = sellCart[itemId] || 0;
+  const next = Math.max(0, Math.min(owned.avail, cur + delta));
+  if(next <= 0) delete sellCart[itemId];
+  else sellCart[itemId] = next;
+  SFX.tap();
+  render();
+};
+window.sellCartClear = function(){ sellCart = {}; SFX.tap(); render(); };
+window.openSellCheckout = function(){
+  const ch = activeChild();
+  if(!ch) return;
+  const owned = getOwnedBusinessItems(ch);
+  const items = Object.entries(sellCart)
+    .filter(([,q])=>q>0)
+    .map(([id,qty])=>{
+      const it = owned.find(x => x.id === id);
+      if(!it) return null;
+      const clamped = Math.min(qty, it.avail);
+      return clamped > 0 ? { id: it.id, kind: it.kind, name: it.name, qty: clamped, unitPrice: it.retail, taxable: it.taxable } : null;
+    }).filter(Boolean);
+  if(items.length === 0) return;
+
+  const preview = buildReceipt({ storeName: "Mini-CEO Sales Counter", branch: "all", items });
+  const pad = preview.grandTotal < 40 ? 10 : preview.grandTotal < 120 ? 20 : 50;
+  const paidWith = Math.ceil((preview.grandTotal + 1) / pad) * pad;
+  const receipt = buildReceipt({ storeName: "Mini-CEO Sales Counter", branch: "all", items, paidWith });
+  const askMode = Math.random() < 0.55 ? "total" : "change";
+  const isTotal = askMode === "total";
+  const order = {
+    id: "sale_" + Date.now().toString(36),
+    branch: "all",
+    customer: "Walk-in Customer",
+    fromSellCart: true,
+    askMode,
+    expectedAns: isTotal ? receipt.grandTotal : receipt.changeLeft,
+    receipt
+  };
+  const hintLines = [
+    ...receipt.lines.map(l => `${l.qty} × ${l.unitPrice} = ${l.lineSubtotal} (${l.name}${l.taxable ? `, +20% VAT = +${l.lineVat}` : `, 0% VAT`})`),
+    `Subtotal: ${receipt.subtotal}${receipt.vatTotal > 0 ? ` + ${receipt.vatTotal} VAT` : ''} = ${receipt.grandTotal}`,
+    ...(isTotal ? [] : [`Change: ${receipt.paidWith} − ${receipt.grandTotal} = ?`])
+  ];
+  const eqTerms = receipt.lines.map(l => (l.qty > 1 ? `(${l.qty} × ${l.unitPrice})` : `${l.unitPrice}`)).join(" + ");
+  const equation = isTotal
+    ? `${eqTerms}${receipt.vatTotal > 0 ? " + 20% VAT" : ""} = ?`
+    : `${receipt.paidWith} − ${receipt.grandTotal} = ?`;
+
+  activeEconModal = {
+    kind: "customer",
+    icon: "profit",
+    title: t("sellMathTitle"),
+    prompt: isTotal
+      ? t("askCustomerTotal", { name: order.customer })
+      : t("askCustomerChange", { name: order.customer, paid: receipt.paidWith }),
+    equation,
+    order,
+    receipt,
+    expectedAns: order.expectedAns,
+    hintLines,
+    ans: "",
+    showHint: false,
+    feedback: null,
+    feedbackMsg: "",
+    solved: false
+  };
+  SFX.tap();
+  render();
+};
+
+window.collectProfitToWallet = function(){
+  const ch = activeChild();
+  if(!ch) return;
+  const available = Math.max(0, Math.floor((ch.businessCoins || 0) - (ch.taxOwed || 0)));
+  if(available <= 0){
+    SFX.bad();
+    showToast("Sell items to build Business profit first!", "warn");
+    return;
+  }
+  const suggested = Math.min(available, Math.max(10, Math.floor(available / 2)));
+  transferDir = "b2p";
+  transferAmtInput = String(suggested);
+  ceoTab = "bank";
+  window.startBankTransfer();
+};
+window.setBankFilter = function(f){ bankFilter = f; render(); };
+window.setTransferDir = function(d){ transferDir = d; render(); };
+window.setTransferAmt = function(v){ transferAmtInput = String(v || "").replace(/[^0-9]/g, ""); };
+
+window.petCartAdd = function(itemId, delta){
+  const cur = petCart[itemId] || 0;
+  const next = Math.max(0, Math.min(20, cur + delta));
+  if(next <= 0) delete petCart[itemId];
+  else petCart[itemId] = next;
+  SFX.tap();
+  render();
+};
+
+window.petCartClear = function(){
+  petCart = {};
+  SFX.tap();
+  render();
+};
+
+window.openPetCheckout = function(){
+  const ch = activeChild();
+  if(!ch) return;
+  const items = Object.entries(petCart)
+    .filter(([,q])=>q>0)
+    .map(([id,qty])=>{
+      const it = SHOP.find(s=>s.id===id);
+      return it ? { id: it.id, name: it.name, qty, unitPrice: it.price, taxable: Boolean(it.taxable) } : null;
+    }).filter(Boolean);
+  if(items.length === 0) return;
+
+  const receipt = buildReceipt({ storeName: "MyPet Store", branch: "store", items, walletBefore: ch.coins });
+  if(ch.coins < receipt.grandTotal){
+    SFX.bad();
+    showToast(t("notEnoughWallet", { need: receipt.grandTotal, have: ch.coins }), "warn");
+    return;
+  }
+
+  const hintLines = [
+    ...receipt.lines.map(l => `${l.qty} × ${l.unitPrice} = ${l.lineSubtotal} (${l.name}${l.taxable ? `, +20% VAT = +${l.lineVat}` : `, 0% VAT`})`),
+    `Total cost: ${receipt.subtotal}${receipt.vatTotal > 0 ? ` + ${receipt.vatTotal} VAT` : ''} = ${receipt.grandTotal}`,
+    `Wallet left: ${ch.coins} − ${receipt.grandTotal} = ?`
+  ];
+
+  activeEconModal = {
+    kind: "petCheckout",
+    icon: "receipt",
+    title: t("petCheckoutTitle"),
+    prompt: t("petCheckoutPrompt"),
+    equation: receipt.equationText,
+    receipt,
+    expectedAns: receipt.changeLeft,
+    hintLines,
+    ans: "",
+    showHint: false,
+    feedback: null,
+    feedbackMsg: "",
+    solved: false
+  };
+  SFX.tap();
+  render();
+};
+
+window.wholesaleCartAdd = function(itemId, delta){
+  const cur = wholesaleCart[itemId] || 0;
+  const next = Math.max(0, Math.min(25, cur + delta));
+  if(next <= 0) delete wholesaleCart[itemId];
+  else wholesaleCart[itemId] = next;
+  SFX.tap();
+  render();
+};
+
+window.wholesaleCartClear = function(){
+  wholesaleCart = {};
+  SFX.tap();
+  render();
+};
+
+window.openWholesaleCheckout = function(){
+  const ch = activeChild();
+  if(!ch) return;
+  const items = Object.entries(wholesaleCart)
+    .filter(([,q])=>q>0)
+    .map(([id,qty])=>{
+      const it = findBusinessItem(id);
+      return it ? { id: it.id, name: it.name, qty, unitPrice: it.wholesale, taxable: false } : null;
+    }).filter(Boolean);
+  if(items.length === 0) return;
+
+  const receipt = buildReceipt({ storeName: "Wholesale Supplier", branch: "wholesale", items, walletBefore: ch.businessCoins });
+  if(ch.businessCoins < receipt.grandTotal){
+    SFX.bad();
+    showToast(t("notEnoughBusiness", { need: receipt.grandTotal, have: ch.businessCoins }), "warn");
+    return;
+  }
+
+  const hintLines = [
+    ...receipt.lines.map(l => `${l.qty} × ${l.unitPrice} = ${l.lineSubtotal} (${l.name})`),
+    `Total wholesale cost: ${receipt.grandTotal}`,
+    `New Business Balance: ${ch.businessCoins} − ${receipt.grandTotal} = ?`
+  ];
+
+  activeEconModal = {
+    kind: "wholesale",
+    icon: "briefcase",
+    title: t("wholesaleMathTitle"),
+    prompt: t("wholesaleMathPrompt", { bal: ch.businessCoins }),
+    equation: receipt.equationText,
+    receipt,
+    expectedAns: receipt.changeLeft,
+    hintLines,
+    ans: "",
+    showHint: false,
+    feedback: null,
+    feedbackMsg: "",
+    solved: false
+  };
+  SFX.tap();
+  render();
+};
+
+window.cookRestaurantDish = function(recipeId){
+  const ch = activeChild();
+  if(!ch) return;
+  const rec = findRecipe(recipeId);
+  if(!rec) return;
+  if(!canCookRecipe(rec, ch.businessStock)){
+    SFX.bad();
+    showToast("Buy the missing ingredients first!", "warn");
+    return;
+  }
+  Object.entries(rec.ingredients).forEach(([ingId, need])=>{
+    ch.businessStock[ingId] = Math.max(0, (ch.businessStock[ingId] || 0) - need);
+  });
+  ch.restaurantDishes[rec.id] = (ch.restaurantDishes[rec.id] || 0) + 1;
+  ch.businessStats.dishesCooked = (ch.businessStats.dishesCooked || 0) + 1;
+  saveMem();
+  SFX.good(2);
+  showToast(`Cooked 1 × ${rec.name}! Ready to serve customers.`, "ok");
+  render();
+};
+
+window.openCustomerOrder = function(branch){
+  const ch = activeChild();
+  if(!ch) return;
+  const order = generateCustomerOrder(branch, ch);
+  if(!order){
+    SFX.bad();
+    showToast(t("noStockToServe"), "warn");
+    return;
+  }
+  const r = order.receipt;
+  const isTotal = order.askMode === "total";
+  const hintLines = [
+    ...r.lines.map(l => `${l.qty} × ${l.unitPrice} = ${l.lineSubtotal} (${l.name}${l.taxable ? `, +20% VAT = +${l.lineVat}` : `, 0% VAT`})`),
+    `Subtotal: ${r.subtotal}${r.vatTotal > 0 ? ` + ${r.vatTotal} VAT` : ''} = ${r.grandTotal}`,
+    ...(isTotal ? [] : [`Change: ${r.paidWith} − ${r.grandTotal} = ?`])
+  ];
+  const eqTerms = r.lines.map(l => (l.qty > 1 ? `(${l.qty} × ${l.unitPrice})` : `${l.unitPrice}`)).join(" + ");
+  const equation = isTotal
+    ? `${eqTerms}${r.vatTotal > 0 ? " + 20% VAT" : ""} = ?`
+    : `${r.paidWith} − ${r.grandTotal} = ?`;
+
+  activeEconModal = {
+    kind: "customer",
+    icon: branch === "restaurant" ? "chef" : branch === "shop" ? "cart" : "market",
+    title: t("customerOrderTitle", { name: order.customer }),
+    prompt: isTotal
+      ? t("askCustomerTotal", { name: order.customer })
+      : t("askCustomerChange", { name: order.customer, paid: r.paidWith }),
+    equation,
+    order,
+    receipt: r,
+    expectedAns: order.expectedAns,
+    hintLines,
+    ans: "",
+    showHint: false,
+    feedback: null,
+    feedbackMsg: "",
+    solved: false
+  };
+  SFX.tap();
+  render();
+};
+
+window.openTaxManAudit = function(){
+  const ch = activeChild();
+  if(!ch) return;
+  if(ch.taxOwed > 0 && ch.businessCoins >= ch.taxOwed){
+    const receipt = {
+      storeName: "HM Tax Man — VAT Return",
+      ts: new Date().toISOString(),
+      lines: [
+        { name: "Collected 20% VAT on Non-Essentials", qty: 1, unitPrice: ch.taxOwed, taxable: true, vatRate: 20, lineSubtotal: ch.taxOwed, lineVat: 0, lineTotal: ch.taxOwed }
+      ],
+      subtotal: ch.taxOwed,
+      vatTotal: 0,
+      grandTotal: ch.taxOwed,
+      walletBefore: ch.businessCoins,
+      changeLeft: ch.businessCoins - ch.taxOwed
+    };
+    activeEconModal = {
+      kind: "taxman",
+      stage: "payOwed",
+      icon: "tax",
+      title: t("taxManTitle"),
+      note: t("taxManRuleNote"),
+      prompt: t("taxManPayOwedPrompt", { owed: ch.taxOwed, bal: ch.businessCoins }),
+      equation: `${ch.businessCoins} − ${ch.taxOwed} = ?`,
+      receipt,
+      taxDue: ch.taxOwed,
+      expectedAns: ch.businessCoins - ch.taxOwed,
+      hintLines: [
+        `Business Account: ${ch.businessCoins} coins`,
+        `Tax Man VAT Due: ${ch.taxOwed} coins`,
+        `Subtract: ${ch.businessCoins} − ${ch.taxOwed} = ?`
+      ],
+      ans: "",
+      showHint: false,
+      feedback: null,
+      feedbackMsg: "",
+      solved: false
+    };
+  } else {
+    const audit = generateTaxManChallenge(ch);
+    const r = audit.receipt;
+    activeEconModal = {
+      kind: "taxman",
+      stage: "audit",
+      icon: "tax",
+      title: t("taxManTitle"),
+      note: t("taxManRuleNote"),
+      prompt: t("taxManPrompt"),
+      equation: `20% of taxed items only (÷ 5) = ?`,
+      receipt: r,
+      expectedAns: r.vatTotal,
+      hintLines: [
+        ...r.lines.map(l => `${l.name}: ${l.qty} × ${l.unitPrice} = ${l.lineSubtotal} → ${l.taxable ? `20% VAT = ${l.lineVat}` : `0% VAT (Essential)`}`),
+        `Add all 20% VAT amounts together.`
+      ],
+      ans: "",
+      showHint: false,
+      feedback: null,
+      feedbackMsg: "",
+      solved: false
+    };
+  }
+  SFX.tap();
+  render();
+};
+
+window.startBankTransfer = function(){
+  const ch = activeChild();
+  if(!ch) return;
+  const amt = Math.floor(Number(transferAmtInput) || 0);
+  if(amt <= 0){ showToast("Enter a positive number of coins to transfer.", "warn"); return; }
+  const isP2B = transferDir === "p2b";
+  const fromBal = isP2B ? ch.coins : ch.businessCoins;
+  const fromLabel = isP2B ? t("personalWalletLbl") : t("businessAccountLbl");
+  if(amt > fromBal){
+    SFX.bad();
+    showToast(isP2B ? t("notEnoughWallet", { need: amt, have: fromBal }) : t("notEnoughBusiness", { need: amt, have: fromBal }), "warn");
+    return;
+  }
+  activeEconModal = {
+    kind: "transfer",
+    icon: "transfer",
+    title: t("transferMathTitle"),
+    prompt: t("transferMathPrompt", { amt, from: fromLabel, bal: fromBal }),
+    equation: `${fromBal} − ${amt} = ?`,
+    dir: transferDir,
+    amount: amt,
+    fromBal,
+    fromLabel,
+    expectedAns: fromBal - amt,
+    hintLines: [`Start with ${fromBal} coins in ${fromLabel}`, `Subtract ${amt} coins: ${fromBal} − ${amt} = ?`],
+    ans: "",
+    showHint: false,
+    feedback: null,
+    feedbackMsg: "",
+    solved: false
+  };
+  SFX.tap();
+  render();
+};
+
+window.openSavedReceipt = function(entryId){
+  const ch = activeChild();
+  if(!ch || !Array.isArray(ch.ledger)) return;
+  const row = ch.ledger.find(r => r.id === entryId);
+  if(!row || !row.receipt) return;
+  activeEconModal = { kind: "receipt", receipt: row.receipt };
+  SFX.tap();
+  render();
+};
+
+window.closeEconModal = function(){
+  activeEconModal = null;
+  render();
+};
+
+window.econKey = function(k){
+  if(!activeEconModal || activeEconModal.solved) return;
+  if(activeEconModal.ans.length >= 6) return;
+  activeEconModal.ans += String(k);
+  activeEconModal.feedback = null;
+  activeEconModal.feedbackMsg = "";
+  SFX.tap();
+  const disp = document.getElementById("econ-ans-disp");
+  if(disp){ disp.className = "econ-ans-disp"; disp.textContent = activeEconModal.ans; }
+};
+
+window.econBackspace = function(){
+  if(!activeEconModal || activeEconModal.solved) return;
+  activeEconModal.ans = activeEconModal.ans.slice(0, -1);
+  activeEconModal.feedback = null;
+  activeEconModal.feedbackMsg = "";
+  SFX.tap();
+  const disp = document.getElementById("econ-ans-disp");
+  if(disp){ disp.className = "econ-ans-disp"; disp.innerHTML = activeEconModal.ans || '<span style="color:#94a3b8">?</span>'; }
+};
+
+window.econToggleHint = function(){
+  if(!activeEconModal) return;
+  activeEconModal.showHint = !activeEconModal.showHint;
+  SFX.tap();
+  render();
+};
+
+window.econSubmit = function(){
+  const ch = activeChild();
+  const m = activeEconModal;
+  if(!ch || !m || m.solved || !m.ans) return;
+  const val = parseInt(m.ans, 10);
+  if(val !== m.expectedAns){
+    m.feedback = "wrong";
+    m.feedbackMsg = t("tryAgainMath");
+    m.showHint = true;
+    SFX.bad();
+    render();
+    return;
+  }
+
+  m.solved = true;
+  m.feedback = "right";
+
+  if(m.kind === "petCheckout"){
+    const r = m.receipt;
+    ch.coins = Math.max(0, ch.coins - r.grandTotal);
+    ch.xp = (ch.xp || 0) + 10;
+    if(!ch.inventory) ch.inventory = {};
+    r.lines.forEach(l => { ch.inventory[l.id] = (ch.inventory[l.id] || 0) + l.qty; });
+    recordLedgerEntry(ch, {
+      account: "personal",
+      type: "pet_store",
+      title: `MyPet Store (${r.lines.map(l=>`${l.qty}× ${l.name}`).join(", ")})`,
+      debit: r.grandTotal,
+      credit: 0,
+      balanceAfter: ch.coins,
+      receipt: r
+    });
+    petCart = {};
+    saveMem();
+    SFX.buy();
+    triggerPetCelebrate("Checkout Pro!");
+    showToast(t("petCheckoutSuccess", { change: ch.coins }), "ok");
+  } else if(m.kind === "wholesale"){
+    const r = m.receipt;
+    ch.businessCoins = Math.max(0, ch.businessCoins - r.grandTotal);
+    ch.businessStats.totalCosts = (ch.businessStats.totalCosts || 0) + r.grandTotal;
+    ch.xp = (ch.xp || 0) + 10;
+    r.lines.forEach(l => { ch.businessStock[l.id] = (ch.businessStock[l.id] || 0) + l.qty; });
+    recordLedgerEntry(ch, {
+      account: "business",
+      type: "wholesale",
+      title: `Wholesale (${r.lines.map(l=>`${l.qty}× ${l.name}`).join(", ")})`,
+      debit: r.grandTotal,
+      credit: 0,
+      balanceAfter: ch.businessCoins,
+      receipt: r
+    });
+    wholesaleCart = {};
+    saveMem();
+    SFX.buy();
+    showToast(`Stock delivered! Business balance: ${ch.businessCoins} coins.`, "ok");
+  } else if(m.kind === "prep"){
+    const r = m.receipt;
+    let totalPrepped = 0;
+    r.lines.forEach(l => {
+      const rec = findRecipe(l.id);
+      if(!rec) return;
+      Object.entries(rec.ingredients).forEach(([ingId, need]) => {
+        ch.businessStock[ingId] = Math.max(0, (ch.businessStock[ingId] || 0) - need * l.qty);
+      });
+      ch.restaurantDishes[rec.id] = (ch.restaurantDishes[rec.id] || 0) + l.qty;
+      totalPrepped += l.qty;
+    });
+    ch.businessStats.dishesCooked = (ch.businessStats.dishesCooked || 0) + totalPrepped;
+    ch.xp = (ch.xp || 0) + 12;
+    prepCart = {};
+    saveMem();
+    SFX.good(3);
+    showToast(t("prepSuccess", { n: totalPrepped }), "ok");
+  } else if(m.kind === "waste"){
+    const r = m.receipt;
+    let totalWasted = 0;
+    r.lines.forEach(l => {
+      if(l.kind === "dish" || l.id.startsWith("dish_")){
+        ch.restaurantDishes[l.id] = Math.max(0, (ch.restaurantDishes[l.id] || 0) - l.qty);
+      } else {
+        ch.businessStock[l.id] = Math.max(0, (ch.businessStock[l.id] || 0) - l.qty);
+      }
+      totalWasted += l.qty;
+    });
+    ch.businessStats.wasteCount = (ch.businessStats.wasteCount || 0) + totalWasted;
+    ch.businessStats.wasteLoss = (ch.businessStats.wasteLoss || 0) + r.grandTotal;
+    ch.xp = (ch.xp || 0) + 10;
+    recordLedgerEntry(ch, {
+      account: "business",
+      type: "waste",
+      title: `Food Waste (${r.lines.map(l=>`${l.qty}× ${l.name}`).join(", ")})`,
+      debit: r.grandTotal,
+      credit: 0,
+      balanceAfter: ch.businessCoins,
+      receipt: r
+    });
+    wasteCart = {};
+    saveMem();
+    SFX.tap();
+    showToast(t("wasteSuccess", { n: totalWasted, loss: r.grandTotal }), "warn");
+  } else if(m.kind === "customer"){
+    const ord = m.order;
+    const r = ord.receipt;
+    r.lines.forEach(l => {
+      if(l.kind === "dish" || ord.branch === "restaurant" || l.id.startsWith("dish_")){
+        ch.restaurantDishes[l.id] = Math.max(0, (ch.restaurantDishes[l.id] || 0) - l.qty);
+      } else {
+        ch.businessStock[l.id] = Math.max(0, (ch.businessStock[l.id] || 0) - l.qty);
+      }
+    });
+    ch.businessCoins += r.grandTotal;
+    ch.taxOwed = (ch.taxOwed || 0) + r.vatTotal;
+    ch.businessStats.salesCompleted = (ch.businessStats.salesCompleted || 0) + 1;
+    ch.businessStats.totalRevenue = (ch.businessStats.totalRevenue || 0) + r.grandTotal;
+    ch.xp = (ch.xp || 0) + 15;
+    recordLedgerEntry(ch, {
+      account: "business",
+      type: "sale",
+      title: `${r.storeName}: ${ord.customer}`,
+      debit: 0,
+      credit: r.grandTotal,
+      balanceAfter: ch.businessCoins,
+      receipt: r
+    });
+    if(ord.fromSellCart) sellCart = {};
+    saveMem();
+    SFX.fanfare();
+    showToast(`Sold to ${ord.customer} for +${r.grandTotal} coins!${r.vatTotal > 0 ? ` (${r.vatTotal}c VAT saved in Tax Jar)` : ''}`, "ok");
+  } else if(m.kind === "taxman"){
+    if(m.stage === "payOwed"){
+      const paid = m.taxDue;
+      ch.businessCoins = Math.max(0, ch.businessCoins - paid);
+      ch.taxOwed = 0;
+      ch.businessStats.taxPaid = (ch.businessStats.taxPaid || 0) + paid;
+      ch.xp = (ch.xp || 0) + 15;
+      recordLedgerEntry(ch, {
+        account: "business",
+        type: "tax",
+        title: "HM Tax Man (20% VAT Payment)",
+        debit: paid,
+        credit: 0,
+        balanceAfter: ch.businessCoins,
+        receipt: m.receipt
+      });
+    } else {
+      ch.businessCoins += 15;
+      ch.xp = (ch.xp || 0) + 15;
+      recordLedgerEntry(ch, {
+        account: "business",
+        type: "tax_bonus",
+        title: "Tax Man Audit Bonus (20% VAT)",
+        debit: 0,
+        credit: 15,
+        balanceAfter: ch.businessCoins,
+        receipt: m.receipt
+      });
+    }
+    saveMem();
+    SFX.fanfare();
+    showToast(t("taxManCleared"), "ok");
+  } else if(m.kind === "transfer"){
+    const amt = m.amount;
+    if(m.dir === "p2b"){
+      ch.coins = Math.max(0, ch.coins - amt);
+      ch.businessCoins += amt;
+      recordLedgerEntry(ch, { account: "personal", type: "transfer", title: "Transfer → Business Account", debit: amt, credit: 0, balanceAfter: ch.coins });
+      recordLedgerEntry(ch, { account: "business", type: "transfer", title: "Transfer ← Personal Wallet", debit: 0, credit: amt, balanceAfter: ch.businessCoins });
+    } else {
+      ch.businessCoins = Math.max(0, ch.businessCoins - amt);
+      ch.coins += amt;
+      recordLedgerEntry(ch, { account: "business", type: "transfer", title: "Transfer → Personal Wallet", debit: amt, credit: 0, balanceAfter: ch.businessCoins });
+      recordLedgerEntry(ch, { account: "personal", type: "transfer", title: "Transfer ← Business Account", debit: 0, credit: amt, balanceAfter: ch.coins });
+    }
+    saveMem();
+    SFX.buy();
+    showToast(t("transferDone", { amt }), "ok");
+  }
+
+  render();
+  setTimeout(()=>{
+    if(activeEconModal === m){
+      activeEconModal = null;
+      render();
+    }
+  }, 900);
 };
 
 window.startCeoLevel = function(lvl){
@@ -3923,17 +5498,9 @@ window.startCeoLevel = function(lvl){
   window.goTo('PLAY');
 };
 
-window.buyStoreItem = function(itemId, price){
-  const ch = activeChild();
-  if(ch.coins < price){ showToast("Not enough coins! Play math levels to earn more.", "warn"); return; }
-  ch.coins -= price;
-  if(!ch.inventory) ch.inventory = {};
-  ch.inventory[itemId] = (ch.inventory[itemId] || 0) + 1;
-  saveMem();
-  SFX.buy();
-  triggerPetCelebrate("New Item!");
-  showToast("Item purchased and added to your inventory!", "ok");
-  render();
+window.buyStoreItem = function(itemId){
+  window.petCartAdd(itemId, 1);
+  window.openPetCheckout();
 };
 
 window.useInventoryItem = function(itemId){
@@ -4081,6 +5648,15 @@ window.backspaceKey = function(){
 
 window.addEventListener("keydown", (e)=>{
   if(e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+  if(activeEconModal){
+    if(e.key === "Escape"){ e.preventDefault(); window.closeEconModal(); return; }
+    if(activeEconModal.kind !== "receipt" && !activeEconModal.solved){
+      if(e.key >= "0" && e.key <= "9"){ e.preventDefault(); window.econKey(e.key); }
+      else if(e.key === "Backspace"){ e.preventDefault(); window.econBackspace(); }
+      else if(e.key === "Enter"){ e.preventDefault(); window.econSubmit(); }
+    }
+    return;
+  }
   if(screen === "PLAY"){
     if(e.key >= "0" && e.key <= "9"){ e.preventDefault(); window.pressKey(e.key); }
     else if(e.key === "-"){ e.preventDefault(); window.pressKey("-"); }
@@ -4197,6 +5773,25 @@ function endPlay(){
   lastRewardXp = playCorrect * 15 + bonusXp;
   ch.coins += bonusCoins;
   ch.xp += bonusXp;
+  if(lastRewardCoins > 0){
+    const modeLabel = playMode === "CEO"
+      ? `Mini-CEO Level ${currentCeoLevel}`
+      : playMode === "QUEST"
+        ? `Maths Quest Level ${currentQuestLevel}`
+        : playMode === "BLITZ"
+          ? "Speed Blitz"
+          : playMode === "ROCKET"
+            ? "Space Rocket Mission"
+            : "Diagnostic Check";
+    recordLedgerEntry(ch, {
+      account: "personal",
+      type: "reward",
+      title: `Earned: ${modeLabel}`,
+      debit: 0,
+      credit: lastRewardCoins,
+      balanceAfter: ch.coins
+    });
+  }
   const ratio = playQuestions.length ? playCorrect / playQuestions.length : 0;
   lastEarnedStars = ratio >= 0.9 ? 3 : ratio >= 0.6 ? 2 : ratio > 0 ? 1 : 0;
   if(playMode === "QUEST"){
